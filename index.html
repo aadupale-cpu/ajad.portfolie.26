@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,1009 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F4F1EA;
-      --paper: #FFFFFF;
-      --ink: #111111;
-      --yellow: #FFE500;
-      --lime: #A8FF78;
-      --cyan: #7DD3FC;
-      --coral: #FF7A59;
-      --violet: #C4B5FD;
-      --sand: #E8E2D5;
-      --border: 3px solid #111111;
-      --border-sm: 2px solid #111111;
-      --shadow: 7px 7px 0px #111111;
-      --shadow-sm: 4px 4px 0px #111111;
-      --shadow-lg: 10px 10px 0px #111111;
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'IBM Plex Mono', monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--ink);
-      background-color: var(--bg);
-      line-height: 1.55;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    a { color: var(--ink); text-decoration: none; }
-
-    .wrap {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 22px;
-      position: relative;
-    }
-
-    /* ==================== 2.5D MULTI-PLANE PARALLAX BACKDROP ==================== */
-    #bg-dot-grid {
-      position: fixed;
-      top: -44px;
-      left: 0;
-      right: 0;
-      bottom: -44px;
-      background-image: radial-gradient(#11111124 1.35px, transparent 1.35px);
-      background-size: 22px 22px;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-    }
-
-    #parallax-backdrop {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .geo-shape {
-      position: absolute;
-      pointer-events: none;
-      will-change: transform;
-      opacity: 0.72;
-      transition: opacity 0.25s ease;
-    }
-
-    body.motion-off .geo-shape {
-      opacity: 0.35;
-    }
-
-    /* Brutalist Hollow Square */
-    .geo-square {
-      border: 3px solid #111111;
-      background: transparent;
-      box-shadow: 5px 5px 0 rgba(17, 17, 17, 0.14);
-    }
-
-    /* Brutalist Dashed Coordinate Frame */
-    .geo-dashed {
-      border: 2.5px dashed rgba(17, 17, 17, 0.42);
-      background: transparent;
-    }
-
-    /* Brutalist Accent Block */
-    .geo-accent {
-      border: 2.5px solid #111111;
-      box-shadow: 4px 4px 0 #111111;
-    }
-
-    /* Crosshair (+) Marker */
-    .geo-cross {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 1.55rem;
-      line-height: 1;
-      color: rgba(17, 17, 17, 0.45);
-      user-select: none;
-    }
-
-    /* Coordinate Tag */
-    .geo-coord {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: rgba(17, 17, 17, 0.46);
-      background: rgba(255, 255, 255, 0.68);
-      border: 1.5px solid rgba(17, 17, 17, 0.38);
-      padding: 3px 7px;
-      white-space: nowrap;
-    }
-
-    /* Keep content cleanly above parallax planes */
-    header, main, footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ==================== HEADER & SCROLL PROGRESS ==================== */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 120;
-      background: var(--yellow);
-      border-bottom: var(--border);
-    }
-
-    .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-      padding: 10px 0;
-    }
-
-    .brand {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      background: var(--paper);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      padding: 6px 12px;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .brand:hover {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #111;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .nav-links a,
-    .motion-toggle {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 7px 12px;
-      background: var(--paper);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      cursor: pointer;
-      color: var(--ink);
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .nav-links a:hover,
-    .motion-toggle:hover {
-      background: var(--lime);
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 #111;
-    }
-
-    .motion-toggle.is-on {
-      background: var(--ink);
-      color: var(--lime);
-    }
-
-    .motion-toggle.is-on:hover {
-      background: #222;
-      color: var(--yellow);
-    }
-
-    .motion-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--lime);
-      border: 1.5px solid #111;
-      display: inline-block;
-    }
-
-    .motion-toggle:not(.is-on) .motion-dot {
-      background: var(--coral);
-    }
-
-    /* Crisp Black / Lime Scroll Progress Bar */
-    .scroll-progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--ink);
-      border-top: 2px solid var(--ink);
-      overflow: hidden;
-      position: relative;
-    }
-
-    .scroll-progress-fill {
-      height: 100%;
-      width: 100%;
-      background: var(--lime);
-      transform-origin: left center;
-      transform: scaleX(0);
-      will-change: transform;
-    }
-
-    /* ==================== FLOATING 2.5D HUD PILL ==================== */
-    .scroll-hud {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 110;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--ink);
-      color: var(--yellow);
-      border: 2.5px solid var(--ink);
-      box-shadow: 4px 4px 0 var(--lime);
-      padding: 7px 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      pointer-events: none;
-      letter-spacing: 0.04em;
-      user-select: none;
-    }
-
-    .scroll-hud .hud-sep {
-      color: var(--lime);
-    }
-
-    .scroll-hud .hud-angle {
-      color: var(--cyan);
-      min-width: 44px;
-      text-align: right;
-    }
-
-    /* ==================== 3D STAGE WRAPPERS ==================== */
-    .stage-3d {
-      perspective: 1350px;
-      perspective-origin: center center;
-    }
-
-    .hero-stage {
-      perspective: 1400px;
-      perspective-origin: center center;
-    }
-
-    /* ==================== HERO ==================== */
-    .hero {
-      padding: 48px 0 36px;
-    }
-
-    .hero-box {
-      background: var(--paper);
-      border: var(--border);
-      box-shadow: var(--shadow-lg);
-      padding: 36px;
-      position: relative;
-      transform-style: preserve-3d;
-      will-change: transform, box-shadow;
-    }
-
-    /* Distinct 2.5D Extrusion Planes inside Hero */
-    .hero-layer-status {
-      transform: translateZ(38px);
-      transform-style: preserve-3d;
-    }
-
-    .hero-layer-title {
-      transform: translateZ(28px);
-      transform-style: preserve-3d;
-    }
-
-    .hero-layer-lead {
-      transform: translateZ(18px);
-    }
-
-    .hero-layer-cta {
-      transform: translateZ(34px);
-    }
-
-    .hero-layer-stats {
-      transform: translateZ(22px);
-    }
-
-    body.motion-off .hero-box,
-    body.motion-off .hero-layer-status,
-    body.motion-off .hero-layer-title,
-    body.motion-off .hero-layer-lead,
-    body.motion-off .hero-layer-cta,
-    body.motion-off .hero-layer-stats {
-      transform: none !important;
-    }
-
-    .status-strip {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--lime);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      padding: 6px 14px;
-      margin-bottom: 22px;
-    }
-
-    .blink-dot {
-      width: 10px;
-      height: 10px;
-      background: #111;
-      display: inline-block;
-      animation: blink 1.2s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      to { visibility: hidden; }
-    }
-
-    h1 {
-      font-family: var(--font-display);
-      font-size: clamp(2.15rem, 5vw, 3.8rem);
-      line-height: 1.03;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      max-width: 960px;
-    }
-
-    .hl-yellow {
-      background: var(--yellow);
-      padding: 0 8px;
-      border: 2px solid #111;
-      display: inline-block;
-      margin: 2px 0;
-      box-shadow: 4px 4px 0 #111;
-      transform: translateZ(14px);
-    }
-
-    .hl-cyan {
-      background: var(--cyan);
-      padding: 0 8px;
-      border: 2px solid #111;
-      display: inline-block;
-      margin: 2px 0;
-      box-shadow: 4px 4px 0 #111;
-      transform: translateZ(14px);
-    }
-
-    body.motion-off .hl-yellow,
-    body.motion-off .hl-cyan {
-      box-shadow: none;
-      transform: none;
-    }
-
-    .hero-lead {
-      font-size: 1.08rem;
-      font-weight: 500;
-      max-width: 820px;
-      margin-bottom: 28px;
-      color: #222;
-    }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      padding: 13px 20px;
-      border: var(--border);
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
-    }
-
-    .btn:hover {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0 #111;
-    }
-
-    .btn-black { background: var(--ink); color: var(--yellow); }
-    .btn-cyan { background: var(--cyan); color: var(--ink); }
-    .btn-coral { background: var(--coral); color: var(--ink); }
-    .btn-white { background: var(--paper); color: var(--ink); }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: var(--border);
-      margin: 0 -36px -36px;
-    }
-
-    .stat-cell {
-      padding: 18px 22px;
-      border-right: var(--border);
-      background: var(--sand);
-    }
-    .stat-cell:last-child { border-right: none; }
-    .stat-cell:nth-child(1) { background: var(--yellow); }
-    .stat-cell:nth-child(2) { background: var(--cyan); }
-    .stat-cell:nth-child(3) { background: var(--lime); }
-    .stat-cell:nth-child(4) { background: var(--violet); }
-
-    .stat-num {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-
-    .stat-lbl {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      margin-top: 4px;
-    }
-
-    /* ==================== SCROLL-VELOCITY 3D MARQUEE ==================== */
-    .marquee-stage {
-      perspective: 1000px;
-      margin: 12px 0 36px;
-      overflow: hidden;
-    }
-
-    .marquee-wrap {
-      background: var(--ink);
-      color: var(--yellow);
-      border-top: var(--border);
-      border-bottom: var(--border);
-      overflow: hidden;
-      padding: 12px 0;
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      will-change: transform;
-      transform-origin: center center;
-    }
-
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-    }
-
-    body.motion-off .marquee-track {
-      animation: scroll-left 30s linear infinite;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      body.motion-off .marquee-track {
-        animation: none;
-      }
-    }
-
-    .marquee-track span {
-      white-space: nowrap;
-      padding-right: 36px;
-    }
-
-    @keyframes scroll-left {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ==================== SECTION HEADERS ==================== */
-    section {
-      padding: 26px 0 38px;
-    }
-
-    .sec-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 26px;
-    }
-
-    .sec-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--ink);
-      color: #fff;
-      display: inline-block;
-      padding: 4px 10px;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
-      line-height: 1.08;
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-    }
-
-    /* ==================== TWO TRACKS ==================== */
-    .tracks-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .track-card {
-      background: var(--paper);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      will-change: transform, box-shadow;
-      transform-style: preserve-3d;
-    }
-
-    .track-top {
-      padding: 14px 22px;
-      border-bottom: var(--border);
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .bg-cyan { background: var(--cyan); }
-    .bg-coral { background: var(--coral); }
-    .bg-yellow { background: var(--yellow); }
-    .bg-lime { background: var(--lime); }
-    .bg-violet { background: var(--violet); }
-
-    .track-body {
-      padding: 24px;
-    }
-
-    .track-body h3 {
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .track-body p {
-      font-size: 0.96rem;
-      margin-bottom: 16px;
-    }
-
-    .brutal-list {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-    }
-
-    .brutal-list li {
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 8px 12px;
-      background: var(--bg);
-      border: var(--border-sm);
-    }
-
-    .brutal-list li::before {
-      content: "[+] ";
-      font-family: var(--font-mono);
-      font-weight: 700;
-    }
-
-    /* ==================== FILTER BAR ==================== */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .filter-btn {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 0.84rem;
-      text-transform: uppercase;
-      padding: 10px 16px;
-      background: var(--paper);
-      border: var(--border);
-      box-shadow: 4px 4px 0 #111;
-      cursor: pointer;
-      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
-    }
-
-    .filter-btn:hover {
-      background: var(--yellow);
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #111;
-    }
-
-    .filter-btn.active {
-      background: var(--ink);
-      color: var(--yellow);
-      transform: translate(2px, 2px);
-      box-shadow: 2px 2px 0 #111;
-    }
-
-    /* ==================== FULL-WIDTH CASE STUDY ENTRIES ==================== */
-    .entries-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 38px;
-    }
-
-    .entry-stage.hidden {
-      display: none;
-    }
-
-    .entry-card {
-      width: 100%;
-      background: var(--paper);
-      border: var(--border);
-      box-shadow: var(--shadow-lg);
-      overflow: hidden;
-      will-change: transform, box-shadow;
-    }
-
-    .entry-topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 24px;
-      border-bottom: var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .entry-id {
-      background: var(--ink);
-      color: #fff;
-      padding: 4px 10px;
-      margin-right: 10px;
-    }
-
-    .entry-metric-pill {
-      background: var(--paper);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      padding: 4px 12px;
-      font-size: 0.8rem;
-    }
-
-    .entry-grid {
-      display: grid;
-      grid-template-columns: 44% 56%;
-      width: 100%;
-    }
-
-    .entry-info {
-      padding: 28px 28px 26px;
-      border-right: var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .entry-info-inner {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      height: 100%;
-      will-change: transform;
-    }
-
-    .entry-info h3 {
-      font-family: var(--font-display);
-      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-      line-height: 1.15;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .entry-block {
-      margin-bottom: 14px;
-      font-size: 0.94rem;
-    }
-
-    .entry-block-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: var(--ink);
-      color: var(--yellow);
-      padding: 2px 7px;
-      display: inline-block;
-      margin-bottom: 5px;
-    }
-
-    .proof-box {
-      background: var(--bg);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      padding: 12px 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 5px 10px;
-      background: var(--paper);
-      border: var(--border-sm);
-      box-shadow: 2px 2px 0 #111;
-    }
-
-    /* 2.5D Interactive Diagram Stage */
-    .entry-visual {
-      background-color: #FAF8F3;
-      background-image:
-        linear-gradient(to right, #11111112 1px, transparent 1px),
-        linear-gradient(to bottom, #11111112 1px, transparent 1px);
-      background-size: 20px 20px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      perspective: 1100px;
-    }
-
-    .entry-visual-stage {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform-style: preserve-3d;
-      will-change: transform;
-    }
-
-    .visual-caption {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 6px 10px;
-      background: var(--paper);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-      margin-bottom: 14px;
-      transform: translateZ(14px);
-      transition: box-shadow 0.2s ease;
-    }
-
-    .diagram-plane {
-      width: 100%;
-      transform: translateZ(26px);
-      will-change: filter, transform;
-    }
-
-    body.motion-off .entry-visual-stage,
-    body.motion-off .visual-caption,
-    body.motion-off .diagram-plane,
-    body.motion-off .entry-info-inner {
-      transform: none !important;
-      filter: none !important;
-    }
-
-    .diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* ==================== CREDENTIALS ==================== */
-    .cred-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .cred-panel {
-      background: var(--paper);
-      border: var(--border);
-      box-shadow: var(--shadow);
-      height: 100%;
-      will-change: transform, box-shadow;
-      transform-style: preserve-3d;
-    }
-
-    .cred-head {
-      padding: 14px 22px;
-      border-bottom: var(--border);
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    .cred-list {
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .cred-item {
-      padding: 14px 16px;
-      background: var(--bg);
-      border: var(--border-sm);
-      box-shadow: 3px 3px 0 #111;
-    }
-
-    .cred-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 2px;
-    }
-
-    .cred-meta {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #333;
-      margin-bottom: 6px;
-    }
-
-    .cred-desc {
-      font-size: 0.89rem;
-    }
-
-    /* ==================== CONTACT ==================== */
-    .contact-banner {
-      background: var(--yellow);
-      border: var(--border);
-      box-shadow: var(--shadow-lg);
-      padding: 36px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      will-change: transform, box-shadow;
-    }
-
-    .contact-banner h2 {
-      margin-bottom: 8px;
-    }
-
-    .contact-banner p {
-      max-width: 620px;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-
-    footer {
-      margin-top: 32px;
-      background: var(--ink);
-      color: #fff;
-      border-top: var(--border);
-      padding: 24px 0;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      text-transform: uppercase;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    /* ==================== RESPONSIVE ==================== */
-    @media (max-width: 960px) {
-      .entry-grid {
-        grid-template-columns: 1fr;
-      }
-      .entry-info {
-        border-right: none;
-        border-bottom: var(--border);
-      }
-      .stat-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stat-cell:nth-child(2) { border-right: none; }
-      .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: var(--border); }
-      .geo-hide-mobile { display: none; }
-    }
-
-    @media (max-width: 720px) {
-      .tracks-grid, .cred-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-box {
-        padding: 24px 18px;
-      }
-      .stat-grid {
-        margin: 0 -18px -24px;
-        grid-template-columns: 1fr;
-      }
-      .stat-cell {
-        border-right: none;
-        border-bottom: var(--border);
-      }
-      .stat-cell:last-child { border-bottom: none; }
-      .contact-banner { padding: 24px 18px; }
-      .scroll-hud {
-        right: 12px;
-        bottom: 12px;
-        font-size: 0.68rem;
-        padding: 6px 10px;
-      }
-      .visual-caption {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
 </head>
 <body>
-
-  <!--
-    =====================================================================
-    QUICK CUSTOMIZATION BEFORE PUBLISHING (2 MINUTES):
-    1. Search for "YOUR_EMAIL@example.com" -> replace with your email.
-    2. Optional: Add your Zalo / Phone or Google Drive PDF links in #contact.
-    3. Rename this file to "index.html" and drop into Netlify Drop or GitHub Pages.
-    4. Share deep links:
-         your-site.com/#ai        (auto-filters to AI, Data & Automation)
-         your-site.com/#teaching  (auto-filters to Saigon Teaching & STEM)
-    =====================================================================
-  -->
 
   <!-- MULTI-PLANE 2.5D PARALLAX BACKGROUND -->
   <div id="bg-dot-grid" aria-hidden="true"></div>
@@ -1041,6 +39,7 @@
     <div class="wrap nav-bar">
       <a href="#" class="brand">AJ.DUPALE // PORTFOLIO</a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#farmbook" class="nav-featured">FarmBook</a>
         <a href="#tracks">Tracks</a>
         <a href="#work">Case Studies</a>
         <a href="#credentials">Credentials</a>
@@ -1083,9 +82,10 @@
 
           <div class="hero-layer-cta">
             <div class="btn-row">
+              <button type="button" class="btn btn-forest" data-open-farmbook-demo>FARMBOOK LIVE DEMO ▶</button>
               <a class="btn btn-black" href="#contact">HIRE / COLLABORATE →</a>
-              <a class="btn btn-cyan" href="#work" onclick="filterEntries('ai')">AI &amp; AUTOMATION WORK</a>
-              <a class="btn btn-coral" href="#work" onclick="filterEntries('teaching')">SAIGON TEACHING WORK</a>
+              <a class="btn btn-cyan" href="#work" data-filter-trigger="ai">AI &amp; AUTOMATION WORK</a>
+              <a class="btn btn-coral" href="#work" data-filter-trigger="teaching">SAIGON TEACHING WORK</a>
               <a class="btn btn-white" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LINKEDIN ↗</a>
             </div>
           </div>
@@ -1118,12 +118,14 @@
     <div class="marquee-stage" aria-hidden="true">
       <div class="marquee-wrap" id="marquee-wrap">
         <div class="marquee-track" id="marquee-track">
+          <span>★ FARMBOOK: OFFLINE FARM OPS + 2.5D CANVAS SIM</span>
           <span>★ ZALO + ZAPIER + AI AUTOMATION</span>
           <span>★ PYTHON ETL &amp; FARMBRITE DATA PIPELINES</span>
           <span>★ 120-HR TESOL SCIENCE &amp; MATH EDUCATOR</span>
           <span>★ BILINGUAL EN/VI OFFLINE DASHBOARDS</span>
           <span>★ BIOINFORMATICS &amp; SYSTEMS MODELLING</span>
           <span>★ BASED IN DISTRICT 2, SAIGON</span>
+          <span>★ FARMBOOK: OFFLINE FARM OPS + 2.5D CANVAS SIM</span>
           <span>★ ZALO + ZAPIER + AI AUTOMATION</span>
           <span>★ PYTHON ETL &amp; FARMBRITE DATA PIPELINES</span>
           <span>★ 120-HR TESOL SCIENCE &amp; MATH EDUCATOR</span>
@@ -1189,26 +191,191 @@
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">01–05 // FULL-WIDTH CASE STUDIES</div>
+            <div class="sec-kicker">01–06 // FULL-WIDTH CASE STUDIES</div>
             <h2>Systems, Pipelines &amp; Lessons In Action</h2>
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter case studies">
-            <button type="button" class="filter-btn active" data-filter="all" onclick="filterEntries('all')">ALL [05]</button>
-            <button type="button" class="filter-btn" data-filter="ai" onclick="filterEntries('ai')">AI &amp; AUTOMATION [04]</button>
-            <button type="button" class="filter-btn" data-filter="teaching" onclick="filterEntries('teaching')">TEACHING &amp; STEM [03]</button>
+            <button type="button" class="filter-btn active" data-filter="all" data-filter-trigger="all">ALL [06]</button>
+            <button type="button" class="filter-btn" data-filter="ai" data-filter-trigger="ai">AI &amp; AUTOMATION [05]</button>
+            <button type="button" class="filter-btn" data-filter="teaching" data-filter-trigger="teaching">TEACHING &amp; STEM [03]</button>
           </div>
         </div>
 
         <div class="entries-stack">
 
           <!-- ============================================================
-               ENTRY 01: MULTI-FARM CSA AUTOMATION PIPELINE (FLOWCHART)
+               ENTRY 01: FARMBOOK — OFFLINE MULTI-FARM APP & 2.5D CANVAS SIM
+               ============================================================ -->
+          <div class="stage-3d entry-stage" id="farmbook" data-category="ai">
+            <article class="entry-card scroll-3d-card" data-shadow="10">
+              <div class="entry-topbar bg-forest">
+                <div><span class="entry-id">01</span> FARMBOOK // OFFLINE FARM OPS &amp; 2.5D CANVAS SIM</div>
+                <div class="entry-metric-pill">7 MODULES · 21 ACHIEVEMENTS · LIVE WEB APP</div>
+              </div>
+
+              <div class="entry-grid">
+                <div class="entry-info">
+                  <div class="entry-info-inner">
+                    <div>
+                      <h3>Offline Multi-Farm Field Tracker, Task Ledger &amp; Isometric Farm Simulation</h3>
+
+                      <div class="entry-block">
+                        <div class="entry-block-label">PROJECT SUMMARY</div>
+                        <p><strong>FarmBook</strong> is an offline-first multi-farm web application organized across seven modules (<strong>Field</strong>, <strong>Ops</strong>, <strong>Farm</strong>, <strong>Cashbook</strong>, <strong>Studio</strong>, <strong>Crew</strong>, and <strong>FX &amp; Sync</strong>). It combines operational task tracking and a searchable completion/streak ledger (plus animal product logs, inventory alerts, seed bank lots, and livestock ADG weigh-ins) with a reactive <strong>21-milestone achievement system</strong> and a decoupled <strong>2.5D HTML5 Canvas farm simulation</strong> featuring 7 crops (including nitrogen-fixing Crimson Clover), N-P-K/moisture/pH soil heatmaps, 3 autonomous pasture species (chickens, sheep, cows) with produce &amp; breeding, dynamic market P&amp;L, offline catch-up, procedural Web Audio SFX, and versioned <code>localStorage</code> persistence with JSON/CSV export.</p>
+                      </div>
+
+                      <div class="entry-block">
+                        <div class="entry-block-label">MY ROLE &amp; DEVELOPMENT PROCESS</div>
+                        <p>I led the <strong>product concept, feature specification, systems design, and iterative direction</strong> using an <strong>AI-assisted / agentic development workflow</strong>—directing an AI coding agent to handle codebase implementation and technical execution while I defined agricultural domain requirements, reviewed outputs, tested interactive mechanics, and guided each iteration through deployment.</p>
+                      </div>
+
+                      <div class="entry-block">
+                        <div class="entry-block-label">SKILLS APPLIED</div>
+                        <ul class="skills-compact-list">
+                          <li>Product Concept &amp; Feature Specification</li>
+                          <li>AI-Assisted Development Direction &amp; Prompt Engineering</li>
+                          <li>System &amp; Interactive Mechanics Design (connecting task tracking, achievements, and simulation loops)</li>
+                          <li>Iterative QA, Feedback &amp; Acceptance Review</li>
+                          <li>Git / GitHub Workflow &amp; Static Web Deployment (GitHub Pages)</li>
+                        </ul>
+                      </div>
+                    </div>
+
+                    <div>
+                      <div class="entry-block-label">VERIFIED TECH STACK</div>
+                      <div class="chip-row">
+                        <span class="chip chip-farm">React 18</span>
+                        <span class="chip chip-farm">Vite 6</span>
+                        <span class="chip chip-farm">Tailwind CSS 3</span>
+                        <span class="chip chip-farm">HTML5 2D Canvas</span>
+                        <span class="chip chip-farm">OffscreenCanvas</span>
+                        <span class="chip chip-farm">Web Audio API</span>
+                        <span class="chip chip-farm">lucide-react</span>
+                        <span class="chip chip-farm">localStorage</span>
+                        <span class="chip chip-farm">GitHub Pages</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="entry-visual">
+                  <div class="entry-visual-stage">
+                    <div class="visual-caption">
+                      <span>FIG 01 // CLOSED-LOOP ARCHITECTURE: OPS → ACHIEVEMENTS → 2.5D CANVAS</span>
+                      <span>LIVE ON GITHUB PAGES</span>
+                    </div>
+
+                    <div class="diagram-plane">
+                      <!-- NEO-BRUTALIST FARMBOOK SYSTEM ARCHITECTURE SVG -->
+                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FarmBook closed-loop architecture connecting Ops task ledger and streaks through the domain event bus and 21-milestone achievement engine into the deterministic farm simulation and 2.5D isometric HTML5 Canvas renderer">
+                        <defs>
+                          <marker id="arrow-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+                          </marker>
+                        </defs>
+
+                        <!-- Node 1: Ops & Task Ledger -->
+                        <rect x="20" y="20" width="186" height="106" fill="#111111" />
+                        <rect x="14" y="14" width="186" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
+                        <rect x="14" y="14" width="186" height="24" fill="#19532B" stroke="#111111" stroke-width="3" />
+                        <text x="24" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFBF0">01 // OPS &amp; TASK LEDGER</text>
+                        <text x="24" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Real Farm Operations</text>
+                        <text x="24" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Tasks &amp; Daily Streaks</text>
+                        <text x="24" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Products, Seeds &amp; ADG</text>
+                        <text x="24" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Cashbook, Field &amp; Crew</text>
+
+                        <!-- Arrow 1 -> 2 -->
+                        <line x1="200" y1="67" x2="228" y2="67" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
+
+                        <!-- Node 2: Event Bus & Achievements -->
+                        <rect x="242" y="20" width="186" height="106" fill="#111111" />
+                        <rect x="236" y="14" width="186" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
+                        <rect x="236" y="14" width="186" height="24" fill="#FFCA26" stroke="#111111" stroke-width="3" />
+                        <text x="246" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">02 // REWARD BRIDGE</text>
+                        <text x="246" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Event Bus + 21 Milestones</text>
+                        <text x="246" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 4 Categories / 4 Tiers</text>
+                        <text x="246" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Bronze → Platinum</text>
+                        <text x="246" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Grants Coins &amp; Supplies</text>
+
+                        <!-- Arrow 2 -> 3 -->
+                        <line x1="422" y1="67" x2="450" y2="67" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
+
+                        <!-- Node 3: Decoupled Simulation Engine -->
+                        <rect x="464" y="20" width="162" height="106" fill="#111111" />
+                        <rect x="458" y="14" width="162" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
+                        <rect x="458" y="14" width="162" height="24" fill="#A8FF78" stroke="#111111" stroke-width="3" />
+                        <text x="468" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">03 // SIM ENGINE</text>
+                        <text x="468" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Deterministic Core</text>
+                        <text x="468" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 7 Crops + Soil NPK/pH</text>
+                        <text x="468" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 3 Herd Species + P&amp;L</text>
+                        <text x="468" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Offline Catch-Up</text>
+
+                        <!-- Downward Connector from Sim Engine to Canvas Stage -->
+                        <path d="M 539 120 L 539 156 L 320 156 L 320 176" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
+
+                        <!-- Feedback Arrow back to Achievements -->
+                        <path d="M 329 156 L 329 126" fill="none" stroke="#111111" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-fb)" />
+
+                        <!-- Bottom Stage: 2.5D Isometric Canvas + Web Audio + Persistence -->
+                        <rect x="20" y="184" width="606" height="122" fill="#111111" />
+                        <rect x="14" y="178" width="606" height="122" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
+                        <rect x="14" y="178" width="606" height="24" fill="#7DD3FC" stroke="#111111" stroke-width="3" />
+                        <text x="24" y="194" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">04 // INTERACTIVE 2.5D ISOMETRIC CANVAS RENDERER &amp; OFFLINE STORAGE</text>
+
+                        <!-- Mini Isometric Grid Illustration -->
+                        <g transform="translate(36, 214)">
+                          <polygon points="62,8 104,28 62,48 20,28" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
+                          <polygon points="104,28 146,48 104,68 62,48" fill="#FFCA26" stroke="#111" stroke-width="2.5" />
+                          <polygon points="20,28 62,48 20,68 -22,48" fill="#88381C" stroke="#111" stroke-width="2.5" />
+                          <polygon points="62,48 104,68 62,88 20,68" fill="#19532B" stroke="#111" stroke-width="2.5" />
+                          <circle cx="62" cy="24" r="5" fill="#DB2E17" stroke="#111" stroke-width="2" />
+                          <circle cx="104" cy="44" r="6" fill="#FFFBF0" stroke="#111" stroke-width="2" />
+                        </g>
+
+                        <!-- Right Details inside Bottom Stage -->
+                        <rect x="202" y="212" width="194" height="76" fill="#F4F1EA" stroke="#111" stroke-width="2" />
+                        <text x="212" y="230" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">HTML5 CANVAS + AUDIO</text>
+                        <text x="212" y="248" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• OffscreenCanvas Cache</text>
+                        <text x="212" y="264" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Soil Heatmap Overlays</text>
+                        <text x="212" y="280" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Web Audio Synth SFX</text>
+
+                        <rect x="410" y="212" width="196" height="76" fill="#F4F1EA" stroke="#111" stroke-width="2" />
+                        <text x="420" y="230" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">OFFLINE-FIRST DATA</text>
+                        <text x="420" y="248" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Versioned localStorage</text>
+                        <text x="420" y="264" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• PIN Roles &amp; Undo/Redo</text>
+                        <text x="420" y="280" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• JSON / CSV Export</text>
+
+                        <!-- Bottom Status Bar -->
+                        <rect x="14" y="320" width="606" height="36" fill="#111111" />
+                        <text x="317" y="342" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#FFCA26">COMPILED SINGLE-FILE VITE BUILD  |  ZERO BACKEND REQUIRED  |  DEPLOYED ON GITHUB PAGES</text>
+                      </svg>
+                    </div>
+
+                    <div class="demo-action-bar">
+                      <div class="demo-action-meta">
+                        <span>INTERACTIVE PRODUCTION BUILD // FARMBOOK V5</span>
+                        <span>GITHUB PAGES LIVE SUB-APP</span>
+                      </div>
+                      <div class="demo-action-buttons">
+                        <button type="button" class="btn btn-forest btn-sm" data-open-farmbook-demo>▶ LAUNCH LIVE DEMO</button>
+                        <a class="btn btn-lime btn-sm" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">OPEN FULLSCREEN ↗</a>
+                        <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/farmbook" target="_blank" rel="noopener">GITHUB REPO ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- ============================================================
+               ENTRY 02: MULTI-FARM CSA AUTOMATION PIPELINE (FLOWCHART)
                ============================================================ -->
           <div class="stage-3d entry-stage" data-category="ai">
             <article class="entry-card scroll-3d-card" data-shadow="10">
               <div class="entry-topbar bg-yellow">
-                <div><span class="entry-id">01</span> MULTI-FARM CSA AUTOMATION PIPELINE</div>
+                <div><span class="entry-id">02</span> MULTI-FARM CSA AUTOMATION PIPELINE</div>
                 <div class="entry-metric-pill">SELL-THROUGH: 13% → 26% // 4 FARMS SYNCED</div>
               </div>
 
@@ -1247,7 +414,7 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 01 // AUTOMATION ARCHITECTURE FLOWCHART</span>
+                      <span>FIG 02 // AUTOMATION ARCHITECTURE FLOWCHART</span>
                       <span>STATUS: PRODUCTION WORKFLOW</span>
                     </div>
 
@@ -1349,7 +516,7 @@
           <div class="stage-3d entry-stage" data-category="ai">
             <article class="entry-card scroll-3d-card" data-shadow="10">
               <div class="entry-topbar bg-cyan">
-                <div><span class="entry-id">02</span> PYTHON DATA PIPELINE &amp; FARMBOOK DIGITIZATION</div>
+                <div><span class="entry-id">03</span> PYTHON DATA PIPELINE &amp; FARMBOOK DIGITIZATION</div>
                 <div class="entry-metric-pill">445+ VARIETIES · 169 SPECIES · 84 LIVESTOCK</div>
               </div>
 
@@ -1388,7 +555,7 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 02 // ETL DATA PIPELINE &amp; DATABASE SYNC SCHEMA</span>
+                      <span>FIG 03 // ETL DATA PIPELINE &amp; DATABASE SYNC SCHEMA</span>
                       <span>METRIC STANDARDIZATION</span>
                     </div>
 
@@ -1497,7 +664,7 @@
           <div class="stage-3d entry-stage" data-category="ai teaching">
             <article class="entry-card scroll-3d-card" data-shadow="10">
               <div class="entry-topbar bg-lime">
-                <div><span class="entry-id">03</span> BILINGUAL EN/VN FIELD OPS &amp; OFFLINE DASHBOARD</div>
+                <div><span class="entry-id">04</span> BILINGUAL EN/VN FIELD OPS &amp; OFFLINE DASHBOARD</div>
                 <div class="entry-metric-pill">ZERO-INTERNET UX · 88 HEAT-RATED CROPS · 80+ LABELS</div>
               </div>
 
@@ -1535,7 +702,7 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 03 // 3-BOARD SYSTEM + HEAT SHIFT + OFFLINE UI WIREFRAME</span>
+                      <span>FIG 04 // 3-BOARD SYSTEM + HEAT SHIFT + OFFLINE UI WIREFRAME</span>
                       <span>BILINGUAL EN / VI</span>
                     </div>
 
@@ -1639,7 +806,7 @@
           <div class="stage-3d entry-stage" data-category="teaching">
             <article class="entry-card scroll-3d-card" data-shadow="10">
               <div class="entry-topbar bg-coral">
-                <div><span class="entry-id">04</span> HIGH SCHOOL CHEMISTRY: ATOMIC STRUCTURE LESSON KIT</div>
+                <div><span class="entry-id">05</span> HIGH SCHOOL CHEMISTRY: ATOMIC STRUCTURE LESSON KIT</div>
                 <div class="entry-metric-pill">120-HR TESOL · 9 SLIDES · KINESTHETIC ACTIVITY</div>
               </div>
 
@@ -1677,7 +844,7 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 04 // ATOMIC ANALOGY MODEL &amp; 45-MIN LESSON ARCHITECTURE</span>
+                      <span>FIG 05 // ATOMIC ANALOGY MODEL &amp; 45-MIN LESSON ARCHITECTURE</span>
                       <span>DEMO-READY KIT</span>
                     </div>
 
@@ -1778,7 +945,7 @@
           <div class="stage-3d entry-stage" data-category="ai teaching">
             <article class="entry-card scroll-3d-card" data-shadow="10">
               <div class="entry-topbar bg-violet">
-                <div><span class="entry-id">05</span> SYSTEMS MODELLING, BIOINFORMATICS &amp; SEED BANK PROGRAM</div>
+                <div><span class="entry-id">06</span> SYSTEMS MODELLING, BIOINFORMATICS &amp; SEED BANK PROGRAM</div>
                 <div class="entry-metric-pill">UPLB BS · IRRI BIOINFORMATICS · ECHO ASIA</div>
               </div>
 
@@ -1817,7 +984,7 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 05 // CIRCULAR SYSTEMS LOOP &amp; 12-MONTH SEED BANK CYCLE</span>
+                      <span>FIG 06 // CIRCULAR SYSTEMS LOOP &amp; 12-MONTH SEED BANK CYCLE</span>
                       <span>QUANTITATIVE STEM</span>
                     </div>
 
@@ -1923,7 +1090,7 @@
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">06 // VERIFIED BACKGROUND</div>
+            <div class="sec-kicker">07 // VERIFIED BACKGROUND</div>
             <h2>Experience, Education &amp; Certifications</h2>
           </div>
         </div>
@@ -1985,6 +1152,17 @@
             </div>
           </div>
         </div>
+
+        <div class="cv-strip">
+          <div>
+            <div class="cv-strip-label">DOWNLOADABLE CVS // PDF DOCUMENTS</div>
+            <div class="cv-strip-sub">Track-specific resumes hosted directly in this repository.</div>
+          </div>
+          <div class="btn-row" style="margin-bottom:0;">
+            <a class="btn btn-cyan btn-sm" href="./cv/Alpha-Joseph-Dupale-AI-Automation-CV.pdf" target="_blank" rel="noopener">AI &amp; AUTOMATION CV (PDF) ↗</a>
+            <a class="btn btn-coral btn-sm" href="./cv/Alpha-Joseph-Dupale-Teaching-CV.pdf" target="_blank" rel="noopener">TEACHING &amp; STEM CV (PDF) ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1993,13 +1171,13 @@
       <div class="wrap stage-3d">
         <div class="contact-banner scroll-3d-card" data-shadow="10">
           <div>
-            <div class="sec-kicker">07 // LET'S WORK TOGETHER</div>
+            <div class="sec-kicker">08 // LET'S WORK TOGETHER</div>
             <h2>Ready for Saigon Classrooms or Remote AI Teams.</h2>
             <p>Based in District 2, Ho Chi Minh City (Saigon). Available immediately for in-person STEM/English demo lessons in HCMC or remote AI evaluation, data cleaning, and workflow automation engagements.</p>
           </div>
           <div class="btn-row" style="margin-bottom:0;">
-            <!-- Replace YOUR_EMAIL@example.com with your real email address -->
-            <a class="btn btn-black" href="mailto:YOUR_EMAIL@example.com?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale">EMAIL ME →</a>
+            <a class="btn btn-black" href="mailto:aadupale@up.edu.ph?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale">EMAIL ME →</a>
+            <a class="btn btn-white" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GITHUB ↗</a>
             <a class="btn btn-white" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LINKEDIN ↗</a>
           </div>
         </div>
@@ -2010,479 +1188,37 @@
   <footer>
     <div class="wrap footer-inner">
       <span>© 2026 ALPHA JOSEPH DUPALE // SAIGON, VIETNAM</span>
-      <span>EN · FIL · VI // STATIC HTML · ZERO TRACKERS</span>
+      <span>EN · FIL · VI // VITE STATIC BUILD · GITHUB PAGES</span>
     </div>
   </footer>
 
-  <script>
-    /**
-     * =========================================================================
-     * 3D / 2.5D MOTION SCROLL ENGINE & PORTFOLIO INTERACTION CONTROLLER
-     * -------------------------------------------------------------------------
-     * - Smooth rAF scroll interpolation with lerp damping & velocity tracking
-     * - Multi-plane 2.5D background dot-grid & floating brutalist geo shapes
-     * - Hero layered 2.5D pointer tilt + scroll-linked 3D recession
-     * - Velocity-reactive 3D marquee skew & smooth speed boost
-     * - Scroll-scrubbed 3D card reveals with dynamic brutalist shadow extrusion
-     * - Split-plane 2.5D inner parallax + interactive hover-tilt diagram planes
-     * - Respects prefers-reduced-motion + manual 3D: ON / OFF toggle
-     * =========================================================================
-     */
+  <!-- FARMBOOK INTERACTIVE LIVE DEMO MODAL -->
+  <div id="farmbook-demo-modal" class="demo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farmbook-demo-title" hidden>
+    <div class="demo-modal">
+      <div class="demo-modal-header">
+        <div class="demo-modal-title" id="farmbook-demo-title">
+          <span>FARMBOOK // LIVE INTERACTIVE APP</span>
+          <span class="demo-status-badge">GITHUB PAGES</span>
+        </div>
+        <div class="demo-modal-controls">
+          <a class="btn btn-lime btn-sm" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">OPEN FULLSCREEN ↗</a>
+          <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/farmbook" target="_blank" rel="noopener">SOURCE ↗</a>
+          <button type="button" id="farmbook-demo-close" class="btn btn-black btn-sm" aria-label="Close FarmBook live demo">CLOSE [ESC]</button>
+        </div>
+      </div>
+      <div class="demo-modal-body">
+        <div id="farmbook-demo-loader" class="demo-iframe-loader">LOADING FARMBOOK PRODUCTION BUILD…</div>
+        <iframe
+          id="farmbook-demo-iframe"
+          class="demo-iframe"
+          title="FarmBook Live Interactive Application"
+          src="about:blank"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+  </div>
 
-    (function () {
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      const state = {
-        motionEnabled: !prefersReduced,
-        isMobile: window.innerWidth <= 960,
-        isCoarsePointer: window.matchMedia('(pointer: coarse)').matches,
-        targetY: window.scrollY || 0,
-        smoothY: window.scrollY || 0,
-        velocity: 0,
-        maxScroll: 1,
-        viewportH: window.innerHeight || 800,
-        viewportW: window.innerWidth || 1200,
-        marqueeOffset: 0,
-        marqueeHalfWidth: 0,
-        marqueeHovered: false,
-        heroPointer: { targetX: 0, targetY: 0, currentX: 0, currentY: 0 },
-        lastDisplayTilt: 0,
-        cardMetrics: [],
-        visualStages: []
-      };
-
-      // DOM References
-      const body = document.body;
-      const toggleBtn = document.getElementById('motion-toggle');
-      const toggleLabel = document.getElementById('motion-toggle-label');
-      const progressFill = document.getElementById('scroll-progress-fill');
-      const hudPct = document.getElementById('hud-pct');
-      const hudMode = document.getElementById('hud-mode');
-      const hudAngle = document.getElementById('hud-angle');
-      const bgDotGrid = document.getElementById('bg-dot-grid');
-      const geoShapes = Array.from(document.querySelectorAll('.geo-shape'));
-      const heroStage = document.getElementById('hero-stage');
-      const heroBox = document.getElementById('hero-box');
-      const marqueeWrap = document.getElementById('marquee-wrap');
-      const marqueeTrack = document.getElementById('marquee-track');
-      const scrollCards = Array.from(document.querySelectorAll('.scroll-3d-card'));
-
-      // Utility helpers
-      const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
-      const lerp = (a, b, t) => a + (b - a) * t;
-
-      /**
-       * Compute exact document-space Y position of an element independent of CSS transforms
-       * by measuring its untransformed stage parent.
-       */
-      function getDocumentTop(el) {
-        let top = 0;
-        let node = el;
-        while (node) {
-          top += node.offsetTop || 0;
-          node = node.offsetParent;
-        }
-        return top;
-      }
-
-      /**
-       * Cache layout coordinates for all 3D scroll cards & marquee width.
-       * Called on load, resize, font load, and filter changes.
-       */
-      function recalcLayout() {
-        try {
-          state.viewportH = window.innerHeight || 800;
-          state.viewportW = window.innerWidth || 1200;
-          state.isMobile = state.viewportW <= 960;
-          state.maxScroll = Math.max(
-            1,
-            document.documentElement.scrollHeight - state.viewportH
-          );
-
-          if (marqueeTrack) {
-            state.marqueeHalfWidth = marqueeTrack.scrollWidth / 2 || 1200;
-          }
-
-          state.cardMetrics = scrollCards.map(card => {
-            const stage = card.parentElement || card;
-            const isHidden = stage.classList.contains('hidden');
-            const top = isHidden ? 0 : getDocumentTop(stage);
-            const height = isHidden ? 0 : stage.offsetHeight;
-            const baseShadow = parseFloat(card.dataset.shadow || '7');
-            const side = card.dataset.side || 'center';
-            const infoInner = card.querySelector('.entry-info-inner');
-            const visualEl = card.querySelector('.entry-visual');
-            return { card, stage, isHidden, top, height, baseShadow, side, infoInner, visualEl };
-          });
-        } catch (err) {
-          console.error('Layout recalculation error:', err);
-        }
-      }
-
-      /**
-       * Setup interactive 2.5D hover-tilt stages for all 5 case study SVG diagrams.
-       */
-      function initDiagramStages() {
-        const visuals = Array.from(document.querySelectorAll('.entry-visual'));
-        state.visualStages = visuals.map(visual => {
-          const stage = visual.querySelector('.entry-visual-stage');
-          const plane = visual.querySelector('.diagram-plane');
-          const item = {
-            visual,
-            stage,
-            plane,
-            targetRx: 0,
-            targetRy: 0,
-            currRx: 0,
-            currRy: 0,
-            scrollOffsetY: 0,
-            hovering: false
-          };
-
-          visual.addEventListener('pointermove', (e) => {
-            if (!state.motionEnabled || state.isMobile || state.isCoarsePointer) return;
-            const rect = visual.getBoundingClientRect();
-            const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;  // -1 to +1
-            const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;  // -1 to +1
-            item.hovering = true;
-            item.targetRy = clamp(nx * 6.5, -6.5, 6.5);
-            item.targetRx = clamp(-ny * 5.5, -5.5, 5.5);
-          });
-
-          visual.addEventListener('pointerleave', () => {
-            item.hovering = false;
-            item.targetRx = 0;
-            item.targetRy = 0;
-          });
-
-          return item;
-        });
-      }
-
-      /**
-       * Setup Hero 2.5D pointer-tilt interaction on desktop.
-       */
-      function initHeroPointer() {
-        if (!heroStage) return;
-        heroStage.addEventListener('pointermove', (e) => {
-          if (!state.motionEnabled || state.isMobile || state.isCoarsePointer) return;
-          const rect = heroStage.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-          state.heroPointer.targetY = clamp(nx * 4.0, -4.0, 4.0);
-          state.heroPointer.targetX = clamp(-ny * 3.6, -3.6, 3.6);
-        });
-
-        heroStage.addEventListener('pointerleave', () => {
-          state.heroPointer.targetX = 0;
-          state.heroPointer.targetY = 0;
-        });
-      }
-
-      /**
-       * Setup Marquee hover pause.
-       */
-      function initMarqueeHover() {
-        if (!marqueeWrap) return;
-        marqueeWrap.addEventListener('mouseenter', () => { state.marqueeHovered = true; });
-        marqueeWrap.addEventListener('mouseleave', () => { state.marqueeHovered = false; });
-      }
-
-      /**
-       * Reset all inline 3D transforms & dynamic shadows cleanly when 3D mode is toggled OFF.
-       */
-      function resetAll3DStyles() {
-        if (bgDotGrid) bgDotGrid.style.transform = '';
-        geoShapes.forEach(s => { s.style.transform = ''; });
-        if (heroBox) {
-          heroBox.style.transform = '';
-          heroBox.style.boxShadow = '';
-        }
-        if (marqueeWrap) marqueeWrap.style.transform = '';
-        if (marqueeTrack) marqueeTrack.style.transform = '';
-
-        state.cardMetrics.forEach(m => {
-          m.card.style.transform = '';
-          m.card.style.boxShadow = '';
-          if (m.infoInner) m.infoInner.style.transform = '';
-        });
-
-        state.visualStages.forEach(v => {
-          if (v.stage) v.stage.style.transform = '';
-          if (v.plane) v.plane.style.filter = '';
-        });
-      }
-
-      /**
-       * Update Toggle UI and body class.
-       */
-      function applyMotionState() {
-        body.classList.toggle('motion-off', !state.motionEnabled);
-        if (toggleBtn && toggleLabel) {
-          toggleBtn.classList.toggle('is-on', state.motionEnabled);
-          toggleBtn.setAttribute('aria-pressed', String(state.motionEnabled));
-          toggleLabel.textContent = state.motionEnabled ? '3D: ON' : '3D: OFF';
-        }
-        if (hudMode) {
-          hudMode.textContent = state.motionEnabled ? '2.5D' : 'FLAT';
-        }
-        if (!state.motionEnabled) {
-          resetAll3DStyles();
-          if (hudAngle) hudAngle.textContent = '0.0°';
-        } else {
-          recalcLayout();
-        }
-      }
-
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-          state.motionEnabled = !state.motionEnabled;
-          applyMotionState();
-        });
-      }
-
-      /**
-       * Main requestAnimationFrame loop driving smooth 3D/2.5D scroll motion.
-       */
-      let prevTime = performance.now();
-
-      function tick(now) {
-        const dt = Math.min((now - prevTime) / 16.6667, 2.5); // Normalized to 60fps
-        prevTime = now;
-
-        state.targetY = window.scrollY || window.pageYOffset || 0;
-        const prevSmoothY = state.smoothY;
-        const lerpFactor = state.motionEnabled ? 1 - Math.pow(1 - 0.13, dt) : 1;
-        state.smoothY = lerp(state.smoothY, state.targetY, lerpFactor);
-
-        // Snap tiny subpixel remainder
-        if (Math.abs(state.targetY - state.smoothY) < 0.05) {
-          state.smoothY = state.targetY;
-        }
-
-        const rawVel = (state.smoothY - prevSmoothY) / Math.max(dt, 0.25);
-        state.velocity = lerp(state.velocity, rawVel, 0.18);
-
-        // Scroll Progress Bar + HUD Percentage (always active)
-        const progress = clamp(state.smoothY / state.maxScroll, 0, 1);
-        if (progressFill) {
-          progressFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-        }
-        if (hudPct) {
-          const pctStr = String(Math.round(progress * 100)).padStart(2, '0');
-          hudPct.textContent = `SCROLL ${pctStr}%`;
-        }
-
-        if (state.motionEnabled) {
-          const amp = state.isMobile ? 0.52 : 1.0;
-
-          // 1. Multi-Plane 2.5D Background Dot-Grid (0.25x speed, seamless 22px modulo)
-          if (bgDotGrid) {
-            const dotShift = -((state.smoothY * 0.25) % 22);
-            bgDotGrid.style.transform = `translate3d(0, ${dotShift.toFixed(2)}px, 0)`;
-          }
-
-          // 2. Floating Neo-Brutalist 2.5D Geometric Shapes (varying parallax depths)
-          const wrapRange = state.viewportH + 260;
-          for (let i = 0; i < geoShapes.length; i++) {
-            const el = geoShapes[i];
-            const depth = parseFloat(el.dataset.depth || '0.25');
-            const rotFactor = parseFloat(el.dataset.rot || '0');
-            // Smooth continuous vertical drift wrapped gently inside viewport band
-            const shift = -((state.smoothY * depth) % wrapRange);
-            const rot = (state.smoothY * rotFactor) % 360;
-            el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-          }
-
-          // 3. Hero 2.5D Pointer Tilt + Scroll Recession
-          if (heroBox) {
-            state.heroPointer.currentX = lerp(state.heroPointer.currentX, state.heroPointer.targetX, 0.1 * dt);
-            state.heroPointer.currentY = lerp(state.heroPointer.currentY, state.heroPointer.targetY, 0.1 * dt);
-
-            const heroScrollRatio = clamp(state.smoothY / Math.max(state.viewportH * 0.85, 420), 0, 1);
-            const scrollPitchX = heroScrollRatio * -9.5 * amp;
-            const scrollLiftY = heroScrollRatio * 26 * amp;
-            const scrollScale = 1 - heroScrollRatio * 0.04 * amp;
-
-            const finalRx = state.heroPointer.currentX + scrollPitchX;
-            const finalRy = state.heroPointer.currentY;
-
-            heroBox.style.transform = `translate3d(0, ${scrollLiftY.toFixed(2)}px, 0) rotateX(${finalRx.toFixed(2)}deg) rotateY(${finalRy.toFixed(2)}deg) scale(${scrollScale.toFixed(4)})`;
-
-            const sx = clamp(10 - finalRy * 1.15, 4, 16);
-            const sy = clamp(10 + finalRx * 0.85, 4, 16);
-            heroBox.style.boxShadow = `${sx.toFixed(1)}px ${sy.toFixed(1)}px 0px #111111`;
-          }
-
-          // 4. Scroll-Velocity Reactive 3D Marquee
-          if (marqueeWrap && marqueeTrack && state.marqueeHalfWidth > 0) {
-            const velClamped = clamp(state.velocity, -48, 48);
-            const skewDeg = clamp(-velClamped * 0.18 * amp, -7, 7);
-            const tiltX = clamp(velClamped * 0.22 * amp, -8, 8);
-            marqueeWrap.style.transform = `rotateX(${tiltX.toFixed(2)}deg) skewX(${skewDeg.toFixed(2)}deg)`;
-
-            if (!state.marqueeHovered) {
-              const baseSpeed = 0.85;
-              const velBoost = Math.abs(velClamped) * 0.22;
-              state.marqueeOffset = (state.marqueeOffset + (baseSpeed + velBoost) * dt) % state.marqueeHalfWidth;
-            }
-            marqueeTrack.style.transform = `translate3d(${-state.marqueeOffset.toFixed(2)}px, 0, 0)`;
-          }
-
-          // 5. Scroll-Scrubbed 3D Perspective Reveals & Split-Plane Parallax on All Cards
-          const vpCenter = state.viewportH * 0.5;
-          let dominantTilt = 0;
-          let minCenterDist = Infinity;
-
-          for (let i = 0; i < state.cardMetrics.length; i++) {
-            const m = state.cardMetrics[i];
-            if (m.isHidden) continue;
-
-            const cardTopInVp = m.top - state.smoothY;
-            const cardCenterInVp = cardTopInVp + m.height * 0.5;
-            // Normalized distance from viewport center: +1 below, 0 center, -1 above
-            const norm = clamp((cardCenterInVp - vpCenter) / (state.viewportH * 0.72), -1.35, 1.35);
-
-            let rx = 0;
-            let ry = 0;
-            let ty = 0;
-            let sc = 1;
-
-            if (norm > 0.22) {
-              // Entering from below: smooth ease from 11deg pitch -> flat lock
-              const t = clamp((norm - 0.22) / 0.88, 0, 1);
-              const ease = t * t * (3 - 2 * t); // smoothstep
-              rx = ease * 11.0 * amp;
-              ty = ease * 44.0 * amp;
-              sc = 1 - ease * 0.035 * amp;
-
-              // Two-column opposing rotateY entrance angles (desktop)
-              if (!state.isMobile) {
-                if (m.side === 'left') ry = ease * 5.5;
-                else if (m.side === 'right') ry = ease * -5.5;
-              }
-            } else if (norm < -0.35) {
-              // Subtle exit pitch leaving top edge
-              const t = clamp((-norm - 0.35) / 0.85, 0, 1);
-              const ease = t * t * (3 - 2 * t);
-              rx = -ease * 4.5 * amp;
-              ty = -ease * 10.0 * amp;
-              sc = 1 - ease * 0.016 * amp;
-            }
-
-            m.card.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
-
-            // Dynamic Neo-Brutalist Hard Shadow Extrusion matching 3D pitch/yaw
-            const sx = clamp(m.baseShadow - ry * 0.85, 3, m.baseShadow + 6);
-            const sy = clamp(m.baseShadow + rx * 0.72, 3, m.baseShadow + 8);
-            m.card.style.boxShadow = `${sx.toFixed(1)}px ${sy.toFixed(1)}px 0px #111111`;
-
-            // Track dominant visible card angle for HUD display
-            const absDist = Math.abs(norm);
-            if (absDist < minCenterDist) {
-              minCenterDist = absDist;
-              dominantTilt = rx;
-            }
-
-            // 2.5D Split-Plane Inner Parallax inside the 5 Full-Width Case Studies
-            if (m.infoInner) {
-              const infoShift = state.isMobile ? 0 : clamp(norm * -9, -11, 11);
-              m.infoInner.style.transform = `translate3d(0, ${infoShift.toFixed(2)}px, 0)`;
-            }
-            if (m.visualEl) {
-              const vObj = state.visualStages.find(v => v.visual === m.visualEl);
-              if (vObj) {
-                vObj.scrollOffsetY = state.isMobile ? 0 : clamp(norm * 10, -12, 12);
-              }
-            }
-          }
-
-          // 6. Interactive 2.5D Hover Tilt + Elevated SVG Diagram Plane
-          for (let i = 0; i < state.visualStages.length; i++) {
-            const v = state.visualStages[i];
-            v.currRx = lerp(v.currRx, v.targetRx, 0.14 * dt);
-            v.currRy = lerp(v.currRy, v.targetRy, 0.14 * dt);
-
-            if (v.stage) {
-              v.stage.style.transform = `translate3d(0, ${v.scrollOffsetY.toFixed(2)}px, 0) rotateX(${v.currRx.toFixed(2)}deg) rotateY(${v.currRy.toFixed(2)}deg)`;
-            }
-            if (v.plane) {
-              // Crisp dynamic offset drop-shadow so SVG feels physically elevated on Z-plane
-              const dx = clamp(3 - v.currRy * 1.15, -6, 12);
-              const dy = clamp(4 + v.currRx * 1.15, -4, 12);
-              v.plane.style.filter = `drop-shadow(${dx.toFixed(1)}px ${dy.toFixed(1)}px 0px rgba(17, 17, 17, 0.22))`;
-            }
-          }
-
-          // Update HUD live Z-tilt readout
-          state.lastDisplayTilt = lerp(state.lastDisplayTilt, dominantTilt, 0.2);
-          if (hudAngle) {
-            const sign = state.lastDisplayTilt > 0.05 ? '+' : '';
-            hudAngle.textContent = `${sign}${state.lastDisplayTilt.toFixed(1)}°`;
-          }
-        }
-
-        requestAnimationFrame(tick);
-      }
-
-      /**
-       * Expose filterEntries globally for inline onclick handlers & deep links (#ai, #teaching).
-       */
-      window.filterEntries = function filterEntries(category) {
-        const buttons = document.querySelectorAll('.filter-btn');
-        const stages = document.querySelectorAll('.entry-stage');
-
-        buttons.forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.filter === category);
-        });
-
-        stages.forEach(stage => {
-          const cats = (stage.dataset.category || '').split(' ');
-          if (category === 'all' || cats.includes(category)) {
-            stage.classList.remove('hidden');
-          } else {
-            stage.classList.add('hidden');
-          }
-        });
-
-        // Recalculate 3D card positions cleanly after filter visibility changes
-        recalcLayout();
-        requestAnimationFrame(recalcLayout);
-      };
-
-      // Handle hash targeting (#ai or #teaching)
-      function applyHashFilter() {
-        const hash = window.location.hash.replace('#', '');
-        if (hash === 'ai' || hash === 'teaching') {
-          window.filterEntries(hash);
-        }
-      }
-
-      // Initialize everything cleanly on DOM ready and window load
-      window.addEventListener('DOMContentLoaded', () => {
-        initDiagramStages();
-        initHeroPointer();
-        initMarqueeHover();
-        applyHashFilter();
-        applyMotionState();
-        recalcLayout();
-        requestAnimationFrame(tick);
-      });
-
-      window.addEventListener('load', recalcLayout);
-      window.addEventListener('hashchange', applyHashFilter);
-
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(recalcLayout, 80);
-      });
-
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(recalcLayout);
-      }
-    })();
-  </script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
-```

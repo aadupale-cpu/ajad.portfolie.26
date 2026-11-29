@@ -1,0 +1,20 @@
+{
+  "name": "ajad-portfolie-26",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js --configLoader native",
+    "build": "node ./node_modules/vite/bin/vite.js build --configLoader native",
+    "preview": "node ./node_modules/vite/bin/vite.js preview --configLoader native"
+  },
+  "devDependencies": {
+    "esbuild": "npm:esbuild-wasm@^0.25.12",
+    "rollup": "npm:@rollup/wasm-node@^4.34.0",
+    "vite": "^6.2.0"
+  },
+  "overrides": {
+    "esbuild": "$esbuild",
+    "rollup": "$rollup"
+  }
+}
