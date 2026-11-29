@@ -884,6 +884,37 @@ h2 {
   gap: 10px;
 }
 
+.media-links-divider {
+  border-top: 2px dashed rgba(17, 17, 17, 0.28);
+  padding-top: 10px;
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.media-link-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--border-sm);
+  box-shadow: 2px 2px 0 #111;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+}
+
+.media-link-pill:hover {
+  background: var(--yellow);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #111;
+}
+
 body.motion-off .entry-visual-stage,
 body.motion-off .visual-caption,
 body.motion-off .diagram-plane,
