@@ -930,6 +930,106 @@ body.motion-off .entry-info-inner {
   display: block;
 }
 
+/* ==================== FIELD DOCUMENTATION PHOTO GALLERY ==================== */
+.sec-sub {
+  max-width: 720px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #222;
+  margin-top: 8px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.photo-card {
+  background: var(--paper);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.photo-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-bottom: var(--border);
+  background: var(--ink);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.photo-card:hover .photo-frame img {
+  transform: scale(1.04);
+}
+
+.photo-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: var(--border-sm);
+  box-shadow: 3px 3px 0 #111;
+}
+
+.photo-caption {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.photo-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.photo-caption p {
+  font-size: 0.88rem;
+  color: #222;
+  line-height: 1.48;
+}
+
+.album-banner {
+  margin-top: 26px;
+  background: var(--lime);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
 /* ==================== CREDENTIALS ==================== */
 .cred-grid {
   display: grid;
@@ -1144,6 +1244,7 @@ footer {
 @media (max-width: 960px) {
   .entry-grid { grid-template-columns: 1fr; }
   .entry-info { border-right: none; border-bottom: var(--border); }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); }
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
   .stat-cell:nth-child(2) { border-right: none; }
   .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: var(--border); }
@@ -1151,7 +1252,7 @@ footer {
 }
 
 @media (max-width: 720px) {
-  .tracks-grid, .cred-grid { grid-template-columns: 1fr; }
+  .tracks-grid, .cred-grid, .photo-grid { grid-template-columns: 1fr; }
   .hero-box { padding: 24px 18px; }
   .stat-grid { margin: 0 -18px -24px; grid-template-columns: 1fr; }
   .stat-cell { border-right: none; border-bottom: var(--border); }
