@@ -1262,16 +1262,16 @@
                 <div class="entry-info">
                   <div class="entry-info-inner">
                     <div>
-                      <h3>Client Concept App: Watercolor Offline POS, Cat Welfare &amp; Mystery Gacha</h3>
+                      <h3>Client Concept App: PIN Login, Companion Cat Picker &amp; Offline Watercolor POS</h3>
 
                       <div class="entry-block">
                         <div class="entry-block-label">PROJECT SUMMARY</div>
-                        <p><strong>Mèo Mây Café</strong> is a white-label, offline-first <strong>Cat Cafe POS &amp; Companion PWA</strong> built for a client’s concept café in Vietnam (bilingual <strong>Vietnamese &amp; English</strong>). Designed in a calm <em>Kyoto Matcha &amp; Paper</em> watercolor aesthetic with 8 custom hand-painted cat illustrations, it covers counter sales, modifiers, cash &amp; shift reconciliation, UTF-8 BOM CSV export, <strong>VietQR automatic bank-transfer confirmation</strong> (SePay webhook adapter + SSE push + built-in demo simulator), welfare-guarded cat tiers &amp; <strong>Mystery Cat Gacha</strong>, timed companion sessions with overtime/swap/treat caps, opt-in loyalty, automatic recipe stock deduction, and an <strong>Owner Analytics Dashboard</strong>.</p>
+                        <p><strong>Mèo Mây Café</strong> is a white-label, offline-first <strong>Cat Cafe POS &amp; Companion PWA</strong> built for a client’s concept café in Vietnam (bilingual <strong>Vietnamese &amp; English</strong>). Visitors can immediately test the <strong>Role-Based PIN Login</strong> (Staff <code>1234</code>, Manager <code>5678</code>, Owner <code>9999</code> with PBKDF2 hashing and a persisted 5-attempt lockout) and the <strong>Select Companion Cat</strong> flow: browse 6 hand-painted watercolor cats with customizable tiers (<em>Kitten</em>, <em>Classic</em>, <em>Star VIP</em>), live <code>On floor / Resting / Off</code> welfare guards that block resting cats from assignment, and a <strong>Mystery Cat Gacha</strong> for undecided guests. It also includes counter sales, modifiers, cash &amp; shift reconciliation, UTF-8 BOM CSV export, <strong>VietQR auto-confirm</strong> (SePay webhook + SSE + demo simulator), timed companion sessions with overtime/swap/treat caps, opt-in loyalty, recipe stock deduction, and an <strong>Owner Analytics Dashboard</strong>.</p>
                       </div>
 
                       <div class="entry-block">
                         <div class="entry-block-label">MY ROLE &amp; DEVELOPMENT PROCESS</div>
-                        <p>I audited and upgraded the initial build brief before writing code—fixing sync metadata, offline session pause/swap logging, ingredient margin formulas, and Vietnamese bank memo normalization—then directed a <strong>6-phase full-stack build</strong> with <strong>zero-zoom 360px mobile responsiveness</strong>, client photo/menu/webhook customization tools, <strong>32 passing Vitest unit &amp; webhook integration tests</strong>, and dual deployment (offline-installable GitHub Pages preview + root <code>/</code> self-hosting).</p>
+                        <p>I audited and upgraded the initial build brief before writing code (fixing sync metadata, offline session pause/swap logging, ingredient margin formulas, and Vietnamese bank memo normalization), then directed a <strong>6-phase full-stack build</strong> with <strong>zero-zoom 360px mobile responsiveness</strong>, client photo/menu/webhook customization tools, <strong>32 passing Vitest unit &amp; webhook integration tests</strong>, and dual deployment (offline-installable GitHub Pages preview plus root <code>/</code> self-hosting).</p>
                       </div>
 
                       <div class="entry-block">
@@ -1306,19 +1306,19 @@
                 <div class="entry-visual">
                   <div class="entry-visual-stage">
                     <div class="visual-caption">
-                      <span>FIG 08 // KYOTO MATCHA WATERCOLOR POS, TIERED CATS &amp; MYSTERY GACHA</span>
+                      <span>FIG 08 // ROLE-BASED PIN LOGIN &amp; COMPANION CAT SELECTION FLOW</span>
                       <span>DEMO PINS: 1234 · 5678 · 9999</span>
                     </div>
 
                     <div class="diagram-plane" style="padding:14px;display:flex;flex-direction:column;gap:12px;">
                       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                         <figure style="margin:0;border:2.5px solid #111;background:#FAF7F2;overflow:hidden;">
-                          <img src="./photos/meo-cafe-showcase.jpg" alt="Mèo Mây Café watercolor mobile UI showcase and hand-painted cat portraits for Mochi, Matcha, Yuzu, and Kuro" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#A8FF78;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">WATERCOLOR UI &amp; TIERED CAT ROSTER</figcaption>
+                          <img src="./photos/meo-cafe-showcase.jpg" alt="Mèo Mây Café role-based offline PIN login screen showing demo PINs 1234, 5678, and 9999 with watercolor calico mascot" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
+                          <figcaption style="padding:6px 8px;background:#111;color:#A8FF78;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">LOGIN // ROLE-BASED PIN (1234 / 5678 / 9999)</figcaption>
                         </figure>
                         <figure style="margin:0;border:2.5px solid #111;background:#FAF7F2;overflow:hidden;">
-                          <img src="./photos/meo-cafe-watercolor.jpg" alt="Custom Japanese watercolor illustrations of a sleeping calico cat with matcha latte and a Mystery Cat Gacha capsule" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#FFCA26;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">CUSTOM ART // MASCOT &amp; MYSTERY GACHA</figcaption>
+                          <img src="./photos/meo-cafe-watercolor.jpg" alt="Select Companion Cat roster showing tiered watercolor cats Mochi, Matcha, Yuzu, resting Boba blocked by welfare guard, Kuro, Banh Mi, and Mystery Cat Gacha" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
+                          <figcaption style="padding:6px 8px;background:#111;color:#FFCA26;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">COMPANION // SELECT CAT, WELFARE GUARD &amp; GACHA</figcaption>
                         </figure>
                       </div>
 
