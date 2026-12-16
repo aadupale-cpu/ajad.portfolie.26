@@ -10,17 +10,19 @@
   --ink-wood: #1E1B18;
   --void-indigo: #161926;
   --kintsugi-gold: #C8A24A;
+  --kintsugi-ink: #785A12;
   --molten-gold: #FFE885;
   --matcha-leaf: #9BB858;
   --iris-lavender: #AB86DB;
 
-  --ink: #1b1912;
-  --paper: #f4ecd9;
-  --paper2: #fbf6e9;
-  --sand: #d9ccaa;
-  --leaf: #9ab65a;
-  --iris: #a98bdc;
-  --irisdeep: #5d3fa3;
+  --ink: #1E1B18;
+  --ink-muted: #4A443B;
+  --paper: #F4ECD9;
+  --paper2: #FBF6E9;
+  --sand: #D9CCAA;
+  --leaf: #9AB65A;
+  --iris: #A98BDC;
+  --irisdeep: #4D318E;
   --logo: none;
 
   padding-top: env(safe-area-inset-top, 0px);
@@ -35,13 +37,15 @@ html, body {
   width: 100%;
   min-height: 100%;
   font-family: 'Open Sans', 'Noto Sans Tagalog', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
   background-color: var(--washi-primary);
   color: var(--ink);
   overflow-x: hidden;
 }
 
 h1, h2, h3, .font-display {
-  font-family: 'Questrial', 'Noto Sans Tagalog', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Tagalog', system-ui, sans-serif;
 }
 
 html[data-lang="fil"] body { line-height: 1.72; }
@@ -173,11 +177,19 @@ html[data-lang="fil"] a { line-height: 1.5; }
 
 body.mode-2d { overflow-y: auto; }
 body.mode-2d #bg-canvas { pointer-events: none !important; z-index: 0; }
-body.mode-2d #view-2d { position: relative; z-index: 10; background: transparent !important; }
+body.mode-2d #view-2d {
+  position: relative;
+  z-index: 10;
+  background: rgba(244, 236, 217, 0.94) !important;
+  color: var(--ink);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 body.mode-2d #view-2d article,
 body.mode-2d #view-2d section > div.rounded-2xl,
 body.mode-2d #view-2d .bg-paper2 {
-  background-color: rgba(251, 246, 233, 0.84);
+  background-color: rgba(251, 246, 233, 0.94);
+  border-color: rgba(30, 27, 24, 0.18);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -215,7 +227,11 @@ body.mode-2d #story-caption { display: none !important; }
 svg.lucide { stroke-width: 1.6; }
 :focus-visible { outline: 2px solid var(--irisdeep); outline-offset: 2px; }
 ::selection { background: var(--iris); color: var(--ink); }
-#depth-badge { font-variant-numeric: tabular-nums; }
+#depth-badge,
+#depth-badge-mobile {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
 
 .gem {
   --g1: #c3d68f; --g2: #9ab65a; --g3: #6f8a3a;

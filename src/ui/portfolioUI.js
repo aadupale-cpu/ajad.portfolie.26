@@ -94,11 +94,11 @@ export function createPortfolioUI() {
         .map((m) => {
           const href = m.localPath ? assetUrl(m.localPath) : m.url;
           return `
-            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-sand bg-paper2 p-4 transition hover:border-ink">
+            <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-ink/20 bg-paper2/95 p-4 transition hover:border-ink">
               <div>
-                <span class="text-[10px] font-semibold text-kintsugi">${escapeHtml(m.tag)}</span>
+                <span class="text-[11px] font-semibold text-kintsugiink">${escapeHtml(m.tag)}</span>
                 <h3 class="mt-1 text-sm font-bold text-ink">${escapeHtml(m.title)}</h3>
-                <p class="mt-1 text-xs text-ink/75">${escapeHtml(m.desc)}</p>
+                <p class="mt-1 text-xs text-inkmuted">${escapeHtml(m.desc)}</p>
               </div>
               <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-irisdeep">Open ↗</span>
             </a>
@@ -128,10 +128,10 @@ export function createPortfolioUI() {
         listEl.innerHTML = manifest.projects
           .map(
             (p) => `
-            <button type="button" data-proj="${escapeHtml(p.id)}" class="drawer-item rounded-xl border border-sand bg-paper/85 p-3.5 text-left transition hover:border-ink">
-              <span class="text-[10px] font-semibold text-leafdeep">${escapeHtml(pillarLabel(p.pillar))}</span>
+            <button type="button" data-proj="${escapeHtml(p.id)}" class="drawer-item rounded-xl border border-ink/20 bg-paper2/95 p-3.5 text-left transition hover:border-ink">
+              <span class="text-[11px] font-semibold text-leafdeep">${escapeHtml(pillarLabel(p.pillar))}</span>
               <h3 class="mt-1 text-sm font-bold text-ink">${escapeHtml(pTitle(p))}</h3>
-              <p class="mt-1 text-xs text-ink/75 line-clamp-2">${escapeHtml(pSum(p))}</p>
+              <p class="mt-1 text-xs text-inkmuted line-clamp-2">${escapeHtml(pSum(p))}</p>
             </button>
           `
           )
@@ -164,15 +164,15 @@ export function createPortfolioUI() {
       grid.innerHTML = items
         .map(
           (p) => `
-          <article class="flex flex-col justify-between rounded-2xl border border-sand bg-paper2 p-5 transition hover:border-ink">
+          <article class="flex flex-col justify-between rounded-2xl border border-ink/20 bg-paper2/95 p-5 transition hover:border-ink">
             <div>
-              <span class="flex items-center gap-2 text-[11px] font-semibold text-ink/75">
+              <span class="flex items-center gap-2 text-[11px] font-semibold text-inkmuted">
                 <span class="gem gem-sm ${gemClass(p.pillar)}"><i data-lucide="${escapeHtml(p.icon || 'sparkles')}" class="h-3.5 w-3.5"></i></span>
                 ${escapeHtml(pillarLabel(p.pillar))}
               </span>
               <h3 class="mt-2 text-base font-bold text-ink">${escapeHtml(pTitle(p))}</h3>
-              <p class="mt-0.5 text-[11px] text-irisdeep/90">${escapeHtml(pSub(p))}</p>
-              <p class="mt-2 text-xs leading-relaxed text-ink/80">${escapeHtml(pSum(p))}</p>
+              <p class="mt-0.5 text-xs font-medium text-irisdeep">${escapeHtml(pSub(p))}</p>
+              <p class="mt-2 text-xs leading-relaxed text-inkmuted">${escapeHtml(pSum(p))}</p>
             </div>
             <div class="mt-4 flex items-center justify-between border-t border-sand pt-3">
               <div class="flex flex-wrap gap-1">${(p.metrics || []).slice(0, 2).map((m) => `<span class="rounded bg-paper px-2 py-0.5 text-[10px] text-ink">${escapeHtml(m)}</span>`).join('')}</div>

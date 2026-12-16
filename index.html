@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="./brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&family=Open+Sans:wght@400;600;700&family=Questrial&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+Tagalog&family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body class="antialiased select-none">
 
@@ -21,7 +21,7 @@
 
   <div id="node-labels-layer" class="opacity-0 pointer-events-none" aria-label="Bakunawa project nodes"></div>
 
-  <button id="easter-egg-flash" type="button" class="opacity-0 pointer-events-none flex items-center gap-2.5 rounded-2xl border border-ink/25 bg-paper/85 px-4 py-2.5 text-left backdrop-blur-md hover:border-iris">
+  <button id="easter-egg-flash" type="button" class="opacity-0 pointer-events-none flex items-center gap-2.5 rounded-2xl border border-ink/20 bg-paper2/95 px-4 py-2.5 text-left backdrop-blur-md hover:border-iris">
     <span id="egg-icon-wrap" class="gem gem-iris">
       <i data-lucide="sparkles" class="h-4 w-4"></i>
     </span>
@@ -34,17 +34,17 @@
   <!-- Top HUD -->
   <header id="hud-3d-top" class="pointer-events-none fixed left-3 right-3 sm:left-4 sm:right-4 z-20 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
     <div class="flex items-center justify-between gap-2">
-      <button id="open-info-pill" type="button" class="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-ink/25 bg-paper/85 px-3 py-1.5 sm:px-3.5 sm:py-2 text-left backdrop-blur-md transition hover:border-iris">
+      <button id="open-info-pill" type="button" class="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-ink/20 bg-paper2/95 px-3 py-1.5 sm:px-3.5 sm:py-2 text-left backdrop-blur-md transition hover:border-iris">
         <span aria-hidden="true" class="mark h-8 w-8 sm:h-9 sm:w-9 shrink-0 object-contain"></span>
         <span>
-          <span class="block text-xs font-bold leading-tight text-ink">AJ <span class="font-normal text-ink/60">/ aadupale-cpu</span></span>
-          <span data-i18n="brandSub" class="block text-[10px] text-ink/70">Scientific Oracles, Agent OS &amp; Agritech</span>
+          <span class="block text-xs font-bold leading-tight text-ink">AJ <span class="font-normal text-inkmuted">/ aadupale-cpu</span></span>
+          <span data-i18n="brandSub" class="block text-[10px] text-inkmuted">Scientific Oracles, Agent OS &amp; Agritech</span>
         </span>
       </button>
 
       <div class="pointer-events-auto flex items-center gap-1.5 sm:hidden">
-        <div id="depth-badge-mobile" class="rounded-full border border-ink/25 bg-paper/85 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-md">0 km</div>
-        <div class="inline-flex rounded-full border border-ink/25 bg-paper/85 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
+        <div id="depth-badge-mobile" class="rounded-full border border-ink/20 bg-paper2/95 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-md">0 km</div>
+        <div class="inline-flex rounded-full border border-ink/20 bg-paper2/95 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
           <button type="button" data-set-lang="en" class="lang-btn rounded-full px-2 py-0.5 text-[10px] font-bold">EN</button>
           <button type="button" data-set-lang="fil" class="lang-btn rounded-full px-2 py-0.5 text-[10px] font-bold">ᜊᜌ᜔</button>
         </div>
@@ -52,16 +52,16 @@
     </div>
 
     <div class="pointer-events-auto flex flex-wrap items-center justify-center sm:justify-end gap-1.5">
-      <div id="depth-badge" class="hidden sm:block rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-ink backdrop-blur-md">0 km</div>
-      <div class="hidden sm:inline-flex rounded-full border border-ink/25 bg-paper/85 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
+      <div id="depth-badge" class="hidden sm:block rounded-full border border-ink/20 bg-paper2/95 px-3 py-1.5 text-xs font-semibold tracking-wide text-ink backdrop-blur-md">0 km</div>
+      <div class="hidden sm:inline-flex rounded-full border border-ink/20 bg-paper2/95 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
         <button type="button" data-set-lang="en" class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-bold">EN</button>
         <button type="button" data-set-lang="fil" class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-bold">ᜊᜌ᜔</button>
       </div>
-      <button id="fast-projects-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-ink">
+      <button id="fast-projects-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper2/95 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-ink">
         <i data-lucide="layers" class="h-3.5 w-3.5 text-leafdeep"></i>
         <span data-i18n="projects">Projects</span>
       </button>
-      <button id="fast-manuals-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-kintsugi">
+      <button id="fast-manuals-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-paper2/95 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-kintsugi">
         <i data-lucide="book-open" class="h-3.5 w-3.5 text-irisdeep"></i>
         <span data-i18n="manuals">Manuals</span>
       </button>
@@ -69,7 +69,7 @@
         <i data-lucide="mail" class="h-3.5 w-3.5"></i>
         <span data-i18n="connect">Connect</span>
       </button>
-      <button id="toggle-2d-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper/85 px-3 py-1.5 text-xs font-medium text-ink/90 backdrop-blur-md transition hover:border-ink">
+      <button id="toggle-2d-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper2/95 px-3 py-1.5 text-xs font-medium text-ink backdrop-blur-md transition hover:border-ink">
         <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
         <span data-i18n="view2d">2D View</span>
       </button>
@@ -80,23 +80,23 @@
   <div id="depth-rail" aria-label="Cosmic depth scrubber">
     <span data-i18n="moon" class="text-[9px] font-bold uppercase tracking-wider text-irisdeep">Moon</span>
     <input id="depth-slider" type="range" min="0" max="2000" value="0" aria-label="Scroll depth into deep space" />
-    <span data-i18n="void" class="text-[9px] font-bold uppercase tracking-wider text-ink/70">Void</span>
+    <span data-i18n="void" class="text-[9px] font-bold uppercase tracking-wider text-inkmuted">Void</span>
   </div>
 
   <!-- Progressive Story Caption -->
   <div id="story-caption" class="pointer-events-none fixed left-1/2 z-20 w-[92%] max-w-md -translate-x-1/2 text-center transition-opacity duration-500">
-    <p id="story-caption-text" class="inline-block rounded-full border border-ink/25 bg-paper/75 px-4 py-1.5 text-xs font-medium text-ink/80 backdrop-blur-md">
+    <p id="story-caption-text" class="inline-block rounded-full border border-ink/20 bg-paper2/95 px-4 py-1.5 text-xs font-medium text-inkmuted backdrop-blur-md">
       Click the Bakunawa for tracks · Click the Moon for bio · Scroll into deep space
     </p>
   </div>
 
   <!-- Bottom Behavior + Sound HUD -->
-  <div id="hud-3d-bottom" class="fixed left-4 z-20 flex flex-wrap items-center gap-1.5 rounded-full border border-ink/25 bg-paper/80 px-3 py-1.5 text-[11px] font-medium text-ink/90 backdrop-blur-md">
+  <div id="hud-3d-bottom" class="fixed left-4 z-20 flex flex-wrap items-center gap-1.5 rounded-full border border-ink/20 bg-paper2/95 px-3 py-1.5 text-[11px] font-medium text-ink backdrop-blur-md">
     <button data-behavior="roaming" data-i18n="roam" type="button" class="behavior-btn rounded-full bg-leaf px-2.5 py-1 font-semibold text-ink transition">Roam</button>
-    <button data-behavior="hissing" data-i18n="hiss" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Hiss</button>
-    <button data-behavior="roaring" data-i18n="roar" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Roar</button>
-    <button data-behavior="lunging" data-i18n="lunge" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Lunge</button>
-    <button data-behavior="biting" data-i18n="bite" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Bite</button>
+    <button data-behavior="hissing" data-i18n="hiss" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-inkmuted transition hover:bg-sand/40">Hiss</button>
+    <button data-behavior="roaring" data-i18n="roar" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-inkmuted transition hover:bg-sand/40">Roar</button>
+    <button data-behavior="lunging" data-i18n="lunge" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-inkmuted transition hover:bg-sand/40">Lunge</button>
+    <button data-behavior="biting" data-i18n="bite" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-inkmuted transition hover:bg-sand/40">Bite</button>
     <span class="hidden sm:inline-block mx-0.5 h-3.5 w-px bg-sand"></span>
     <button id="autoplay-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1 rounded-full bg-iris px-2.5 py-1 font-semibold text-ink transition hover:bg-irishi">
       <i data-lucide="play" class="h-3.5 w-3.5"></i>
@@ -120,8 +120,8 @@
           <span role="img" aria-label="Bakunawa serpent mark" class="mark h-16 w-16 sm:h-20 sm:w-20 shrink-0 object-contain"></span>
           <div>
             <p data-i18n="location" class="text-xs font-semibold text-irisdeep">District 2, Ho Chi Minh City, Vietnam</p>
-            <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">AJ <span class="font-light text-ink/60">/ aadupale-cpu</span></h1>
-            <p data-i18n="bioBody" class="mt-1.5 max-w-2xl text-sm text-ink/80"></p>
+            <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">AJ <span class="font-light text-inkmuted">/ aadupale-cpu</span></h1>
+            <p data-i18n="bioBody" class="mt-1.5 max-w-2xl text-sm text-inkmuted"></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -178,7 +178,7 @@
           <span aria-hidden="true" class="mark h-10 w-10 object-contain"></span>
           <span class="wordmark text-2xl">&lt;m4n</span>
         </div>
-        <span class="text-xs text-ink/70">aclizt09@gmail.com · SI / Metric Units · GitHub Pages</span>
+        <span class="text-xs text-inkmuted">aclizt09@gmail.com · SI / Metric Units · GitHub Pages</span>
       </footer>
     </div>
   </main>
@@ -186,7 +186,7 @@
   <!-- Tabbed Fast-Track Projects & Manuals Drawer Modal -->
   <div id="projects-drawer" class="fixed inset-0 z-40 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
     <div class="octa relative m-auto w-full max-w-2xl">
-      <button id="close-drawer-btn" type="button" aria-label="Close projects index" class="absolute right-8 top-8 rounded-lg p-1.5 text-ink/70 transition hover:bg-sand/40 hover:text-ink">
+      <button id="close-drawer-btn" type="button" aria-label="Close projects index" class="absolute right-8 top-8 rounded-lg p-1.5 text-inkmuted transition hover:bg-sand/40 hover:text-ink">
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
       <div class="flex flex-wrap items-center gap-2 pr-8">
@@ -202,7 +202,7 @@
   <!-- Center Orb (Moon) Bio & Connect Modal -->
   <div id="info-modal" class="fixed inset-0 z-40 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
     <div class="octa relative m-auto w-full max-w-lg">
-      <button id="close-info-btn" type="button" aria-label="Close general info" class="absolute right-8 top-8 rounded-lg p-1.5 text-ink/70 transition hover:bg-sand/40 hover:text-ink">
+      <button id="close-info-btn" type="button" aria-label="Close general info" class="absolute right-8 top-8 rounded-lg p-1.5 text-inkmuted transition hover:bg-sand/40 hover:text-ink">
         <i data-lucide="x" class="h-5 w-5"></i>
       </button>
 
@@ -216,11 +216,11 @@
         <span data-i18n="location">District 2, Ho Chi Minh City, Vietnam</span>
       </div>
 
-      <h2 id="info-modal-title" class="mt-3 text-2xl font-bold tracking-tight text-ink">AJ <span class="font-light text-ink/60">/ aadupale-cpu</span></h2>
-      <p data-i18n="bioBody" class="mt-2.5 text-sm leading-relaxed text-ink/80"></p>
+      <h2 id="info-modal-title" class="mt-3 text-2xl font-bold tracking-tight text-ink">AJ <span class="font-light text-inkmuted">/ aadupale-cpu</span></h2>
+      <p data-i18n="bioBody" class="mt-2.5 text-sm leading-relaxed text-inkmuted"></p>
 
       <div class="mt-4 flex flex-wrap gap-2">
-        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-ink/25 bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink">
+        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-ink/20 bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink">
           <i data-lucide="copy" class="h-3.5 w-3.5 text-leafdeep"></i>
           <span>aclizt09@gmail.com</span>
         </button>
@@ -237,10 +237,10 @@
       <form id="connect-form" class="mt-5 space-y-3 border-t border-sand pt-4" novalidate>
         <p data-i18n="sendNote" class="text-xs font-semibold text-leafdeep">Send a Direct Note</p>
         <div class="grid gap-3 sm:grid-cols-2">
-          <input id="connect-name" type="text" required placeholder="Your name" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none" />
-          <input id="connect-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none" />
+          <input id="connect-name" type="text" required placeholder="Your name" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-inkmuted/70 focus:border-ink focus:outline-none" />
+          <input id="connect-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-inkmuted/70 focus:border-ink focus:outline-none" />
         </div>
-        <textarea id="connect-msg" rows="2" required placeholder="Say hello or share what you're building..." class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none"></textarea>
+        <textarea id="connect-msg" rows="2" required placeholder="Say hello or share what you're building..." class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-inkmuted/70 focus:border-ink focus:outline-none"></textarea>
         <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-iris px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-irishi">
           <i data-lucide="send" class="h-3.5 w-3.5"></i>
           <span data-i18n="connectEmail">Connect via Email</span>
@@ -253,8 +253,8 @@
   <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="octa octa-flush relative m-auto w-full max-w-xl">
       <div class="hexbg relative flex h-24 items-end justify-between border-b border-sand bg-paper p-5">
-        <span id="modal-category" class="rounded-full border border-ink/25 bg-paper/85 px-3 py-1 text-xs font-semibold text-ink backdrop-blur-sm"></span>
-        <button id="close-modal-btn" type="button" aria-label="Close project details" class="rounded-lg bg-paper/75 p-1.5 text-ink/80 transition hover:bg-sand/40 hover:text-ink">
+        <span id="modal-category" class="rounded-full border border-ink/20 bg-paper2/95 px-3 py-1 text-xs font-semibold text-ink backdrop-blur-sm"></span>
+        <button id="close-modal-btn" type="button" aria-label="Close project details" class="rounded-lg bg-paper2/95 p-1.5 text-inkmuted transition hover:bg-sand/40 hover:text-ink">
           <i data-lucide="x" class="h-5 w-5"></i>
         </button>
       </div>
@@ -262,7 +262,7 @@
         <h3 id="modal-title" class="text-xl font-bold text-ink"></h3>
         <p id="modal-role" class="mt-1 text-xs font-medium text-irisdeep/90"></p>
         <div id="modal-visual" class="mt-3 overflow-hidden rounded-xl border border-sand bg-paper"></div>
-        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-ink/85"></p>
+        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-ink"></p>
         <div id="modal-tags" class="mt-4 flex flex-wrap gap-1.5"></div>
         <div id="modal-links" class="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-sand pt-4"></div>
       </div>
@@ -287,7 +287,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-xs items-center gap-2 rounded-xl border border-ink/25 bg-paper2 px-4 py-2.5 text-xs font-medium text-ink">
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-xs items-center gap-2 rounded-xl border border-ink/20 bg-paper2 px-4 py-2.5 text-xs font-medium text-ink">
     <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-leafdeep"></i>
     <span id="toast-text"></span>
   </div>
