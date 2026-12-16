@@ -1,251 +1,295 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alpha Joseph Dupale — &lt;m4n&gt; Sumi-e &amp; Kintsugi Portfolio</title>
-  <meta name="description" content="Capstone portfolio of Alpha Joseph Dupale: Scientific Verification Oracles, m4n Agent OS v3, Agritech Field Systems, and Spatial Storytelling." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AJ — Bakunawa · &lt;m4n&gt; Cosmic Portfolio</title>
+  <meta name="description" content="Interactive cosmic portfolio of Alpha Joseph Dupale (aadupale-cpu): Scientific Verification Oracles, m4n Agent OS v3, Agritech Field Systems, and Spatial Storytelling." />
+  <link rel="icon" type="image/png" href="./brand/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Questrial&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tagalog&family=Open+Sans:wght@400;600;700&family=Questrial&display=swap" rel="stylesheet" />
 </head>
-<body>
-  <canvas id="m4n-hero-canvas" aria-hidden="true"></canvas>
-  <div id="lattice-grid" aria-hidden="true"></div>
+<body class="antialiased select-none">
 
-  <header>
-    <div class="wrap nav-bar">
-      <a href="#" class="brand">
-        <span class="brand-mark" aria-hidden="true">◆</span>
-        <span>AJ.DUPALE &lt;m4n&gt;</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#pillars" class="nav-pill">Pillars</a>
-        <a href="#manuals" class="nav-pill">Manuals</a>
-        <a href="#field-gallery" class="nav-pill">Field Photos</a>
-        <a href="#credentials" class="nav-pill">Credentials</a>
-        <button type="button" class="nav-pill nav-accent" data-open-manuals="colab">Oracles &amp; Notebooks</button>
-        <button type="button" id="motion-toggle" class="nav-pill" aria-pressed="true">Motion: ON</button>
-      </nav>
+  <div id="scroll-track" aria-hidden="true"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div id="brand-grid" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <div id="abyss-blackout" aria-hidden="true"></div>
+  <div id="eclipse-flash" aria-hidden="true"></div>
+
+  <div id="node-labels-layer" class="opacity-0 pointer-events-none" aria-label="Bakunawa project nodes"></div>
+
+  <button id="easter-egg-flash" type="button" class="opacity-0 pointer-events-none flex items-center gap-2.5 rounded-2xl border border-ink/25 bg-paper/85 px-4 py-2.5 text-left backdrop-blur-md hover:border-iris">
+    <span id="egg-icon-wrap" class="gem gem-iris">
+      <i data-lucide="sparkles" class="h-4 w-4"></i>
+    </span>
+    <span>
+      <span data-i18n="signalDetected" class="block text-[10px] font-semibold text-leafdeep/90">Signal Detected</span>
+      <span id="egg-title" class="block text-xs font-bold text-ink"></span>
+    </span>
+  </button>
+
+  <!-- Top HUD -->
+  <header id="hud-3d-top" class="pointer-events-none fixed left-3 right-3 sm:left-4 sm:right-4 z-20 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+    <div class="flex items-center justify-between gap-2">
+      <button id="open-info-pill" type="button" class="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-ink/25 bg-paper/85 px-3 py-1.5 sm:px-3.5 sm:py-2 text-left backdrop-blur-md transition hover:border-iris">
+        <span aria-hidden="true" class="mark h-8 w-8 sm:h-9 sm:w-9 shrink-0 object-contain"></span>
+        <span>
+          <span class="block text-xs font-bold leading-tight text-ink">AJ <span class="font-normal text-ink/60">/ aadupale-cpu</span></span>
+          <span data-i18n="brandSub" class="block text-[10px] text-ink/70">Scientific Oracles, Agent OS &amp; Agritech</span>
+        </span>
+      </button>
+
+      <div class="pointer-events-auto flex items-center gap-1.5 sm:hidden">
+        <div id="depth-badge-mobile" class="rounded-full border border-ink/25 bg-paper/85 px-2.5 py-1 text-[11px] font-semibold text-ink backdrop-blur-md">0 km</div>
+        <div class="inline-flex rounded-full border border-ink/25 bg-paper/85 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
+          <button type="button" data-set-lang="en" class="lang-btn rounded-full px-2 py-0.5 text-[10px] font-bold">EN</button>
+          <button type="button" data-set-lang="fil" class="lang-btn rounded-full px-2 py-0.5 text-[10px] font-bold">ᜊᜌ᜔</button>
+        </div>
+      </div>
     </div>
-    <div class="scroll-progress-track" aria-hidden="true">
-      <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+
+    <div class="pointer-events-auto flex flex-wrap items-center justify-center sm:justify-end gap-1.5">
+      <div id="depth-badge" class="hidden sm:block rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold tracking-wide text-ink backdrop-blur-md">0 km</div>
+      <div class="hidden sm:inline-flex rounded-full border border-ink/25 bg-paper/85 p-0.5 backdrop-blur-md" role="group" aria-label="Language switcher">
+        <button type="button" data-set-lang="en" class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-bold">EN</button>
+        <button type="button" data-set-lang="fil" class="lang-btn rounded-full px-2.5 py-1 text-[11px] font-bold">ᜊᜌ᜔</button>
+      </div>
+      <button id="fast-projects-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-ink">
+        <i data-lucide="layers" class="h-3.5 w-3.5 text-leafdeep"></i>
+        <span data-i18n="projects">Projects</span>
+      </button>
+      <button id="fast-manuals-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-ink/25 bg-paper/85 px-3 py-1.5 text-xs font-semibold text-ink backdrop-blur-md transition hover:border-kintsugi">
+        <i data-lucide="book-open" class="h-3.5 w-3.5 text-irisdeep"></i>
+        <span data-i18n="manuals">Manuals</span>
+      </button>
+      <button id="fast-connect-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-iris px-3 py-1.5 text-xs font-bold text-ink transition hover:bg-irishi">
+        <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+        <span data-i18n="connect">Connect</span>
+      </button>
+      <button id="toggle-2d-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper/85 px-3 py-1.5 text-xs font-medium text-ink/90 backdrop-blur-md transition hover:border-ink">
+        <i data-lucide="layout-grid" class="h-3.5 w-3.5"></i>
+        <span data-i18n="view2d">2D View</span>
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero-stage" id="hero-stage">
-      <div class="wrap">
-        <div class="washi-card hero-card" id="hero-card">
-          <div class="orbit-hint">
-            <span class="orbit-dot" aria-hidden="true"></span>
-            <span>DRAG BLANK SPACE TO ORBIT 360° · SCROLL TO DESCEND</span>
-          </div>
-          <h1>Scientific Oracles, Agent Factories &amp; Agritech Systems.</h1>
-          <p class="hero-lead">
-            <strong>Alpha Joseph Dupale</strong> — Agricultural Systems graduate (UPLB, 2025) &amp; 120-hour TESOL STEM educator based in Ho Chi Minh City. Building deterministic Python/Docker verification oracles, <code>&lt;m4n&gt;</code> agent factories, offline-first farm/POS PWAs, and Godot 4.7.2 Mono spatial worlds.
-          </p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#pillars">Explore 4 Pillars ↓</a>
-            <button type="button" class="btn btn-iris" data-open-manuals="colab">Notebooks &amp; Field Manuals</button>
-            <button type="button" class="btn" data-open-farmbook-demo>FarmBook Live Demo</button>
-            <a class="btn" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GitHub ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
+  <!-- Right-Edge Cosmic Depth Scrubber -->
+  <div id="depth-rail" aria-label="Cosmic depth scrubber">
+    <span data-i18n="moon" class="text-[9px] font-bold uppercase tracking-wider text-irisdeep">Moon</span>
+    <input id="depth-slider" type="range" min="0" max="2000" value="0" aria-label="Scroll depth into deep space" />
+    <span data-i18n="void" class="text-[9px] font-bold uppercase tracking-wider text-ink/70">Void</span>
+  </div>
 
-    <section id="pillars">
-      <div class="wrap">
-        <div class="sec-header">
-          <div>
-            <div class="sec-kicker">01–04 // CAPSTONE ARCHITECTURE</div>
-            <h2>Four Engineering &amp; Field Pillars</h2>
-            <p class="sec-sub">Consolidated across 13 verified systems in strict SI/metric units. Filter by pillar below.</p>
-          </div>
-          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter portfolio pillars"></div>
-        </div>
-        <div id="pillars-container"></div>
-      </div>
-    </section>
+  <!-- Progressive Story Caption -->
+  <div id="story-caption" class="pointer-events-none fixed left-1/2 z-20 w-[92%] max-w-md -translate-x-1/2 text-center transition-opacity duration-500">
+    <p id="story-caption-text" class="inline-block rounded-full border border-ink/25 bg-paper/75 px-4 py-1.5 text-xs font-medium text-ink/80 backdrop-blur-md">
+      Click the Bakunawa for tracks · Click the Moon for bio · Scroll into deep space
+    </p>
+  </div>
 
-    <section id="manuals">
-      <div class="wrap">
-        <div class="sec-header">
-          <div>
-            <div class="sec-kicker">05 // NOTEBOOKS, ORACLES &amp; FIELD MANUALS</div>
-            <h2>Colab Launchers, IMRaD Reports &amp; Kid's Guides</h2>
-            <p class="sec-sub">Direct launchers to Google Colab sandboxes, 100-point evaluation rubrics, IMRaD PDFs, and classroom STEM kits.</p>
-          </div>
-          <button type="button" class="btn btn-iris" data-open-manuals="colab">Open Drawer View ↗</button>
-        </div>
-        <div class="manuals-tabs" id="manuals-tabs" role="tablist" aria-label="Manual categories"></div>
-        <div class="manuals-grid" id="manuals-grid"></div>
-      </div>
-    </section>
+  <!-- Bottom Behavior + Sound HUD -->
+  <div id="hud-3d-bottom" class="fixed left-4 z-20 flex flex-wrap items-center gap-1.5 rounded-full border border-ink/25 bg-paper/80 px-3 py-1.5 text-[11px] font-medium text-ink/90 backdrop-blur-md">
+    <button data-behavior="roaming" data-i18n="roam" type="button" class="behavior-btn rounded-full bg-leaf px-2.5 py-1 font-semibold text-ink transition">Roam</button>
+    <button data-behavior="hissing" data-i18n="hiss" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Hiss</button>
+    <button data-behavior="roaring" data-i18n="roar" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Roar</button>
+    <button data-behavior="lunging" data-i18n="lunge" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Lunge</button>
+    <button data-behavior="biting" data-i18n="bite" type="button" class="behavior-btn rounded-full bg-paper2 px-2.5 py-1 text-ink/80 transition hover:bg-sand/40">Bite</button>
+    <span class="hidden sm:inline-block mx-0.5 h-3.5 w-px bg-sand"></span>
+    <button id="autoplay-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1 rounded-full bg-iris px-2.5 py-1 font-semibold text-ink transition hover:bg-irishi">
+      <i data-lucide="play" class="h-3.5 w-3.5"></i>
+      <span id="autoplay-btn-label" data-i18n="play">Play</span>
+    </button>
+    <button id="toggle-sumie-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1 rounded-full border border-[#C8A24A]/70 bg-paper2 px-2.5 py-1 font-semibold text-ink transition hover:bg-sand/40">
+      <span id="sumie-dot" class="inline-block h-2 w-2 rounded-full bg-[#C8A24A]"></span>
+      <span id="sumie-btn-label" data-i18n="sumie">Sumi-e</span>
+    </button>
+    <button id="toggle-audio-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1 rounded-full bg-paper2 px-2.5 py-1 text-ink transition hover:bg-sand/40">
+      <i data-lucide="volume-x" class="h-3.5 w-3.5 text-irisdeep"></i>
+      <span id="audio-btn-label" data-i18n="soundOff">Sound: Off</span>
+    </button>
+  </div>
 
-    <section id="field-gallery">
-      <div class="wrap">
-        <div class="sec-header">
+  <!-- Accessible 2D Portfolio View -->
+  <main id="view-2d" class="hidden relative z-10 min-h-screen select-text text-ink">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-sand pb-6">
+        <div class="flex items-center gap-4">
+          <span role="img" aria-label="Bakunawa serpent mark" class="mark h-16 w-16 sm:h-20 sm:w-20 shrink-0 object-contain"></span>
           <div>
-            <div class="sec-kicker">06 // FIELD DOCUMENTATION ARCHIVE</div>
-            <h2>Bến Tre, Chiang Mai &amp; Philippines</h2>
-            <p class="sec-sub">Real field photographs from Mekong Delta farm operations, ECHO Asia Seed Bank Forum, and UPLB fieldwork.</p>
+            <p data-i18n="location" class="text-xs font-semibold text-irisdeep">District 2, Ho Chi Minh City, Vietnam</p>
+            <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">AJ <span class="font-light text-ink/60">/ aadupale-cpu</span></h1>
+            <p data-i18n="bioBody" class="mt-1.5 max-w-2xl text-sm text-ink/80"></p>
           </div>
-          <a class="btn" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">Full Album (300+ Photos) ↗</a>
         </div>
-        <div class="photo-grid">
-          <figure class="washi-card photo-card">
-            <img src="./photos/01-seed-germination-trial.jpg" alt="14-lot seed germination trial pots in Bến Tre" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>14-Lot Seed Germination Trials</h3>
-              <p>Bến Tre: lot-coded nursery pots and community seed banking protocols.</p>
-            </figcaption>
-          </figure>
-          <figure class="washi-card photo-card">
-            <img src="./photos/02-echo-asia-chiang-mai-greenhouse.jpg" alt="ECHO Asia greenhouse in Chiang Mai" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>ECHO Asia Protected Seed Beds</h3>
-              <p>Chiang Mai: open-pollinated seed production at ECHO Asia Small Farm Resource Center.</p>
-            </figcaption>
-          </figure>
-          <figure class="washi-card photo-card">
-            <img src="./photos/05-farmbook-bilingual-field-tablet.jpg" alt="Bilingual FarmBook field tablet in Bến Tre" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>Bilingual FarmBook Tablet</h3>
-              <p>Bến Tre: ruggedized field tablet running offline EN/VI shift and task logs.</p>
-            </figcaption>
-          </figure>
-          <figure class="washi-card photo-card">
-            <img src="./photos/07-ben-tre-sow-and-piglets-sunlight.jpg" alt="Deep-bedding piggery in Bến Tre" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>Deep-Bedding Piggery (84 Pigs)</h3>
-              <p>Bến Tre: KNF probiotics, deep-litter bedding, and ADG (kg/day) weight tracking.</p>
-            </figcaption>
-          </figure>
-          <figure class="washi-card photo-card">
-            <img src="./photos/08-ben-tre-heirloom-melon-crop.jpg" alt="Heirloom melon crop in Bến Tre" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>445+ Varieties Field Tracking</h3>
-              <p>Bến Tre: fruiting stages across 169 species and 99 beds (10 m rows).</p>
-            </figcaption>
-          </figure>
-          <figure class="washi-card photo-card">
-            <img src="./photos/12-mokusaku-wood-vinegar-facility.jpg" alt="Mokusaku wood vinegar facility in the Philippines" loading="lazy" />
-            <figcaption class="photo-cap">
-              <h3>Mokusaku Wood Vinegar Facility</h3>
-              <p>Philippines (UPLB): on-farm organic wood vinegar and vermicast nutrient cycling.</p>
-            </figcaption>
-          </figure>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl border border-sand bg-paper2 p-0.5" role="group" aria-label="Language switcher">
+            <button type="button" data-set-lang="en" class="lang-btn rounded-lg px-2.5 py-1 text-xs font-bold">EN</button>
+            <button type="button" data-set-lang="fil" class="lang-btn rounded-lg px-2.5 py-1 text-xs font-bold">ᜊᜌ᜔</button>
+          </div>
+          <button id="return-3d-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl bg-leaf px-4 py-2 text-xs font-bold text-ink transition hover:bg-leafhi">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+            <span data-i18n="backTo3d">Back to the 3D Bakunawa</span>
+          </button>
+          <button id="view2d-connect-btn" type="button" class="inline-flex items-center gap-1.5 rounded-xl border border-iris/60 bg-paper2 px-4 py-2 text-xs font-semibold text-irisdeep transition hover:bg-sand/40">
+            <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+            <span data-i18n="connect">Connect</span>
+          </button>
         </div>
       </div>
-    </section>
 
-    <section id="credentials">
-      <div class="wrap">
-        <div class="sec-header">
-          <div>
-            <div class="sec-kicker">07 // VERIFIED BACKGROUND</div>
-            <h2>Experience, Education &amp; CVs</h2>
-          </div>
-          <div class="btn-row">
-            <a class="btn" href="./cv/Alpha-Joseph-Dupale-AI-Automation-CV.pdf" target="_blank" rel="noopener">AI &amp; Automation CV (PDF) ↗</a>
-            <a class="btn" href="./cv/Alpha-Joseph-Dupale-Teaching-CV.pdf" target="_blank" rel="noopener">Teaching &amp; STEM CV (PDF) ↗</a>
-          </div>
-        </div>
-        <div class="cred-grid">
-          <div class="washi-card cred-panel">
-            <h3>Experience &amp; Leadership</h3>
-            <div class="cred-item">
-              <div class="cred-title">Farm Manager (Operations &amp; Systems)</div>
-              <div class="cred-meta">NGO · Bến Tre · May 2026 – Nov 2026</div>
-              <div class="cred-desc">Daily field ops, Farmbrite records, Zalo/Zapier/AI CSA workflows, offline EN/VI dashboards, and ECHO Asia seed bank planning.</div>
-            </div>
-            <div class="cred-item">
-              <div class="cred-title">Intern: Bioinformatics &amp; Cooperative Systems</div>
-              <div class="cred-meta">IRRI &amp; LPMPC · Jul – Aug 2024</div>
-              <div class="cred-desc">Analyzed genotyping datasets on Linux at IRRI and completed a service-system efficiency study for LPMPC.</div>
-            </div>
-            <div class="cred-item">
-              <div class="cred-title">Student Assistant &amp; ROTC Battalion Commander</div>
-              <div class="cred-meta">UPLB · 2019 – 2025</div>
-              <div class="cred-desc">5 years department administration and logistics coordination.</div>
-            </div>
-          </div>
-          <div class="washi-card cred-panel">
-            <h3>Education &amp; Certifications</h3>
-            <div class="cred-item">
-              <div class="cred-title">BS in Agricultural Systems</div>
-              <div class="cred-meta">University of the Philippines Los Baños (UPLB) · 2018 – 2025</div>
-              <div class="cred-desc">Thesis on circular organic agriculture models (Vensim PLE, STELLA, GIS, GAP).</div>
-            </div>
-            <div class="cred-item">
-              <div class="cred-title">120-Hour TESOL Certificate</div>
-              <div class="cred-meta">LAMP Learning Institute for Asia · 2025</div>
-              <div class="cred-desc">ESL/EFL teaching, learner-centered STEM lesson design, and bilingual materials.</div>
-            </div>
-            <div class="cred-item">
-              <div class="cred-title">IRRI-KOICA Bioinformatics &amp; ECHO Asia Seed Forum</div>
-              <div class="cred-meta">IRRI (2024) · Chiang Mai (Oct 2026)</div>
-              <div class="cred-desc">Linux genotyping analysis and regional open-pollinated seed banking.</div>
-            </div>
-          </div>
-        </div>
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <h2 data-i18n="selectedCaseStudies" class="text-xl font-bold text-ink">Capstone Pillars &amp; Case Studies</h2>
+        <div id="view2d-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects"></div>
       </div>
-    </section>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="washi-card contact-banner">
-          <div>
-            <div class="sec-kicker">08 // COLLABORATE</div>
-            <h2>Available for HCMC STEM Teaching or Remote AI Evaluation.</h2>
-            <p class="sec-sub">Based in District 2, Ho Chi Minh City. Fluent in English and Filipino, experienced with Vietnamese field teams.</p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="mailto:aclizt09@gmail.com?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale">Email Me →</a>
-            <a class="btn" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <a class="btn" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GitHub ↗</a>
+      <div id="view2d-grid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+      <section class="mt-12 border-t border-sand pt-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 data-i18n="manualsHeading" class="text-xl font-bold text-ink">Notebooks, Oracles &amp; Field Manuals</h2>
+          <div id="view2d-manual-tabs" class="flex flex-wrap gap-2" role="tablist" aria-label="Manual categories"></div>
+        </div>
+        <div id="view2d-manuals-grid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <section class="mt-12 border-t border-sand pt-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 data-i18n="fieldPhotosHeading" class="text-xl font-bold text-ink">Field Documentation: Bến Tre, Chiang Mai &amp; Philippines</h2>
+          <a href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sand bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink">Google Photos (300+) ↗</a>
+        </div>
+        <div id="view2d-photos-grid" class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <section class="mt-12 border-t border-sand pt-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 data-i18n="credentialsHeading" class="text-xl font-bold text-ink">Credentials &amp; Downloadable CVs</h2>
+          <div class="flex flex-wrap gap-2">
+            <a href="./cv/Alpha-Joseph-Dupale-AI-Automation-CV.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sand bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink">Alpha-Joseph-Dupale-AI-Automation-CV.pdf ↗</a>
+            <a href="./cv/Alpha-Joseph-Dupale-Teaching-CV.pdf" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-sand bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink">Alpha-Joseph-Dupale-Teaching-CV.pdf ↗</a>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <footer class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-sand pt-6">
+        <div class="flex items-center gap-3">
+          <span aria-hidden="true" class="mark h-10 w-10 object-contain"></span>
+          <span class="wordmark text-2xl">&lt;m4n</span>
+        </div>
+        <span class="text-xs text-ink/70">aclizt09@gmail.com · SI / Metric Units · GitHub Pages</span>
+      </footer>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap footer-inner">
-      <span>© 2026 ALPHA JOSEPH DUPALE // &lt;m4n&gt; SUMI-E &amp; KINTSUGI CAPSTONE</span>
-      <span>SI / METRIC UNITS · VITE STATIC BUILD · GITHUB PAGES</span>
-    </div>
-  </footer>
-
-  <!-- NOTEBOOKS, ORACLES & FIELD MANUALS DRAWER -->
-  <div id="manuals-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
-    <div class="drawer-panel">
-      <div class="drawer-head">
-        <h2 id="drawer-title">Notebooks, Oracles &amp; Field Manuals</h2>
-        <button type="button" id="manuals-drawer-close" class="btn">Close [ESC]</button>
+  <!-- Tabbed Fast-Track Projects & Manuals Drawer Modal -->
+  <div id="projects-drawer" class="fixed inset-0 z-40 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="octa relative m-auto w-full max-w-2xl">
+      <button id="close-drawer-btn" type="button" aria-label="Close projects index" class="absolute right-8 top-8 rounded-lg p-1.5 text-ink/70 transition hover:bg-sand/40 hover:text-ink">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div class="flex flex-wrap items-center gap-2 pr-8">
+        <button type="button" id="drawer-tab-projects" data-i18n="tabProjects" class="rounded-full bg-leaf px-3 py-1 text-xs font-bold text-ink">Projects (14)</button>
+        <button type="button" id="drawer-tab-manuals" data-i18n="tabManuals" class="rounded-full border border-sand bg-paper2 px-3 py-1 text-xs font-semibold text-ink">Notebooks &amp; Manuals (20)</button>
       </div>
-      <div class="manuals-tabs" id="drawer-tabs"></div>
-      <div id="drawer-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+      <h2 id="drawer-title" class="mt-2 text-xl font-bold text-ink">All Projects &amp; Case Studies</h2>
+      <div id="drawer-manual-subtabs" class="mt-2 hidden flex-wrap gap-1.5"></div>
+      <div id="drawer-list" class="mt-4 grid max-h-[54vh] gap-3 overflow-y-auto pr-1 sm:grid-cols-2"></div>
     </div>
   </div>
 
-  <!-- FARMBOOK INTERACTIVE LIVE DEMO MODAL -->
-  <div id="farmbook-demo-modal" class="demo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farmbook-demo-title" hidden>
-    <div class="demo-modal">
-      <div class="demo-modal-header">
-        <div id="farmbook-demo-title">FARMBOOK // LIVE INTERACTIVE APP</div>
-        <div class="btn-row">
-          <a class="btn" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">Open Fullscreen ↗</a>
-          <button type="button" id="farmbook-demo-close" class="btn">Close [ESC]</button>
-        </div>
+  <!-- Center Orb (Moon) Bio & Connect Modal -->
+  <div id="info-modal" class="fixed inset-0 z-40 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+    <div class="octa relative m-auto w-full max-w-lg">
+      <button id="close-info-btn" type="button" aria-label="Close general info" class="absolute right-8 top-8 rounded-lg p-1.5 text-ink/70 transition hover:bg-sand/40 hover:text-ink">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <div class="mb-4 flex items-center gap-3">
+        <span aria-hidden="true" class="mark h-14 w-14 object-contain"></span>
+        <span class="wordmark text-3xl">&lt;m4n</span>
       </div>
-      <div class="demo-modal-body">
-        <div id="farmbook-demo-loader" class="demo-iframe-loader">Loading FarmBook production build…</div>
-        <iframe id="farmbook-demo-iframe" class="demo-iframe" title="FarmBook Live Interactive Application" src="about:blank" loading="lazy"></iframe>
+
+      <div class="inline-flex items-center gap-2 rounded-full border border-iris/60 bg-iris/20 px-3 py-1 text-xs font-semibold text-irisdeep">
+        <span class="h-2 w-2 rounded-full bg-iris"></span>
+        <span data-i18n="location">District 2, Ho Chi Minh City, Vietnam</span>
+      </div>
+
+      <h2 id="info-modal-title" class="mt-3 text-2xl font-bold tracking-tight text-ink">AJ <span class="font-light text-ink/60">/ aadupale-cpu</span></h2>
+      <p data-i18n="bioBody" class="mt-2.5 text-sm leading-relaxed text-ink/80"></p>
+
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-xl border border-ink/25 bg-paper2 px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink">
+          <i data-lucide="copy" class="h-3.5 w-3.5 text-leafdeep"></i>
+          <span>aclizt09@gmail.com</span>
+        </button>
+        <a href="https://github.com/aadupale-cpu" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-sand bg-paper px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink">
+          <i data-lucide="github" class="h-3.5 w-3.5"></i>
+          <span>GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-sand bg-paper px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink">
+          <i data-lucide="external-link" class="h-3.5 w-3.5"></i>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+
+      <form id="connect-form" class="mt-5 space-y-3 border-t border-sand pt-4" novalidate>
+        <p data-i18n="sendNote" class="text-xs font-semibold text-leafdeep">Send a Direct Note</p>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <input id="connect-name" type="text" required placeholder="Your name" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none" />
+          <input id="connect-email" type="email" required placeholder="you@example.com" class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none" />
+        </div>
+        <textarea id="connect-msg" rows="2" required placeholder="Say hello or share what you're building..." class="w-full rounded-lg border border-sand bg-paper px-3 py-2 text-xs text-ink placeholder-ink/40 focus:border-ink focus:outline-none"></textarea>
+        <button type="submit" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-iris px-4 py-2.5 text-xs font-bold text-ink transition hover:bg-irishi">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="connectEmail">Connect via Email</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rich Case-Study Project Detail Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-ink/60 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="octa octa-flush relative m-auto w-full max-w-xl">
+      <div class="hexbg relative flex h-24 items-end justify-between border-b border-sand bg-paper p-5">
+        <span id="modal-category" class="rounded-full border border-ink/25 bg-paper/85 px-3 py-1 text-xs font-semibold text-ink backdrop-blur-sm"></span>
+        <button id="close-modal-btn" type="button" aria-label="Close project details" class="rounded-lg bg-paper/75 p-1.5 text-ink/80 transition hover:bg-sand/40 hover:text-ink">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <div class="max-h-[72vh] overflow-y-auto p-6">
+        <h3 id="modal-title" class="text-xl font-bold text-ink"></h3>
+        <p id="modal-role" class="mt-1 text-xs font-medium text-irisdeep/90"></p>
+        <div id="modal-visual" class="mt-3 overflow-hidden rounded-xl border border-sand bg-paper"></div>
+        <p id="modal-desc" class="mt-3 text-sm leading-relaxed text-ink/85"></p>
+        <div id="modal-tags" class="mt-4 flex flex-wrap gap-1.5"></div>
+        <div id="modal-links" class="mt-5 flex flex-wrap items-center justify-end gap-2 border-t border-sand pt-4"></div>
       </div>
     </div>
+  </div>
+
+  <!-- FarmBook Live Demo Modal -->
+  <div id="farmbook-demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/70 p-3 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="farmbook-demo-title">
+    <div class="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-kintsugi bg-paper shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-void px-4 py-2.5 text-paper">
+        <span id="farmbook-demo-title" class="text-xs font-bold tracking-wider">FARMBOOK // LIVE INTERACTIVE APP</span>
+        <div class="flex items-center gap-2">
+          <a href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener noreferrer" class="rounded-full border border-paper/30 px-3 py-1 text-xs font-semibold text-paper hover:border-kintsugi">Open Fullscreen ↗</a>
+          <button type="button" id="farmbook-demo-close" class="rounded-full bg-paper px-3 py-1 text-xs font-bold text-ink">Close [ESC]</button>
+        </div>
+      </div>
+      <div class="relative flex-1 bg-paper">
+        <div id="farmbook-demo-loader" class="absolute inset-0 flex items-center justify-center text-xs font-semibold text-ink">Loading FarmBook...</div>
+        <iframe id="farmbook-demo-iframe" class="h-full w-full border-0" title="FarmBook Live Interactive Application" src="about:blank" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-xs items-center gap-2 rounded-xl border border-ink/25 bg-paper2 px-4 py-2.5 text-xs font-medium text-ink">
+    <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-leafdeep"></i>
+    <span id="toast-text"></span>
   </div>
 
   <script type="module" src="/src/main.js"></script>
