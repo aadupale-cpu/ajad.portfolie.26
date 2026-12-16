@@ -11,7 +11,7 @@ import {
 } from "./spaceProps.js";
 
 export function createCosmosController({ PROJECTS, openProjectModal, openInfoModal }) {
-  const t = (key) => formatText(UI_COPY[key]?.en || key, UI_COPY[key]?.fil || key, getLang());
+  const tr = (key) => formatText(UI_COPY[key]?.en || key, UI_COPY[key]?.fil || key, getLang());
   const getProjTitle = (p) => formatText(p.title, p.fil?.title || p.title, getLang());
       let is2DMode = false;
       let on2DModeChange = null;
@@ -91,7 +91,8 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
       }
 
       function initBakunawaCosmos() {
-        if (!window.THREE) {
+        window.THREE = THREE;
+        if (!THREE) {
           init2DFallbackCanvas();
           return;
         }
@@ -3143,9 +3144,9 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
             const lbl = pill.querySelector("span:last-child");
             if (lbl) lbl.textContent = getProjTitle(proj);
           });
-          if (autoplayLabel) autoplayLabel.textContent = autoTourActive ? t("pause") : t("play");
+          if (autoplayLabel) autoplayLabel.textContent = autoTourActive ? tr("pause") : tr("play");
           const sumieLbl = document.getElementById('sumie-btn-label');
-          if (sumieLbl) sumieLbl.textContent = t("sumie");
+          if (sumieLbl) sumieLbl.textContent = tr("sumie");
         });
 
         function setAutoTour(active) {
@@ -3170,7 +3171,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
           }
           if (autoplayBtn && autoplayLabel) {
             autoplayBtn.setAttribute('aria-pressed', String(active));
-            autoplayLabel.textContent = active ? t('pause') : t('play');
+            autoplayLabel.textContent = active ? tr('pause') : tr('play');
             autoplayBtn.className = active
               ? 'inline-flex items-center gap-1 rounded-full bg-leaf px-2.5 py-1 font-semibold text-ink transition hover:bg-leafhi'
               : 'inline-flex items-center gap-1 rounded-full bg-iris px-2.5 py-1 font-semibold text-ink transition hover:bg-irishi';
@@ -3783,14 +3784,14 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
 
           if (ratio < 0.12) {
             storyCaptionText.textContent = tracksVisible
-              ? t('captionTracksOpen')
-              : t('captionIntro');
+              ? tr('captionTracksOpen')
+              : tr('captionIntro');
           } else if (ratio < 0.5) {
-            storyCaptionText.textContent = t('captionSpiral');
+            storyCaptionText.textContent = tr('captionSpiral');
           } else if (ratio < 0.85) {
-            storyCaptionText.textContent = t('captionDeeper');
+            storyCaptionText.textContent = tr('captionDeeper');
           } else {
-            storyCaptionText.textContent = t('captionEdge');
+            storyCaptionText.textContent = tr('captionEdge');
           }
 
           if (ratio < 0.45) {
@@ -3941,7 +3942,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
               if (depthSlider) depthSlider.value = String(Math.round(r * 2000));
               updateEnvironmentFromScroll(r);
               SoundEngine.updateDepth(0, true);
-              storyCaptionText.textContent = t('captionSurging');
+              storyCaptionText.textContent = tr('captionSurging');
 
               ecTmp.set(Math.sin(et * 3.1) * 0.9 * (1 - e * 0.5), -2.6 + e * 2.2, 1.2);
               headWant.lerpVectors(ecHeadMark, ecTmp, ecSmooth(et / 0.9));
@@ -3965,7 +3966,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
               }
               const b = et - EC_A;
               const u = Math.min(1, b / (EC_B - EC_A));
-              storyCaptionText.textContent = t('captionCircling');
+              storyCaptionText.textContent = tr('captionCircling');
               const theta = Math.PI * 6.5 * Math.pow(u, 1.35);
               const R = 4.3 * (1 - 0.62 * ecSmooth(u));
               ecLastTheta = theta; ecLastR = R;
@@ -3982,7 +3983,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
               ecLookWant.copy(ecMoon).lerp(headWant, 0.3);
 
             } else if (et < EC_C) {
-              if (ecPhase !== 'bite') { ecPhase = 'bite'; ecHeadMark.copy(headGroup.position); storyCaptionText.textContent = t('captionEclipse'); }
+              if (ecPhase !== 'bite') { ecPhase = 'bite'; ecHeadMark.copy(headGroup.position); storyCaptionText.textContent = tr('captionEclipse'); }
               const c = (et - EC_B) / (EC_C - EC_B);
               const theta = ecLastTheta + (et - EC_B) * 3.2;
               const R = 1.65 + (ecLastR - 1.65) * (1 - ecSmooth(c));
@@ -4014,7 +4015,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
                 burstMat.opacity = 1;
                 shockRing.position.copy(ecMoon);
                 shockRing.lookAt(camera.position);
-                storyCaptionText.textContent = t('captionEclipse');
+                storyCaptionText.textContent = tr('captionEclipse');
               }
               const ts = et - EC_C;
               const d = ts / (EC_D - EC_C);

@@ -6,6 +6,7 @@ import { SoundEngine } from './audio/soundEngine.js';
 import { applyLangToDocument, getLang } from './i18n/baybayin.js';
 
 function boot() {
+  document.documentElement.style.setProperty('--logo', `url("${import.meta.env.BASE_URL}brand/m4n-mark.png")`);
   applyLangToDocument(getLang());
   const ui = createPortfolioUI();
   const cosmos = createCosmosController({

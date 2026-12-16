@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,json}'],
+  content: [
+    './index.html',
+    './src/main.js',
+    './src/diagrams.js',
+    './src/{cosmos,ui,i18n,audio,data}/**/*.{js,json}',
+  ],
   theme: {
     extend: {
       fontFamily: {

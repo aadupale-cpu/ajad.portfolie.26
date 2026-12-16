@@ -21,7 +21,7 @@
   --leaf: #9ab65a;
   --iris: #a98bdc;
   --irisdeep: #5d3fa3;
-  --logo: url("/ajad.portfolie.26/brand/m4n-mark.png");
+  --logo: none;
 
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
