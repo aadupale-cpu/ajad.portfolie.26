@@ -1,0 +1,389 @@
+{
+  "pillars": [
+    {
+      "id": "oracles",
+      "label": "Oracles",
+      "kicker": "01 // SCIENTIFIC VERIFICATION & STEM ORACLES",
+      "title": "Deterministic Solvers, Dockerized Oracles & Multi-LLM Benchmarks",
+      "summary": "Pure-code scientific backends, containerized pytest oracles, 100-point rubrics, IMRaD reports, and 6-model Hugging Face evaluation harnesses in strict SI units."
+    },
+    {
+      "id": "agent-os",
+      "label": "Agent OS",
+      "kicker": "02 // AUTONOMOUS AGENT FACTORIES & MOBILE TOOLING",
+      "title": "Deterministic Agent State Machines & Termux CAD Tooling",
+      "summary": "Zero-dependency Python 3 stdlib agent orchestration with 1M-context NIM failover, 2.5D Washi/Void dashboards, and headless AutoCAD-compatible Termux CAD."
+    },
+    {
+      "id": "agritech",
+      "label": "Agritech",
+      "kicker": "03 // AGRITECH OPERATIONS & FIELD SYSTEMS",
+      "title": "Offline-First Farm, Livestock, Cold-Chain & POS Systems",
+      "summary": "Production field tools built for Bến Tre and Đà Lạt operations: bilingual EN/VI offline PWAs, 10 m bed-row Python ETLs, 4 °C cold-chain SOPs, and VietQR POS."
+    },
+    {
+      "id": "spatial",
+      "label": "Spatial",
+      "kicker": "04 // SPATIAL STORYTELLING & INDIE GAMES",
+      "title": "Godot 4.7.2 Mono RPGs, Hexagonal Strategy & 3D Scroll Worlds",
+      "summary": "8-locus Mendelian genetics in .NET 10 C#, 29-node Kyoto Matcha hexagonal strategy, and 320 KB gzipped React Three Fiber scroll-driven 3D storytelling."
+    }
+  ],
+  "projects": [
+    {
+      "id": "stem-bio-geo-eval-qa",
+      "pillar": "oracles",
+      "number": "01",
+      "title": "STEM Bio-Geo Eval QA",
+      "subtitle": "Deterministic Bioinformatics, Mekong Delta Geospatial ETL & 6-LLM Benchmark",
+      "status": "CI PASSING · 100-PT RUBRIC · IMRAD PDF",
+      "summary": "Pure-code dynamic-programming DNA alignment and Mendelian genetics solver paired with a Mekong Delta rice-yield (t/ha), rainfall (mm), temperature (°C), and salinity (g/L) geospatial ETL. Includes 6 adversarial LLM failure traps, pytest CI oracle, 100-point rubric, IMRaD paper PDF, and 6-LLM Hugging Face benchmark.",
+      "metrics": ["6 LLM Traps", "100-pt Rubric", "SI Units (t/ha, g/L, mm)"],
+      "stack": ["Python 3.11", "pytest", "Bioinformatics", "GeoJSON ETL", "HF 6-LLM", "Colab"],
+      "diagram": "stem-oracle",
+      "photo": "photos/01-seed-germination-trial.jpg",
+      "photoAlt": "Seed germination trial pots with lot tracking in Bến Tre",
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/stem-bio-geo-eval-qa", "kind": "repo" },
+        { "label": "Kids Explainer", "url": "https://aadupale-cpu.github.io/stem-bio-geo-eval-qa/", "kind": "live" },
+        { "label": "Colab QA", "url": "https://colab.research.google.com/github/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/notebooks/stem_bio_geo_eval_qa.ipynb", "kind": "colab" },
+        { "label": "IMRaD PDF", "url": "https://github.com/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/stem_bio_geo_eval_qa_imrad.pdf", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "desi-bao-w0wa-qa-oracle",
+      "pillar": "oracles",
+      "number": "02",
+      "title": "DESI BAO w0–wa QA Oracle",
+      "subtitle": "CPL Dynamical Dark-Energy Friedmann Quadrature & Cosmology Verification",
+      "status": "COLAB / DRIVE ORACLE · SI COSMOLOGY",
+      "summary": "Pure-code Chevallier–Polarski–Linder (w(z) = w0 + wa·z/(1+z)) Friedmann quadrature solver verifying comoving transverse DM(z)/rd and Hubble DH(z)/rd BAO distance ratios in Mpc and km s⁻¹ Mpc⁻¹ (sound horizon rd ≈ 147.09 Mpc). Independent pytest physics oracle catches flat-ΛCDM sign and horizon traps, scored against a 100-point rubric and multi-LLM Colab benchmark.",
+      "metrics": ["rd ≈ 147.09 Mpc", "pytest Oracle", "100-pt Rubric"],
+      "stack": ["Python", "SciPy Quadrature", "pytest", "CPL w0–wa", "IMRaD Report", "Colab"],
+      "diagram": "desi-bao",
+      "links": [
+        { "label": "Open Oracles Drawer", "action": "open-manuals", "filter": "oracles", "kind": "live" },
+        { "label": "QA Repositories", "url": "https://github.com/aadupale-cpu?tab=repositories&q=qa", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "farm-ops-docker-verifier",
+      "pillar": "oracles",
+      "number": "03",
+      "title": "Farm-Ops Docker Verifier",
+      "subtitle": "Containerized Multi-Farm MILP Scheduler, pytest Oracle & Bến Tre Kids Lab",
+      "status": "DOCKER CI · HIGHS MILP · 6-LLM BENCHMARK",
+      "summary": "Containerized multi-farm bed (10 m rows) and crew (h/shift) constraint solver powered by scipy.optimize.milp (HiGHS), paired with an independent Dockerized pytest verification oracle, 6 seeded multi-agent failure traps (OPS-01–OPS-06), 100-point rubric, 6-LLM Hugging Face benchmark, and interactive Bến Tre kids farm lab.",
+      "metrics": ["HiGHS MILP", "Docker pytest", "6-LLM Benchmark"],
+      "stack": ["Docker", "SciPy HiGHS", "pytest", "Python 3.11", "HF 6-LLM", "GitHub Pages"],
+      "diagram": "farm-ops-docker",
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/farm-ops-docker-verifier", "kind": "repo" },
+        { "label": "Kids Farm Lab", "url": "https://aadupale-cpu.github.io/farm-ops-docker-verifier/", "kind": "live" },
+        { "label": "Colab QA", "url": "https://colab.research.google.com/github/aadupale-cpu/farm-ops-docker-verifier/blob/main/notebooks/farm_ops_qa_runner.ipynb", "kind": "colab" },
+        { "label": "100-pt Rubric", "url": "https://github.com/aadupale-cpu/farm-ops-docker-verifier/blob/main/EVALUATION_RUBRIC.md", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "majorana-1-m4n-factory",
+      "pillar": "agent-os",
+      "number": "04",
+      "title": "Majorana-1 / m4n Factory × Agent OS v3",
+      "subtitle": "Kintsugi Agent Valley (v16.6) · Deterministic 6-Phase Coding-Agent Factory",
+      "status": "V16.6 · 1M NIM + LOCAL L4 · ZERO-DEP STDLIB",
+      "summary": "Zero-dependency Python 3 stdlib deterministic state-machine foreman (Shiranui INJECT → Baiken CODE → Yuzuriha GATE → Ahri INSPECT → Ink Mai HITL → MERGE) paired with a 2.5D Washi/Void Kintsugi Agent Valley dashboard. Supports 1M-context NVIDIA NIM Nemotron on free CPU Colab, local L4 Majorana-1.gguf, and a 60 s anti-hang process shield.",
+      "metrics": ["6-Phase State Machine", "1M Context NIM", "60 s Anti-Hang"],
+      "stack": ["Python 3 stdlib", "Colab L4 / CPU", "NVIDIA NIM", "SSE", "HTML5 2.5D", "GitHub"],
+      "diagram": "m4n-factory",
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/majorana-1wp", "kind": "repo" },
+        { "label": "v16 Clean Colab", "url": "https://colab.research.google.com/github/aadupale-cpu/majorana-1wp/blob/main/notebooks/Majorana-1Fact_v16_Clean.ipynb", "kind": "colab" },
+        { "label": "Push/Pull Colab", "url": "https://colab.research.google.com/github/aadupale-cpu/majorana-1wp/blob/main/notebooks/Pull_Ajad_Vibes_and_Push_Majorana_v16_6.ipynb", "kind": "colab" },
+        { "label": "Kid's Guide PDF", "url": "https://github.com/aadupale-cpu/majorana-1wp/blob/main/m4n_Factory_v16_6_Kids_Guide_3rd_Edition_with_Appendix.pdf", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "termux-cad",
+      "pillar": "agent-os",
+      "number": "05",
+      "title": "Termux-CAD",
+      "subtitle": "Headless AutoCAD .scr & YAML CAD CLI with Live AMOLED HTML Viewer",
+      "status": "ARM64 TERMUX · EZDXF · PYTEST VERIFIED",
+      "summary": "Headless AutoCAD-compatible .scr and declarative YAML CAD CLI (cadcli) built with ezdxf and PyYAML for Android Termux (arm64). Compiles metric (mm / m) greenhouse bay trusses and architectural geometry into DXF files with a live AMOLED HTML viewer and automated pytest geometry checks.",
+      "metrics": ["Metric (mm / m)", "DXF + .scr", "AMOLED Viewer"],
+      "stack": ["Python 3.10+", "ezdxf", "PyYAML", "Termux arm64", "pytest", "Colab"],
+      "diagram": "termux-cad",
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/termux-cad", "kind": "repo" },
+        { "label": "Colab Runner", "url": "https://colab.research.google.com/github/aadupale-cpu/termux-cad/blob/main/notebooks/termux_cad_colab.ipynb", "kind": "colab" },
+        { "label": "Greenhouse .scr", "url": "https://github.com/aadupale-cpu/termux-cad/blob/main/examples/greenhouse_bay.scr", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "dalat-farm-call",
+      "pillar": "agritech",
+      "number": "06",
+      "title": "Đà Lạt Farm Call (40 Vạn Thành)",
+      "subtitle": "16-Zone Highland Agro-Tourism & Technical Track Portal",
+      "status": "LIVE PORTAL + PITCH DECK · 16 ZONES",
+      "summary": "Responsive recruitment and technical-track portal for 40 Vạn Thành (3.5 km west of Đà Lạt center). Covers calibrated EC/pH strawberry fertigation with 4 °C to 8 °C cold-chain dispatch, a 2,000-guest butterfly conservatory, closed-loop aquaponics, and a 16-zone operational masterplan.",
+      "metrics": ["16 Site Zones", "4–8 °C Cold-Chain", "3.5 km W of Đà Lạt"],
+      "stack": ["HTML5", "Tailwind CSS", "Pitch Deck", "GitHub Pages"],
+      "photo": "photos/dalat-van-thanh-map.webp",
+      "photoAlt": "40 Vạn Thành 16-zone highland agricultural masterplan map",
+      "links": [
+        { "label": "Live Portal", "url": "https://aadupale-cpu.github.io/dalat-farm-call/", "kind": "live" },
+        { "label": "Pitch Deck", "url": "https://aadupale-cpu.github.io/dalat-farm-call/pitch-deck/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/dalat-farm-call", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "dalat-turnaround-advisor",
+      "pillar": "agritech",
+      "number": "07",
+      "title": "Đà Lạt Turnaround Advisor & 360° Masterplan",
+      "subtitle": "Phased Highland Operations SOPs & Interactive Three.js Site Studio",
+      "status": "LIVE 3D STUDIO · 9-STOP AUDIO TOUR",
+      "summary": "Phased highland farm and agritourism turnaround framework combining 30-day agronomy/procurement SOP audits, ~300 km Đà Lạt-to-Saigon 4 °C overnight cold-chain salad greens logistics, and the public 360° Three.js isometric site planner with 9-stop narrated Presenter View.",
+      "metrics": ["~300 km Cold-Chain", "9-Stop Audio", "360° Three.js"],
+      "stack": ["React", "Three.js", "Vite", "Tailwind CSS", "Agronomy SOPs"],
+      "diagram": "dalat-turnaround",
+      "links": [
+        { "label": "Live 360° Studio", "url": "https://aadupale-cpu.github.io/van-thanh-mp/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/van-thanh-mp", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "farmbook",
+      "pillar": "agritech",
+      "number": "08",
+      "title": "FarmBook & CSA Automation",
+      "subtitle": "Offline EN/VI Multi-Farm Tracker, 2.5D Canvas Sim & Zalo/Zapier ETL",
+      "status": "LIVE WEB APP · 445+ VARIETIES · 2X CSA",
+      "summary": "Offline-first 7-module farm operations app with 21 achievements and a 2.5D HTML5 Canvas simulation, paired with a Python/ReportLab ETL normalizing field harvests into kg per 10 m bed-row (445+ varieties, 169 species, 99 beds) and Zalo/Zapier/LLM CSA automation that doubled sell-through from 13% to 26% across 4 farms.",
+      "metrics": ["445+ Varieties", "13% → 26% CSA", "kg / 10 m Row"],
+      "stack": ["React 18", "Vite 6", "HTML5 Canvas", "Python ETL", "Zalo / Zapier"],
+      "diagram": "farmbook",
+      "photo": "photos/05-farmbook-bilingual-field-tablet.jpg",
+      "photoAlt": "Rugged field tablet running bilingual Vietnamese/English FarmBook shift schedule",
+      "links": [
+        { "label": "Launch Modal Demo", "action": "open-farmbook-demo", "kind": "live" },
+        { "label": "Open Fullscreen", "url": "https://aadupale-cpu.github.io/farmbook/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/farmbook", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "herdbook",
+      "pillar": "agritech",
+      "number": "09",
+      "title": "HerdBook",
+      "subtitle": "Offline-First Livestock Dossier, ADG & Withdrawal Operations Manager",
+      "status": "LIVE WEB APP · 7 SPECIES · OFFLINE",
+      "summary": "Professional offline-first livestock operations manager tracking ear-tag dossiers, Sire/Dam pedigrees, Average Daily Gain (kg/day), automatic veterinary meat/milk withdrawal countdowns, and multi-offspring birthing/hatching logs across 7 species with CSV/JSON backup.",
+      "metrics": ["7 Species", "ADG (kg/day)", "Withdrawal Alerts"],
+      "stack": ["React 18", "Vite 6", "Tailwind CSS", "localStorage", "CSV Export"],
+      "photo": "photos/herdbook-dossier.png",
+      "photoAlt": "HerdBook livestock dossier and ear-tag registry interface",
+      "links": [
+        { "label": "Live App", "url": "https://aadupale-cpu.github.io/herdbook/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/herdbook", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "meo-cafe-pos",
+      "pillar": "agritech",
+      "number": "10",
+      "title": "Mèo Mây Café POS",
+      "subtitle": "Offline Cat Cafe POS, Welfare-Safe Companion Gacha & VietQR PWA",
+      "status": "LIVE PWA · 32/32 VITEST · VIETQR SSE",
+      "summary": "Bilingual VI/EN offline-first IndexedDB POS (Dexie, PBKDF2 role PINs 1234/5678/9999) with animal-welfare rest guards, Mystery Cat Gacha, Fastify 5 + SQLite SePay VietQR SSE webhook auto-confirm, g/mL recipe stock deduction, and 32/32 passing Vitest unit & webhook tests.",
+      "metrics": ["32/32 Tests", "VietQR + SSE", "g / mL Stock"],
+      "stack": ["React 19", "TypeScript", "Dexie IndexedDB", "Fastify 5", "Vitest"],
+      "photo": "photos/meo-cafe-showcase.jpg",
+      "photoAlt": "Mèo Mây Café role-based offline PIN login screen",
+      "links": [
+        { "label": "Live PWA", "url": "https://aadupale-cpu.github.io/meo-cafe-pos/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/meo-cafe-pos", "kind": "repo" }
+      ]
+    },
+    {
+      "id": "project-m",
+      "pillar": "spatial",
+      "number": "11",
+      "title": "Project M / Liela",
+      "subtitle": "Godot 4.7.2 Mono / .NET 10 C# 2.5D Modular RPG & 8-Locus Mendelian Rig",
+      "status": "GODOT 4.7.2 MONO · 14/14 C# TESTS · EN/FIL",
+      "summary": "100% offline 2.5D HD-2D tactical 3v3 creature-collecting RPG built in Godot 4.7.2 Mono (.NET 10 C#, 14/14 deterministic tests). Features an 8-locus D | R1 | R2 Mendelian genetics & Punnett breeding engine, 23 calibrated 3D bodies × 216 modular parts across 9 classes (with Rare Shiny spatial shaders), 5 custom .gdshader pipelines, and earned-currency-only shrines.",
+      "metrics": ["8-Locus Genetics", "23×216 Modular Rig", "14/14 C# Tests"],
+      "stack": ["Godot 4.7.2 Mono", ".NET 10 C#", "GDShader", "Mendelian Engine", "EN / FIL"],
+      "diagram": "project-m-rig",
+      "links": [
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/project-m", "kind": "repo" },
+        { "label": "Creature Field Guide", "url": "https://github.com/aadupale-cpu/project-m/blob/main/DesignGenRef/Project%20Menagerie%20Reference%20Creatures%20Field%20Guide%20(1).pdf", "kind": "doc" },
+        { "label": "Art Bible", "url": "https://github.com/aadupale-cpu/project-m/blob/main/docs/ART_BIBLE.md", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "matsukaze",
+      "pillar": "spatial",
+      "number": "12",
+      "title": "Matsukaze",
+      "subtitle": "Kyoto Matcha Washi 29-Node Hexagonal Tactical Board Game",
+      "status": "LIVE GAME · ANDROID APK · 100% OFFLINE",
+      "summary": "100% offline Kyoto Matcha Washi tactical hexagonal board game built with HTML5 Canvas + Vite. Features 1P vs 3-tier AI (Novice, Tactician, Master), 2P Pass & Play, 6-axis Wind Ripple pushes, Zen Bell turn-away, Waterwheel 60° twists, 6-step guided tutorial, and pentatonic Web Audio koto/woodblock synthesis.",
+      "metrics": ["29-Node Hex", "60° Waterwheel", "Android APK"],
+      "stack": ["HTML5 Canvas", "Vite", "Web Audio", "Tactical AI", "Android APK"],
+      "diagram": "matsukaze-hex",
+      "links": [
+        { "label": "Play Live", "url": "https://aadupale-cpu.github.io/matsukazegame/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/matsukazegame", "kind": "repo" },
+        { "label": "Android APK", "url": "https://github.com/aadupale-cpu/matsukazegame/blob/main/releases/Matsukaze.apk", "kind": "doc" }
+      ]
+    },
+    {
+      "id": "seed-to-forest",
+      "pillar": "spatial",
+      "number": "13",
+      "title": "Seed to Forest",
+      "subtitle": "5-Stage Scroll-Driven 3D World with Draggable Wildlife & Village",
+      "status": "LIVE 3D SITE · 320 KB GZIPPED",
+      "summary": "Continuous scroll-driven 3D portfolio experience built with React 18, Three.js, React Three Fiber, and Lenis. A dual Catmull-Rom camera spline glides through 5 stages—from underground seed to 426 InstancedMesh flora, 4 cottages, and draggable wildlife with dust sprites—in 320 KB gzipped JS.",
+      "metrics": ["320 KB Gzipped", "426 InstancedMesh", "5 Scroll Stages"],
+      "stack": ["React 18", "Three.js", "R3F", "Lenis", "InstancedMesh"],
+      "photo": "photos/seed-to-forest-canopy.jpg",
+      "photoAlt": "Seed to Forest Stage 5 low-poly forest canopy, birds, and village clearing",
+      "links": [
+        { "label": "Live 3D World", "url": "https://aadupale-cpu.github.io/seed-to-forest/", "kind": "live" },
+        { "label": "GitHub Repo", "url": "https://github.com/aadupale-cpu/seed-to-forest", "kind": "repo" }
+      ]
+    }
+  ],
+  "manuals": {
+    "colab": [
+      {
+        "title": "Majorana-1Fact_v16_Clean.ipynb",
+        "tag": "Agent OS v3 · Colab L4 / CPU",
+        "desc": "Clean v16.6 Colab launcher for <m4n Factory × Agent OS v3 with 1M-context NVIDIA NIM and local L4 Majorana-1.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/majorana-1wp/blob/main/notebooks/Majorana-1Fact_v16_Clean.ipynb"
+      },
+      {
+        "title": "Pull_Ajad_Vibes_and_Push_Majorana_v16_6.ipynb",
+        "tag": "Agent OS v3 · Sync",
+        "desc": "One-click Drive workspace pull and secret-safe GitHub push helper for Majorana-1 v16.6.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/majorana-1wp/blob/main/notebooks/Pull_Ajad_Vibes_and_Push_Majorana_v16_6.ipynb"
+      },
+      {
+        "title": "stem_bio_geo_eval_qa.ipynb",
+        "tag": "Oracles · STEM QA",
+        "desc": "1-click Colab sandbox running DNA alignment, Mendelian genetics, Mekong Delta ETL, and pytest traps.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/notebooks/stem_bio_geo_eval_qa.ipynb"
+      },
+      {
+        "title": "hf_6llm_benchmark.ipynb",
+        "tag": "Oracles · 6-LLM HF",
+        "desc": "GPU Hugging Face benchmark evaluating 6 open-weight models against all 6 STEM failure traps.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/notebooks/hf_6llm_benchmark.ipynb"
+      },
+      {
+        "title": "farm_ops_qa_runner.ipynb",
+        "tag": "Oracles · MILP",
+        "desc": "Colab runner for scipy HiGHS bed/crew MILP scheduling, pytest oracle, and kids lab snapshot export.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/farm-ops-docker-verifier/blob/main/notebooks/farm_ops_qa_runner.ipynb"
+      },
+      {
+        "title": "hf_6llm_farmops_benchmark.ipynb",
+        "tag": "Oracles · 6-LLM HF",
+        "desc": "6-model Hugging Face benchmark testing operational traps OPS-01 through OPS-06.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/farm-ops-docker-verifier/blob/main/notebooks/hf_6llm_farmops_benchmark.ipynb"
+      },
+      {
+        "title": "termux_cad_colab.ipynb",
+        "tag": "Agent OS · CAD",
+        "desc": "Colab runner for Termux-CAD .scr/YAML greenhouse truss compilation and DXF inspection.",
+        "url": "https://colab.research.google.com/github/aadupale-cpu/termux-cad/blob/main/notebooks/termux_cad_colab.ipynb"
+      }
+    ],
+    "reports": [
+      {
+        "title": "STEM Bio-Geo Eval QA — IMRaD Paper (PDF)",
+        "tag": "IMRaD Report",
+        "desc": "Full Introduction, Methods, Results, and Discussion paper documenting the 6-LLM STEM benchmark and traps.",
+        "url": "https://github.com/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/stem_bio_geo_eval_qa_imrad.pdf"
+      },
+      {
+        "title": "STEM Bio-Geo 100-Point Evaluation Rubric",
+        "tag": "100-Pt Rubric",
+        "desc": "Deterministic scoring rubric covering bioinformatics invariants, SI unit hygiene, and geospatial ETL.",
+        "url": "https://github.com/aadupale-cpu/stem-bio-geo-eval-qa/blob/main/EVALUATION_RUBRIC.md"
+      },
+      {
+        "title": "Farm-Ops MILP 100-Point Evaluation Rubric",
+        "tag": "100-Pt Rubric",
+        "desc": "Operations-research QA rubric for bed/crew scheduling constraints and OPS-01–OPS-06 traps.",
+        "url": "https://github.com/aadupale-cpu/farm-ops-docker-verifier/blob/main/EVALUATION_RUBRIC.md"
+      },
+      {
+        "title": "m4n Factory × Agent OS v3 — docs/ARCHITECTURE.md",
+        "tag": "Architecture",
+        "desc": "State machine, HTTP/SSE API contract, 4-tier inference pool, and 2.5D UI choreography.",
+        "url": "https://github.com/aadupale-cpu/majorana-1wp/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        "title": "m4n Factory — docs/COLAB_GUIDE.md",
+        "tag": "Colab Guide",
+        "desc": "Step-by-step Colab L4 and free-CPU NVIDIA NIM setup guide for Majorana-1.",
+        "url": "https://github.com/aadupale-cpu/majorana-1wp/blob/main/docs/COLAB_GUIDE.md"
+      }
+    ],
+    "guides": [
+      {
+        "title": "m4n Agent Valley Kid's Picture Guide (3rd Ed. + Appendix A)",
+        "tag": "Kid's Guide PDF",
+        "desc": "Illustrated 6-page picture guide explaining the 5 Agent Valley shrines and brain-switching cheat sheet.",
+        "url": "https://github.com/aadupale-cpu/majorana-1wp/blob/main/m4n_Factory_v16_6_Kids_Guide_3rd_Edition_with_Appendix.pdf"
+      },
+      {
+        "title": "Interactive Kids Bioinformatics & Mekong Delta Explainer",
+        "tag": "Interactive Lab",
+        "desc": "Visual playground translating DNA alignment, Punnett squares, and Mekong salinity into kid-friendly lessons.",
+        "url": "https://aadupale-cpu.github.io/stem-bio-geo-eval-qa/"
+      },
+      {
+        "title": "Bến Tre Kids Farm-Ops Interactive Lab",
+        "tag": "Interactive Lab",
+        "desc": "AMOLED mobile-first playground for harvest scheduling, coastal salinity tolerance, and metric units.",
+        "url": "https://aadupale-cpu.github.io/farm-ops-docker-verifier/"
+      },
+      {
+        "title": "Project Menagerie Reference Creatures Field Guide",
+        "tag": "Field Guide PDF",
+        "desc": "Visual creature anatomy and modular socket reference handbook for Project M / Liela.",
+        "url": "https://github.com/aadupale-cpu/project-m/blob/main/DesignGenRef/Project%20Menagerie%20Reference%20Creatures%20Field%20Guide%20(1).pdf"
+      },
+      {
+        "title": "Atomic Structure 9-Slide Lesson Deck (PDF)",
+        "tag": "Local STEM Kit",
+        "desc": "Beginner ESL/STEM chemistry deck using LEGO, solar system, and bus-seat analogies.",
+        "localPath": "lessons/Atomic-Structure-9-Slide-Lesson-Deck.pdf"
+      },
+      {
+        "title": "Atomic Structure Student Handouts (PDF)",
+        "tag": "Local STEM Kit",
+        "desc": "Printable student worksheets paired with the 45-minute Atomic Structure lesson.",
+        "localPath": "lessons/Atomic-Structure-Student-Handouts.pdf"
+      },
+      {
+        "title": "Atomic Structure Presenter Notes & Refresher (PDF)",
+        "tag": "Local STEM Kit",
+        "desc": "Slide-by-slide presenter script and teacher chemistry refresher.",
+        "localPath": "lessons/Atomic-Structure-Presenter-Notes-and-Teacher-Refresher.pdf"
+      },
+      {
+        "title": "Atomic Structure Classroom Backup Guide (PDF)",
+        "tag": "Local STEM Kit",
+        "desc": "Kinesthetic electron energy activity, Q&A bank, and time-cutting contingency plan.",
+        "localPath": "lessons/Atomic-Structure-Classroom-Backup-Guide.pdf"
+      }
+    ]
+  }
+}

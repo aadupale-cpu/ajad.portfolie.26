@@ -3,52 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ALPHA JOSEPH DUPALE // AI WORKFLOWS &amp; STEM EDUCATOR</title>
-  <meta name="description" content="Portfolio of Alpha Joseph Dupale: AI workflow automation, farm data systems, and TESOL-certified STEM teaching based in Ho Chi Minh City (Saigon), Vietnam." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <title>Alpha Joseph Dupale — &lt;m4n&gt; Sumi-e &amp; Kintsugi Portfolio</title>
+  <meta name="description" content="Capstone portfolio of Alpha Joseph Dupale: Scientific Verification Oracles, m4n Agent OS v3, Agritech Field Systems, and Spatial Storytelling." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Questrial&display=swap" rel="stylesheet" />
 </head>
 <body>
-
-  <!-- MULTI-PLANE 2.5D PARALLAX BACKGROUND -->
-  <div id="bg-dot-grid" aria-hidden="true"></div>
-  <div id="parallax-backdrop" aria-hidden="true">
-    <!-- Left & Right outer-margin brutalist geometric depth accents -->
-    <div class="geo-shape geo-square" data-depth="0.18" data-rot="0.015" style="top: 9%; left: 3%; width: 76px; height: 76px;"></div>
-    <div class="geo-shape geo-accent bg-yellow" data-depth="0.34" data-rot="-0.025" style="top: 16%; right: 4%; width: 32px; height: 32px;"></div>
-    <div class="geo-shape geo-cross" data-depth="0.24" data-rot="0.03" style="top: 28%; left: 6%;">+</div>
-    <div class="geo-shape geo-dashed geo-hide-mobile" data-depth="0.16" data-rot="0" style="top: 34%; right: 2.5%; width: 130px; height: 130px;"></div>
-    <div class="geo-shape geo-coord geo-hide-mobile" data-depth="0.46" data-rot="0" style="top: 45%; left: 2%;">Z-PLANE // 0.46X</div>
-    <div class="geo-shape geo-accent bg-cyan" data-depth="0.42" data-rot="0.02" style="top: 56%; right: 5%; width: 26px; height: 26px;"></div>
-    <div class="geo-shape geo-square geo-hide-mobile" data-depth="0.22" data-rot="-0.018" style="top: 67%; left: 3.5%; width: 92px; height: 92px;"></div>
-    <div class="geo-shape geo-cross" data-depth="0.38" data-rot="-0.03" style="top: 74%; right: 6%;">+</div>
-    <div class="geo-shape geo-accent bg-lime" data-depth="0.52" data-rot="0.03" style="top: 85%; left: 5%; width: 28px; height: 28px;"></div>
-    <div class="geo-shape geo-dashed geo-hide-mobile" data-depth="0.28" data-rot="0.01" style="top: 91%; right: 3%; width: 110px; height: 68px;"></div>
-  </div>
-
-  <!-- FLOATING 2.5D TELEMETRY HUD PILL -->
-  <div class="scroll-hud" id="scroll-hud" aria-hidden="true">
-    <span id="hud-pct">SCROLL 00%</span>
-    <span class="hud-sep">//</span>
-    <span id="hud-mode">2.5D</span>
-    <span class="hud-angle" id="hud-angle">0.0°</span>
-  </div>
+  <canvas id="m4n-hero-canvas" aria-hidden="true"></canvas>
+  <div id="lattice-grid" aria-hidden="true"></div>
 
   <header>
     <div class="wrap nav-bar">
-      <a href="#" class="brand">AJ.DUPALE // PORTFOLIO</a>
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">◆</span>
+        <span>AJ.DUPALE &lt;m4n&gt;</span>
+      </a>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#farmbook" class="nav-featured">FarmBook</a>
-        <a href="#tracks">Tracks</a>
-        <a href="#work">Case Studies</a>
-        <a href="#field-gallery">Field Photos</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#contact">Contact</a>
-        <button type="button" id="motion-toggle" class="motion-toggle is-on" aria-pressed="true" title="Toggle 3D and 2.5D scroll motion">
-          <span class="motion-dot" aria-hidden="true"></span>
-          <span id="motion-toggle-label">3D: ON</span>
-        </button>
+        <a href="#pillars" class="nav-pill">Pillars</a>
+        <a href="#manuals" class="nav-pill">Manuals</a>
+        <a href="#field-gallery" class="nav-pill">Field Photos</a>
+        <a href="#credentials" class="nav-pill">Credentials</a>
+        <button type="button" class="nav-pill nav-accent" data-open-manuals="colab">Oracles &amp; Notebooks</button>
+        <button type="button" id="motion-toggle" class="nav-pill" aria-pressed="true">Motion: ON</button>
       </nav>
     </div>
     <div class="scroll-progress-track" aria-hidden="true">
@@ -57,1589 +34,178 @@
   </header>
 
   <main>
-    <!-- HERO WITH 2.5D LAYERED EXTRUSION -->
-    <section class="hero">
-      <div class="wrap hero-stage" id="hero-stage">
-        <div class="hero-box" id="hero-box">
-          <div class="hero-layer-status">
-            <div class="status-strip">
-              <span class="blink-dot"></span>
-              DISTRICT 2, SAIGON · AVAILABLE FOR HCMC TEACHING &amp; REMOTE AI ROLES
-            </div>
+    <section class="hero-stage" id="hero-stage">
+      <div class="wrap">
+        <div class="washi-card hero-card" id="hero-card">
+          <div class="orbit-hint">
+            <span class="orbit-dot" aria-hidden="true"></span>
+            <span>DRAG BLANK SPACE TO ORBIT 360° · SCROLL TO DESCEND</span>
           </div>
-
-          <div class="hero-layer-title">
-            <h1>
-              <span class="hl-yellow">AI WORKFLOWS</span> &amp; DATA SYSTEMS.<br />
-              <span class="hl-cyan">TESOL + STEM</span> EDUCATOR.
-            </h1>
-          </div>
-
-          <div class="hero-layer-lead">
-            <p class="hero-lead">
-              <strong>Alpha Joseph Dupale</strong> is an Agricultural Systems graduate (UPLB, 2025) who builds practical Python, Zalo/Zapier, and AI workflows for farm operations, and prepares clear, plain-language science and math lessons. Fluent in English and Filipino, with hands-on experience working alongside Vietnamese field teams.
-            </p>
-          </div>
-
-          <div class="hero-layer-cta">
-            <div class="btn-row">
-              <button type="button" class="btn btn-forest" data-open-farmbook-demo>FARMBOOK LIVE DEMO ▶</button>
-              <a class="btn btn-lime" href="#meo-cafe-pos">MÈO MÂY CAFÉ POS ↓</a>
-              <a class="btn btn-lime" href="#seed-to-forest">SEED TO FOREST 3D ↓</a>
-              <a class="btn btn-black" href="#contact">HIRE / COLLABORATE →</a>
-              <a class="btn btn-cyan" href="#work" data-filter-trigger="ai">AI &amp; AUTOMATION WORK</a>
-              <a class="btn btn-coral" href="#work" data-filter-trigger="teaching">SAIGON TEACHING WORK</a>
-              <a class="btn btn-lime" href="#field-gallery">FIELD PHOTOS ↓</a>
-              <a class="btn btn-white" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">FULL PHOTO ALBUM ↗</a>
-              <a class="btn btn-white" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LINKEDIN ↗</a>
-            </div>
-          </div>
-
-          <div class="hero-layer-stats">
-            <div class="stat-grid">
-              <div class="stat-cell">
-                <div class="stat-num">445+ VARIETIES</div>
-                <div class="stat-lbl">Tracked across 169 species &amp; 99 beds</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-num">13% → 26%</div>
-                <div class="stat-lbl">CSA sell-through doubled via Zalo Bot</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-num">120-HR TESOL</div>
-                <div class="stat-lbl">Science, Math &amp; ESL Lesson Design</div>
-              </div>
-              <div class="stat-cell">
-                <div class="stat-num">EN · FIL</div>
-                <div class="stat-lbl">Fluent · EN/VN Field SOPs &amp; Tools</div>
-              </div>
-            </div>
+          <h1>Scientific Oracles, Agent Factories &amp; Agritech Systems.</h1>
+          <p class="hero-lead">
+            <strong>Alpha Joseph Dupale</strong> — Agricultural Systems graduate (UPLB, 2025) &amp; 120-hour TESOL STEM educator based in Ho Chi Minh City. Building deterministic Python/Docker verification oracles, <code>&lt;m4n&gt;</code> agent factories, offline-first farm/POS PWAs, and Godot 4.7.2 Mono spatial worlds.
+          </p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#pillars">Explore 4 Pillars ↓</a>
+            <button type="button" class="btn btn-iris" data-open-manuals="colab">Notebooks &amp; Field Manuals</button>
+            <button type="button" class="btn" data-open-farmbook-demo>FarmBook Live Demo</button>
+            <a class="btn" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SCROLL-VELOCITY REACTIVE 3D MARQUEE -->
-    <div class="marquee-stage" aria-hidden="true">
-      <div class="marquee-wrap" id="marquee-wrap">
-        <div class="marquee-track" id="marquee-track">
-          <span>★ FARMBOOK: OFFLINE FARM OPS + 2.5D CANVAS SIM</span>
-          <span>★ MÈO MÂY CAFÉ: OFFLINE CAT CAFE POS + VIETQR PWA</span>
-          <span>★ SEED TO FOREST: HD LOW-POLY 3D SCROLL WORLD</span>
-          <span>★ ZALO + ZAPIER + AI AUTOMATION</span>
-          <span>★ PYTHON ETL &amp; FARMBRITE DATA PIPELINES</span>
-          <span>★ 120-HR TESOL SCIENCE &amp; MATH EDUCATOR</span>
-          <span>★ BILINGUAL EN/VI OFFLINE DASHBOARDS</span>
-          <span>★ BIOINFORMATICS &amp; SYSTEMS MODELLING</span>
-          <span>★ BASED IN DISTRICT 2, SAIGON</span>
-          <span>★ FARMBOOK: OFFLINE FARM OPS + 2.5D CANVAS SIM</span>
-          <span>★ MÈO MÂY CAFÉ: OFFLINE CAT CAFE POS + VIETQR PWA</span>
-          <span>★ SEED TO FOREST: HD LOW-POLY 3D SCROLL WORLD</span>
-          <span>★ ZALO + ZAPIER + AI AUTOMATION</span>
-          <span>★ PYTHON ETL &amp; FARMBRITE DATA PIPELINES</span>
-          <span>★ 120-HR TESOL SCIENCE &amp; MATH EDUCATOR</span>
-          <span>★ BILINGUAL EN/VI OFFLINE DASHBOARDS</span>
-          <span>★ BIOINFORMATICS &amp; SYSTEMS MODELLING</span>
-          <span>★ BASED IN DISTRICT 2, SAIGON</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TWO FOCUS TRACKS -->
-    <section id="tracks">
+    <section id="pillars">
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">00 // ROLE TARGETING</div>
-            <h2>Two Focus Areas. Practical Work.</h2>
+            <div class="sec-kicker">01–04 // CAPSTONE ARCHITECTURE</div>
+            <h2>Four Engineering &amp; Field Pillars</h2>
+            <p class="sec-sub">Consolidated across 13 verified systems in strict SI/metric units. Filter by pillar below.</p>
           </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter portfolio pillars"></div>
         </div>
-
-        <div class="tracks-grid">
-          <div class="stage-3d">
-            <div class="track-card scroll-3d-card" data-shadow="7" data-side="left">
-              <div class="track-top bg-cyan">
-                <span>TRACK A // REMOTE GLOBAL</span>
-                <span>AI · DATA · AUTOMATION</span>
-              </div>
-              <div class="track-body">
-                <h3>Operations &amp; AI Workflows</h3>
-                <p>I define workflow requirements, set up practical automations, test them in real field conditions, and maintain tools built with Python, Zapier, Google Apps Script, and AI models.</p>
-                <ul class="brutal-list">
-                  <li>No-Code &amp; AI Workflow Automation (Zalo, Zapier, Apps Script, LLMs)</li>
-                  <li>STEM, Agriculture &amp; Biology AI Evaluation and Rubric Review</li>
-                  <li>Python Data Cleaning, Unit Normalization &amp; Automated PDF Reports</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-3d">
-            <div class="track-card scroll-3d-card" data-shadow="7" data-side="right">
-              <div class="track-top bg-coral">
-                <span>TRACK B // HO CHI MINH CITY</span>
-                <span>SCIENCE · MATH · ESL</span>
-              </div>
-              <div class="track-body">
-                <h3>STEM &amp; English Teacher</h3>
-                <p>I teach science, math, and English using everyday examples, hands-on classroom activities, backup pacing plans, and clear cross-cultural communication.</p>
-                <ul class="brutal-list">
-                  <li>Primary, Secondary &amp; High School Science, Math &amp; English (TESOL)</li>
-                  <li>Ready-to-Use Lesson Materials: Slides, Handouts, Scripts &amp; Backup Plans</li>
-                  <li>Cross-Cultural Collaboration with Vietnamese Field &amp; Local Teams</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="pillars-container"></div>
       </div>
     </section>
 
-    <!-- FULL-WIDTH CASE STUDIES -->
-    <section id="work">
+    <section id="manuals">
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">01–08 // FULL-WIDTH CASE STUDIES</div>
-            <h2>Systems, Pipelines &amp; Lessons In Action</h2>
+            <div class="sec-kicker">05 // NOTEBOOKS, ORACLES &amp; FIELD MANUALS</div>
+            <h2>Colab Launchers, IMRaD Reports &amp; Kid's Guides</h2>
+            <p class="sec-sub">Direct launchers to Google Colab sandboxes, 100-point evaluation rubrics, IMRaD PDFs, and classroom STEM kits.</p>
           </div>
-
-          <div class="filter-bar" role="tablist" aria-label="Filter case studies">
-            <button type="button" class="filter-btn active" data-filter="all" data-filter-trigger="all">ALL [08]</button>
-            <button type="button" class="filter-btn" data-filter="ai" data-filter-trigger="ai">AI &amp; AUTOMATION [07]</button>
-            <button type="button" class="filter-btn" data-filter="teaching" data-filter-trigger="teaching">TEACHING &amp; STEM [03]</button>
-          </div>
+          <button type="button" class="btn btn-iris" data-open-manuals="colab">Open Drawer View ↗</button>
         </div>
-
-        <div class="entries-stack">
-
-          <!-- ============================================================
-               ENTRY 01: FARMBOOK - OFFLINE MULTI-FARM APP & 2.5D CANVAS SIM
-               ============================================================ -->
-          <div class="stage-3d entry-stage" id="farmbook" data-category="ai">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-forest">
-                <div><span class="entry-id">01</span> FARMBOOK // OFFLINE FARM OPS &amp; 2.5D CANVAS SIM</div>
-                <div class="entry-metric-pill">7 MODULES · 21 ACHIEVEMENTS · LIVE WEB APP</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Offline Multi-Farm Tracker, Task Ledger &amp; 2.5D Farm Simulation</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROJECT SUMMARY</div>
-                        <p><strong>FarmBook</strong> is an offline-first multi-farm web app organized into seven sections (<strong>Field</strong>, <strong>Ops</strong>, <strong>Farm</strong>, <strong>Cashbook</strong>, <strong>Studio</strong>, <strong>Crew</strong>, and <strong>FX &amp; Sync</strong>). It combines task tracking and a searchable completion and streak log (plus animal product logs, inventory alerts, seed bank lots, and livestock weight records) with <strong>21 unlockable achievements</strong> and an interactive <strong>2.5D HTML5 Canvas farm simulation</strong>. The simulation includes 7 crops (including nitrogen-fixing Crimson Clover), N-P-K/moisture/pH soil overlays, 3 pasture animal species (chickens, sheep, cows) with produce and breeding, market P&amp;L tracking, offline catch-up, Web Audio sound effects, and browser <code>localStorage</code> persistence with JSON/CSV export.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">MY ROLE &amp; DEVELOPMENT PROCESS</div>
-                        <p>I led the <strong>product concept, feature specifications, and iterative direction</strong> using an <strong>AI-assisted development workflow</strong>, directing an AI coding agent to handle code implementation while I defined agricultural requirements, tested features, reviewed outputs, and guided each update through deployment.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">SKILLS APPLIED</div>
-                        <ul class="skills-compact-list">
-                          <li>Product Concept &amp; Feature Specification</li>
-                          <li>AI-Assisted Development Direction &amp; Prompt Engineering</li>
-                          <li>System &amp; Interactive Mechanics Design (connecting task tracking, achievements, and simulation loops)</li>
-                          <li>Iterative QA, Feedback &amp; Acceptance Review</li>
-                          <li>Git / GitHub Workflow &amp; Static Web Deployment (GitHub Pages)</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="entry-block-label">VERIFIED TECH STACK</div>
-                      <div class="chip-row">
-                        <span class="chip chip-farm">React 18</span>
-                        <span class="chip chip-farm">Vite 6</span>
-                        <span class="chip chip-farm">Tailwind CSS 3</span>
-                        <span class="chip chip-farm">HTML5 2D Canvas</span>
-                        <span class="chip chip-farm">OffscreenCanvas</span>
-                        <span class="chip chip-farm">Web Audio API</span>
-                        <span class="chip chip-farm">lucide-react</span>
-                        <span class="chip chip-farm">localStorage</span>
-                        <span class="chip chip-farm">GitHub Pages</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 01 // CLOSED-LOOP ARCHITECTURE: OPS → ACHIEVEMENTS → 2.5D CANVAS</span>
-                      <span>LIVE ON GITHUB PAGES</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- NEO-BRUTALIST FARMBOOK SYSTEM ARCHITECTURE SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FarmBook closed-loop architecture connecting Ops task ledger and streaks through the domain event bus and 21-milestone achievement engine into the deterministic farm simulation and 2.5D isometric HTML5 Canvas renderer">
-                        <defs>
-                          <marker id="arrow-fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
-                          </marker>
-                        </defs>
-
-                        <!-- Node 1: Ops & Task Ledger -->
-                        <rect x="20" y="20" width="186" height="106" fill="#111111" />
-                        <rect x="14" y="14" width="186" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
-                        <rect x="14" y="14" width="186" height="24" fill="#19532B" stroke="#111111" stroke-width="3" />
-                        <text x="24" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFBF0">01 // OPS &amp; TASK LEDGER</text>
-                        <text x="24" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Real Farm Operations</text>
-                        <text x="24" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Tasks &amp; Daily Streaks</text>
-                        <text x="24" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Products, Seeds &amp; ADG</text>
-                        <text x="24" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Cashbook, Field &amp; Crew</text>
-
-                        <!-- Arrow 1 -> 2 -->
-                        <line x1="200" y1="67" x2="228" y2="67" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
-
-                        <!-- Node 2: Event Bus & Achievements -->
-                        <rect x="242" y="20" width="186" height="106" fill="#111111" />
-                        <rect x="236" y="14" width="186" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
-                        <rect x="236" y="14" width="186" height="24" fill="#FFCA26" stroke="#111111" stroke-width="3" />
-                        <text x="246" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">02 // REWARD BRIDGE</text>
-                        <text x="246" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Event Bus + 21 Milestones</text>
-                        <text x="246" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 4 Categories / 4 Tiers</text>
-                        <text x="246" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Bronze → Platinum</text>
-                        <text x="246" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Grants Coins &amp; Supplies</text>
-
-                        <!-- Arrow 2 -> 3 -->
-                        <line x1="422" y1="67" x2="450" y2="67" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
-
-                        <!-- Node 3: Decoupled Simulation Engine -->
-                        <rect x="464" y="20" width="162" height="106" fill="#111111" />
-                        <rect x="458" y="14" width="162" height="106" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
-                        <rect x="458" y="14" width="162" height="24" fill="#A8FF78" stroke="#111111" stroke-width="3" />
-                        <text x="468" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">03 // SIM ENGINE</text>
-                        <text x="468" y="56" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Deterministic Core</text>
-                        <text x="468" y="74" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 7 Crops + Soil NPK/pH</text>
-                        <text x="468" y="90" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• 3 Herd Species + P&amp;L</text>
-                        <text x="468" y="106" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#333">• Offline Catch-Up</text>
-
-                        <!-- Downward Connector from Sim Engine to Canvas Stage -->
-                        <path d="M 539 120 L 539 156 L 320 156 L 320 176" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow-fb)" />
-
-                        <!-- Feedback Arrow back to Achievements -->
-                        <path d="M 329 156 L 329 126" fill="none" stroke="#111111" stroke-width="2.5" stroke-dasharray="5,4" marker-end="url(#arrow-fb)" />
-
-                        <!-- Bottom Stage: 2.5D Isometric Canvas + Web Audio + Persistence -->
-                        <rect x="20" y="184" width="606" height="122" fill="#111111" />
-                        <rect x="14" y="178" width="606" height="122" fill="#FFFBF0" stroke="#111111" stroke-width="3" />
-                        <rect x="14" y="178" width="606" height="24" fill="#7DD3FC" stroke="#111111" stroke-width="3" />
-                        <text x="24" y="194" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">04 // INTERACTIVE 2.5D ISOMETRIC CANVAS RENDERER &amp; OFFLINE STORAGE</text>
-
-                        <!-- Mini Isometric Grid Illustration -->
-                        <g transform="translate(36, 214)">
-                          <polygon points="62,8 104,28 62,48 20,28" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                          <polygon points="104,28 146,48 104,68 62,48" fill="#FFCA26" stroke="#111" stroke-width="2.5" />
-                          <polygon points="20,28 62,48 20,68 -22,48" fill="#88381C" stroke="#111" stroke-width="2.5" />
-                          <polygon points="62,48 104,68 62,88 20,68" fill="#19532B" stroke="#111" stroke-width="2.5" />
-                          <circle cx="62" cy="24" r="5" fill="#DB2E17" stroke="#111" stroke-width="2" />
-                          <circle cx="104" cy="44" r="6" fill="#FFFBF0" stroke="#111" stroke-width="2" />
-                        </g>
-
-                        <!-- Right Details inside Bottom Stage -->
-                        <rect x="202" y="212" width="194" height="76" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="212" y="230" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">HTML5 CANVAS + AUDIO</text>
-                        <text x="212" y="248" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• OffscreenCanvas Cache</text>
-                        <text x="212" y="264" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Soil Heatmap Overlays</text>
-                        <text x="212" y="280" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Web Audio Synth SFX</text>
-
-                        <rect x="410" y="212" width="196" height="76" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="420" y="230" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">OFFLINE-FIRST DATA</text>
-                        <text x="420" y="248" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• Versioned localStorage</text>
-                        <text x="420" y="264" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• PIN Roles &amp; Undo/Redo</text>
-                        <text x="420" y="280" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#222">• JSON / CSV Export</text>
-
-                        <!-- Bottom Status Bar -->
-                        <rect x="14" y="320" width="606" height="36" fill="#111111" />
-                        <text x="317" y="342" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#FFCA26">COMPILED SINGLE-FILE VITE BUILD  |  ZERO BACKEND REQUIRED  |  DEPLOYED ON GITHUB PAGES</text>
-                      </svg>
-                    </div>
-
-                    <div class="demo-action-bar">
-                      <div class="demo-action-meta">
-                        <span>INTERACTIVE PRODUCTION BUILD // FARMBOOK V5</span>
-                        <span>GITHUB PAGES LIVE SUB-APP</span>
-                      </div>
-                      <div class="demo-action-buttons">
-                        <button type="button" class="btn btn-forest btn-sm" data-open-farmbook-demo>▶ LAUNCH LIVE DEMO</button>
-                        <a class="btn btn-lime btn-sm" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">OPEN FULLSCREEN ↗</a>
-                        <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/farmbook" target="_blank" rel="noopener">GITHUB REPO ↗</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 02: MULTI-FARM CSA AUTOMATION PIPELINE (FLOWCHART)
-               ============================================================ -->
-          <div class="stage-3d entry-stage" data-category="ai">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-yellow">
-                <div><span class="entry-id">02</span> MULTI-FARM CSA AUTOMATION PIPELINE</div>
-                <div class="entry-metric-pill">SELL-THROUGH: 13% → 26% // 4 FARMS SYNCED</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Zalo Bot → Zapier → AI → Live Webshop &amp; Bilingual Reports</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROBLEM</div>
-                        <p>Four supplying farms reported weekly harvests in informal Zalo chat messages (text, photos, and voice notes), which required manual entry to update webshop stock and prepare HCMC produce box orders.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">WHAT WAS BUILT</div>
-                        <p>Set up an automated workflow connecting Zalo, Zapier, AI parsing, and Farmbrite: farmers message the Zalo bot on Mondays (estimates) and Thursdays (actuals); Zapier and an LLM match items to Farmbrite SKUs, update weekly webshop stock, run scheduled Monday resets, and generate daily 10 AM PDFs plus bilingual EN/VI reports. Added a Google Apps Script order form for HCMC CSA boxes.</p>
-                      </div>
-
-                      <div class="proof-box">
-                        RESULT: Connected 4 supplying farms · Weekly sell-through rose from 13% to 26% · Automated SKU checks, group confirmation receipts, and bilingual weekly summary reports.
-                      </div>
-                    </div>
-
-                    <div class="chip-row">
-                      <span class="chip">Zalo Bot</span>
-                      <span class="chip">Zapier</span>
-                      <span class="chip">AI / LLM Bridge</span>
-                      <span class="chip">Farmbrite API</span>
-                      <span class="chip">Google Apps Script</span>
-                      <span class="chip">PDF Auto-Reports</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 02 // AUTOMATION ARCHITECTURE FLOWCHART</span>
-                      <span>STATUS: PRODUCTION WORKFLOW</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- NEO-BRUTALIST FLOWCHART SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flowchart showing 4 farms messaging Zalo bot, routed through Zapier and AI structuring into Farmbrite live stock, webshop, and bilingual PDF reports">
-                        <defs>
-                          <marker id="arrow1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
-                          </marker>
-                        </defs>
-
-                        <!-- Step 1: 4 Farms Input -->
-                        <rect x="20" y="24" width="160" height="92" fill="#111111" />
-                        <rect x="14" y="18" width="160" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="14" y="18" width="160" height="24" fill="#FFE500" stroke="#111111" stroke-width="3" />
-                        <text x="24" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111">01 // 4 FARMS INPUT</text>
-                        <text x="24" y="60" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Zalo Group Messages</text>
-                        <text x="24" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Mon Estimates</text>
-                        <text x="24" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Thu Actuals / Voice</text>
-
-                        <!-- Arrow 1 -> 2 -->
-                        <line x1="174" y1="64" x2="220" y2="64" stroke="#111111" stroke-width="3" marker-end="url(#arrow1)" />
-
-                        <!-- Step 2: Zalo Bot + Zapier -->
-                        <rect x="234" y="24" width="164" height="92" fill="#111111" />
-                        <rect x="228" y="18" width="164" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="228" y="18" width="164" height="24" fill="#7DD3FC" stroke="#111111" stroke-width="3" />
-                        <text x="238" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111">02 // TRIGGER &amp; ROUTE</text>
-                        <text x="238" y="60" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Zalo Bot + Zapier</text>
-                        <text x="238" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Webhook Capture</text>
-                        <text x="238" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Instant Chat Receipt</text>
-
-                        <!-- Arrow 2 -> 3 -->
-                        <line x1="392" y1="64" x2="438" y2="64" stroke="#111111" stroke-width="3" marker-end="url(#arrow1)" />
-
-                        <!-- Step 3: AI Parser -->
-                        <rect x="452" y="24" width="174" height="92" fill="#111111" />
-                        <rect x="446" y="18" width="174" height="92" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="446" y="18" width="174" height="24" fill="#A8FF78" stroke="#111111" stroke-width="3" />
-                        <text x="456" y="34" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111">03 // AI STRUCTURING</text>
-                        <text x="456" y="60" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">LLM + SKU Matcher</text>
-                        <text x="456" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Maps VN → EN Crops</text>
-                        <text x="456" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Validates Units &amp; Qty</text>
-
-                        <!-- Routing Spine Down -->
-                        <path d="M 533 110 L 533 154 L 114 154 L 114 188" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow1)" />
-                        <path d="M 320 154 L 320 188" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow1)" />
-                        <path d="M 533 154 L 533 188" fill="none" stroke="#111111" stroke-width="3" marker-end="url(#arrow1)" />
-
-                        <!-- Cron Badge on Spine -->
-                        <rect x="220" y="140" width="200" height="26" fill="#111111" />
-                        <text x="320" y="157" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#FFE500">MON 08:47 CLOUD WEEKLY RESET</text>
-
-                        <!-- Output A: Farmbrite + Webshop -->
-                        <rect x="20" y="200" width="194" height="104" fill="#111111" />
-                        <rect x="14" y="194" width="194" height="104" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="14" y="194" width="194" height="24" fill="#C4B5FD" stroke="#111111" stroke-width="3" />
-                        <text x="24" y="210" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">OUT A // LIVE INVENTORY</text>
-                        <text x="24" y="236" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Farmbrite &amp; Webshop</text>
-                        <text x="24" y="255" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Only In-Stock SKUs</text>
-                        <text x="24" y="271" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Auto Shop Checks</text>
-                        <text x="24" y="287" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Harvest Sheet Log</text>
-
-                        <!-- Output B: Reports -->
-                        <rect x="229" y="200" width="194" height="104" fill="#111111" />
-                        <rect x="223" y="194" width="194" height="104" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="223" y="194" width="194" height="24" fill="#FF7A59" stroke="#111111" stroke-width="3" />
-                        <text x="233" y="210" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">OUT B // REPORTING</text>
-                        <text x="233" y="236" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">Auto EN + VI PDFs</text>
-                        <text x="233" y="255" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Daily 10:00 AM Digest</text>
-                        <text x="233" y="271" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Weekly CSA Analytics</text>
-                        <text x="233" y="287" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Farmer Sales Credits</text>
-
-                        <!-- Output C: HCMC Market Sensing -->
-                        <rect x="438" y="200" width="188" height="104" fill="#111111" />
-                        <rect x="432" y="194" width="188" height="104" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="432" y="194" width="188" height="24" fill="#FFE500" stroke="#111111" stroke-width="3" />
-                        <text x="442" y="210" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">OUT C // HCMC ORDERS</text>
-                        <text x="442" y="236" font-family="Public Sans, sans-serif" font-size="12" font-weight="700" fill="#111">CSA Box Demand Flow</text>
-                        <text x="442" y="255" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Apps Script G-Forms</text>
-                        <text x="442" y="271" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• Quality/Stage Listing</text>
-                        <text x="442" y="287" font-family="IBM Plex Mono, monospace" font-size="10" fill="#333">• VietQR Flow Spec</text>
-
-                        <!-- Bottom Impact Bar -->
-                        <rect x="14" y="322" width="606" height="34" fill="#111111" />
-                        <text x="317" y="343" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#A8FF78">RESULT: 4 FARMS CONNECTED  |  ZERO MANUAL RE-TYPING  |  2X WEEKLY SELL-THROUGH (13% → 26%)</text>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 02: PYTHON HARVEST ETL & FARMBOOK DIGITIZATION
-               ============================================================ -->
-          <div class="stage-3d entry-stage" data-category="ai">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-cyan">
-                <div><span class="entry-id">03</span> PYTHON DATA PIPELINE &amp; FARMBOOK DIGITIZATION</div>
-                <div class="entry-metric-pill">445+ VARIETIES · 169 SPECIES · 84 LIVESTOCK</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Harvest Unit Normalization ETL &amp; Offline FarmBook App Sync</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROBLEM</div>
-                        <p>Field harvests were logged in mixed local units (bunches, baskets, crates) across plots F1 to F14, while bed plantings, seed lots, and livestock records were not kept in one consistent format.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">WHAT WAS BUILT</div>
-                        <p>Created a Python script (using ReportLab) to convert harvest units into kilograms, estimate yields per 10 m bed-row, and export Farmbrite-ready CSV files along with a review workbook. Defined product requirements, workflows, and field testing for <strong>FarmBook</strong>, an offline bilingual farm app linked to Farmbrite for beds, stock counts, timesheets, and livestock weigh-ins.</p>
-                      </div>
-
-                      <div class="proof-box">
-                        RESULT: Maintained records for 445+ plant varieties across 169 species · Organized ~395 plantings across 99 beds, 104 crop seed types, and 84 pigs into clean CSV and Farmbrite records.
-                      </div>
-                    </div>
-
-                    <div class="chip-row">
-                      <span class="chip">Python</span>
-                      <span class="chip">CSV ETL</span>
-                      <span class="chip">ReportLab</span>
-                      <span class="chip">Farmbrite</span>
-                      <span class="chip">Offline HTML App</span>
-                      <span class="chip">Data Cleaning</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 03 // ETL DATA PIPELINE &amp; DATABASE SYNC SCHEMA</span>
-                      <span>METRIC STANDARDIZATION</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- ETL PIPELINE DIAGRAM SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ETL diagram converting messy field units into standardized kilograms per 10 meter bed-row and syncing FarmBook offline app with Farmbrite database">
-                        <defs>
-                          <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
-                          </marker>
-                        </defs>
-
-                        <!-- Left Column: Raw Messy Field Data -->
-                        <rect x="18" y="20" width="166" height="202" fill="#111111" />
-                        <rect x="12" y="14" width="166" height="202" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="12" y="14" width="166" height="26" fill="#FF7A59" stroke="#111111" stroke-width="3" />
-                        <text x="22" y="31" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111">RAW FIELD INPUTS</text>
-
-                        <rect x="24" y="52" width="142" height="32" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="32" y="72" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">"12 bunches / F4"</text>
-
-                        <rect x="24" y="94" width="142" height="32" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="32" y="114" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">"3 baskets / F9"</text>
-
-                        <rect x="24" y="136" width="142" height="32" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="32" y="156" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">Voice Memos F1–14</text>
-
-                        <rect x="24" y="178" width="142" height="28" fill="#FFE500" stroke="#111" stroke-width="2" />
-                        <text x="32" y="196" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">Inconsistent Units</text>
-
-                        <!-- Arrow Raw -> Python -->
-                        <line x1="178" y1="115" x2="218" y2="115" stroke="#111" stroke-width="3" marker-end="url(#arrow2)" />
-
-                        <!-- Middle Column: Python ETL Engine -->
-                        <rect x="232" y="20" width="184" height="202" fill="#111111" />
-                        <rect x="226" y="14" width="184" height="202" fill="#111111" stroke="#111111" stroke-width="3" />
-                        <rect x="226" y="14" width="184" height="28" fill="#FFE500" stroke="#111111" stroke-width="3" />
-                        <text x="238" y="32" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#111">PYTHON ETL ENGINE</text>
-
-                        <text x="238" y="64" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#A8FF78">&gt; clean_csv_records()</text>
-                        <text x="238" y="84" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">  unit_map -&gt; kg_exact</text>
-                        <text x="238" y="108" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#7DD3FC">&gt; calc_bed_yield()</text>
-                        <text x="238" y="128" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">  kg / 10m bed-row</text>
-                        <text x="238" y="152" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#FFE500">&gt; export_artifacts()</text>
-                        <text x="238" y="172" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">  1. Farmbrite CSV</text>
-                        <text x="238" y="190" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">  2. Review Workbook</text>
-                        <text x="238" y="206" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">  3. ReportLab PDF</text>
-
-                        <!-- Arrow Python -> Right Outputs -->
-                        <line x1="410" y1="68" x2="450" y2="68" stroke="#111" stroke-width="3" marker-end="url(#arrow2)" />
-                        <line x1="410" y1="168" x2="450" y2="168" stroke="#111" stroke-width="3" marker-end="url(#arrow2)" />
-
-                        <!-- Right Top: Farmbrite DB -->
-                        <rect x="464" y="20" width="162" height="90" fill="#111111" />
-                        <rect x="458" y="14" width="162" height="90" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="458" y="14" width="162" height="24" fill="#7DD3FC" stroke="#111111" stroke-width="3" />
-                        <text x="468" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">FARMBRITE DB</text>
-                        <text x="468" y="54" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">• 445+ Varieties</text>
-                        <text x="468" y="72" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">• 99 Beds / 395 Logs</text>
-                        <text x="468" y="90" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">• 104 Seed Types</text>
-
-                        <!-- Bi-directional Sync Arrow between Farmbrite & FarmBook -->
-                        <line x1="539" y1="104" x2="539" y2="128" stroke="#111" stroke-width="3" />
-                        <rect x="488" y="106" width="102" height="18" fill="#111" />
-                        <text x="539" y="119" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#A8FF78">↕ 2-WAY SYNC</text>
-
-                        <!-- Right Bottom: FarmBook App -->
-                        <rect x="464" y="134" width="162" height="88" fill="#111111" />
-                        <rect x="458" y="128" width="162" height="88" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <rect x="458" y="128" width="162" height="24" fill="#A8FF78" stroke="#111111" stroke-width="3" />
-                        <text x="468" y="144" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">FARMBOOK APP</text>
-                        <text x="468" y="168" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Offline-First UI</text>
-                        <text x="468" y="185" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• 84 Pigs Weigh-Ins</text>
-                        <text x="468" y="202" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Mon Stock &amp; Shifts</text>
-
-                        <!-- Bottom Panel: Sample Standardized Yield Bar Chart -->
-                        <rect x="18" y="246" width="608" height="108" fill="#111111" />
-                        <rect x="12" y="240" width="608" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="3" />
-                        <text x="26" y="262" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">STANDARDIZED OUTPUT SNAPSHOT // KG PER 10M BED-ROW + DATABASE COVERAGE</text>
-
-                        <!-- Bar 1 -->
-                        <text x="26" y="286" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">PLANTINGS</text>
-                        <rect x="115" y="274" width="380" height="16" fill="#7DD3FC" stroke="#111" stroke-width="2" />
-                        <text x="505" y="286" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">395 / 99 BEDS</text>
-
-                        <!-- Bar 2 -->
-                        <text x="26" y="310" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">SPECIES</text>
-                        <rect x="115" y="298" width="290" height="16" fill="#A8FF78" stroke="#111" stroke-width="2" />
-                        <text x="415" y="310" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">169 SPECIES (445+ VAR)</text>
-
-                        <!-- Bar 3 -->
-                        <text x="26" y="334" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">LIVESTOCK</text>
-                        <rect x="115" y="322" width="180" height="16" fill="#FFE500" stroke="#111" stroke-width="2" />
-                        <text x="305" y="334" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">84 PIGS SYNCED</text>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 03: BILINGUAL FIELD OPS & OFFLINE DASHBOARD UX
-               ============================================================ -->
-          <div class="stage-3d entry-stage" data-category="ai teaching">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-lime">
-                <div><span class="entry-id">04</span> BILINGUAL EN/VN FIELD OPS &amp; OFFLINE DASHBOARD</div>
-                <div class="entry-metric-pill">ZERO-INTERNET UX · 88 HEAT-RATED CROPS · 80+ LABELS</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Offline Bilingual Operations &amp; Whiteboard Workflow for Field Crews</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROBLEM</div>
-                        <p>Rural field workers with limited computer experience and unreliable internet had trouble following English-only SOPs, leading to shift confusion, missed inputs, and midday heat exposure.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">WHAT WAS BUILT</div>
-                        <p>Created a simple mixed analog-and-digital workflow: an <strong>offline English/Vietnamese HTML dashboard</strong> paired with three physical whiteboards (Animals, Plants, and Inputs/Feed/Inventory), photo check-in/out logs, a shared <strong>6-verb task list</strong>, 80+ physical plot labels, and a dry-season shift schedule that avoids field work from 10:00 to 14:00.</p>
-                      </div>
-
-                      <div class="proof-box">
-                        RESULT: Adopted smoothly by local Vietnamese field crews · Rated 88 crops for 38 to 45°C dry-season conditions · Prepared bilingual handover sheets for staff training.
-                      </div>
-                    </div>
-
-                    <div class="chip-row">
-                      <span class="chip">Offline HTML/CSS</span>
-                      <span class="chip">EN / VI Bilingual</span>
-                      <span class="chip">Visual SOP Design</span>
-                      <span class="chip">Crew Training</span>
-                      <span class="chip">Heat-Shift Ops</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 04 // 3-BOARD SYSTEM + HEAT SHIFT + OFFLINE UI WIREFRAME</span>
-                      <span>BILINGUAL EN / VI</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- VISUAL OPS BLUEPRINT SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Blueprint of the 3-whiteboard field operations system, 6-verb shared vocabulary, offline bilingual EN/VN HTML dashboard, and 10:00 to 14:00 heat-stress work break schedule">
-                        <!-- Top Row: 3 Physical Whiteboards -->
-                        <text x="14" y="20" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">LAYER 1 // ANALOG 3-WHITEBOARD COMMAND WALL + PHOTO CHECK-IN/OUT</text>
-
-                        <!-- Board 1 -->
-                        <rect x="18" y="34" width="190" height="90" fill="#111" />
-                        <rect x="12" y="28" width="190" height="90" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="12" y="28" width="190" height="24" fill="#FFE500" stroke="#111" stroke-width="3" />
-                        <text x="22" y="44" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">BOARD 01 // ANIMALS</text>
-                        <text x="22" y="68" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Herd Count &amp; Pens</text>
-                        <text x="22" y="85" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Feed Mix / Weights</text>
-                        <text x="22" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Health &amp; BSF Cycle</text>
-
-                        <!-- Board 2 -->
-                        <rect x="228" y="34" width="190" height="90" fill="#111" />
-                        <rect x="222" y="28" width="190" height="90" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="222" y="28" width="190" height="24" fill="#A8FF78" stroke="#111" stroke-width="3" />
-                        <text x="232" y="44" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">BOARD 02 // PLANTS</text>
-                        <text x="232" y="68" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Plots F1–F14 Status</text>
-                        <text x="232" y="85" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• 80+ Plot Labels Map</text>
-                        <text x="232" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Sow / Mulch / Harvest</text>
-
-                        <!-- Board 3 -->
-                        <rect x="438" y="34" width="190" height="90" fill="#111" />
-                        <rect x="432" y="28" width="190" height="90" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="432" y="28" width="190" height="24" fill="#7DD3FC" stroke="#111" stroke-width="3" />
-                        <text x="442" y="44" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">BOARD 03 // INPUTS</text>
-                        <text x="442" y="68" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• KNF Concoctions</text>
-                        <text x="442" y="85" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• IMO / FPJ / FAA Lots</text>
-                        <text x="442" y="102" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">• Weekly Stock Levels</text>
-
-                        <!-- Middle Row: 6-Verb Vocabulary + Offline HTML Dashboard -->
-                        <rect x="18" y="148" width="286" height="114" fill="#111" />
-                        <rect x="12" y="142" width="286" height="114" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="12" y="142" width="286" height="24" fill="#111111" />
-                        <text x="22" y="158" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#FFE500">SHARED 6-VERB VOCABULARY (EN ↔ VI)</text>
-
-                        <!-- 6 Verb Chips -->
-                        <rect x="24" y="176" width="80" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="64" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">01. SOW</text>
-                        <rect x="114" y="176" width="80" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="154" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">02. WATER</text>
-                        <rect x="204" y="176" width="82" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="245" y="194" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">03. FEED</text>
-
-                        <rect x="24" y="214" width="80" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="64" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">04. SPRAY</text>
-                        <rect x="114" y="214" width="80" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="154" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">05. MOVE</text>
-                        <rect x="204" y="214" width="82" height="28" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="245" y="232" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">06. HARVEST</text>
-
-                        <!-- Offline HTML Dashboard Mockup -->
-                        <rect x="324" y="148" width="304" height="114" fill="#111" />
-                        <rect x="318" y="142" width="304" height="114" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="318" y="142" width="304" height="24" fill="#C4B5FD" stroke="#111" stroke-width="3" />
-                        <text x="328" y="158" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">OFFLINE HTML DASHBOARD [NO WIFI]</text>
-
-                        <rect x="330" y="176" width="134" height="66" fill="#F4F1EA" stroke="#111" stroke-width="2" />
-                        <text x="338" y="193" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">EN // SOP GUIDE</text>
-                        <line x1="338" y1="201" x2="454" y2="201" stroke="#111" stroke-width="1.5" />
-                        <text x="338" y="216" font-family="Public Sans, sans-serif" font-size="9.5" fill="#222">Step-by-step field</text>
-                        <text x="338" y="230" font-family="Public Sans, sans-serif" font-size="9.5" fill="#222">handover &amp; check</text>
-
-                        <rect x="476" y="176" width="134" height="66" fill="#A8FF78" stroke="#111" stroke-width="2" />
-                        <text x="484" y="193" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">VI // HƯỚNG DẪN</text>
-                        <line x1="484" y1="201" x2="600" y2="201" stroke="#111" stroke-width="1.5" />
-                        <text x="484" y="216" font-family="Public Sans, sans-serif" font-size="9.5" fill="#111">Quy trình thực địa</text>
-                        <text x="484" y="230" font-family="Public Sans, sans-serif" font-size="9.5" fill="#111">&amp; lịch trực luân phiên</text>
-
-                        <!-- Bottom Row: Heat-Season Shift Timeline -->
-                        <rect x="18" y="284" width="610" height="72" fill="#111" />
-                        <rect x="12" y="278" width="610" height="72" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <text x="24" y="298" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">HEAT-STRESS CREW SCHEDULE (38–45°C DRY SEASON PROTOCOL // 88 CROPS RATED)</text>
-
-                        <!-- Timeline blocks -->
-                        <rect x="24" y="308" width="176" height="30" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="112" y="327" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">07:00–10:00 FIELD</text>
-
-                        <rect x="200" y="308" width="234" height="30" fill="#FF7A59" stroke="#111" stroke-width="2.5" />
-                        <text x="317" y="327" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">10:00–14:00 NO FIELD / SHADE</text>
-
-                        <rect x="434" y="308" width="176" height="30" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="522" y="327" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">14:00–17:00 FIELD</text>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 04: HIGH SCHOOL CHEMISTRY LESSON PACKAGE (STEM + TESOL)
-               ============================================================ -->
-          <div class="stage-3d entry-stage" data-category="teaching">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-coral">
-                <div><span class="entry-id">05</span> HIGH SCHOOL CHEMISTRY: ATOMIC STRUCTURE LESSON KIT</div>
-                <div class="entry-metric-pill">120-HR TESOL · 9 SLIDES · KINESTHETIC ACTIVITY</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Atomic Structure Lesson Slides &amp; Student Handouts for Beginner Learners</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">LESSON GOAL</div>
-                        <p>Introduce atomic structure to beginner high school ESL/EFL students with no chemistry background, replacing technical jargon with everyday examples and a short movement activity.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">MATERIALS CREATED</div>
-                        <p>Created a 9-slide presentation and matching student handouts built around three plain-language analogies (<strong>LEGO pieces</strong>, <strong>the solar system</strong>, and <strong>bus seats</strong>). Included slide-by-slide presenter notes, teacher refresher notes, short video clips, and a classroom backup guide with a movement-based electron energy activity, common student questions, and a time-cutting pacing plan.</p>
-                      </div>
-
-                      <div class="proof-box">
-                        CLASSROOM USE: Ready-to-use 45-minute demo lesson for Saigon high schools and ESL/STEM classes, written for mixed English levels.
-                      </div>
-                    </div>
-
-                    <div class="chip-row">
-                      <span class="chip">120-hr TESOL</span>
-                      <span class="chip">High School Chemistry</span>
-                      <span class="chip">Plain-Language Analogies</span>
-                      <span class="chip">Kinesthetic Lab</span>
-                      <span class="chip">Contingency Pacing</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 05 // ATOMIC ANALOGIES &amp; 45-MIN LESSON PLAN</span>
-                      <span>READY TO TEACH</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- CHEMISTRY & LESSON DESIGN GRAPHIC SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of an atom paired with three plain-language teaching analogies (LEGO nucleus, bus seat electron shells, kinesthetic up and down energy jumps) and a 45-minute lesson pacing bar">
-                        <!-- Left Box: Neo-Brutalist Atom Graphic -->
-                        <rect x="18" y="20" width="234" height="236" fill="#111" />
-                        <rect x="12" y="14" width="234" height="236" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="12" y="14" width="234" height="24" fill="#FFE500" stroke="#111" stroke-width="3" />
-                        <text x="22" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">VISUAL MODEL // ATOM</text>
-
-                        <!-- Outer Shell (Bus Seats) -->
-                        <circle cx="129" cy="144" r="82" fill="none" stroke="#111" stroke-width="2.5" stroke-dasharray="6 4" />
-                        <!-- Inner Shell -->
-                        <circle cx="129" cy="144" r="48" fill="none" stroke="#111" stroke-width="2.5" />
-                        <!-- Nucleus -->
-                        <circle cx="129" cy="144" r="22" fill="#FF7A59" stroke="#111" stroke-width="3" />
-                        <text x="129" y="141" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">P+ / N0</text>
-                        <text x="129" y="153" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" font-weight="700" fill="#111">CORE</text>
-
-                        <!-- Inner Electrons -->
-                        <circle cx="129" cy="96" r="8" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="129" y="99" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">e-</text>
-                        <circle cx="129" cy="192" r="8" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="129" y="195" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">e-</text>
-
-                        <!-- Outer Electrons -->
-                        <circle cx="211" cy="144" r="8" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="211" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">e-</text>
-                        <circle cx="47" cy="144" r="8" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="47" y="147" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">e-</text>
-                        <circle cx="187" cy="86" r="8" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="187" y="89" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="700" fill="#111">e-</text>
-
-                        <!-- Energy Jump Callout -->
-                        <rect x="24" y="218" width="210" height="22" fill="#111" />
-                        <text x="129" y="233" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#A8FF78">↑↓ KINESTHETIC ENERGY JUMP</text>
-
-                        <!-- Right Stack: 3 Plain-Language Analogies -->
-                        <!-- Analogy 1 -->
-                        <rect x="272" y="20" width="354" height="66" fill="#111" />
-                        <rect x="266" y="14" width="354" height="66" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="266" y="14" width="96" height="66" fill="#FF7A59" stroke="#111" stroke-width="3" />
-                        <text x="314" y="43" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">ANALOGY 1</text>
-                        <text x="314" y="61" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#111">LEGO</text>
-                        <text x="374" y="38" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" fill="#111">Building Blocks of Matter</text>
-                        <text x="374" y="57" font-family="Public Sans, sans-serif" font-size="10.5" fill="#333">Protons + Neutrons snap into the dense nucleus.</text>
-                        <text x="374" y="71" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">SLIDES 01–03 · HOOK + SHORT VIDEO</text>
-
-                        <!-- Analogy 2 -->
-                        <rect x="272" y="104" width="354" height="66" fill="#111" />
-                        <rect x="266" y="98" width="354" height="66" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="266" y="98" width="96" height="66" fill="#7DD3FC" stroke="#111" stroke-width="3" />
-                        <text x="314" y="127" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">ANALOGY 2</text>
-                        <text x="314" y="145" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#111">BUS SEATS</text>
-                        <text x="374" y="122" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" fill="#111">Electron Shells &amp; Filling Rules</text>
-                        <text x="374" y="141" font-family="Public Sans, sans-serif" font-size="10.5" fill="#333">Inner rows fill first (2 seats), then outer rows (8).</text>
-                        <text x="374" y="155" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">SLIDES 04–06 · SOLAR SYSTEM + SEATING</text>
-
-                        <!-- Analogy 3 -->
-                        <rect x="272" y="188" width="354" height="66" fill="#111" />
-                        <rect x="266" y="182" width="354" height="66" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="266" y="182" width="96" height="66" fill="#A8FF78" stroke="#111" stroke-width="3" />
-                        <text x="314" y="211" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">ACTIVITY</text>
-                        <text x="314" y="229" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#111">UP / DOWN</text>
-                        <text x="374" y="206" font-family="Public Sans, sans-serif" font-size="12" font-weight="800" fill="#111">Kinesthetic Electron Energy Lab</text>
-                        <text x="374" y="225" font-family="Public Sans, sans-serif" font-size="10.5" fill="#333">Students stand/crouch to embody energy absorption.</text>
-                        <text x="374" y="239" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">SLIDES 07–09 · BACKUP KIT + Q&amp;A BANK</text>
-
-                        <!-- Bottom Strip: 45-Min Lesson Pacing Timeline -->
-                        <rect x="18" y="280" width="608" height="76" fill="#111" />
-                        <rect x="12" y="274" width="608" height="76" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <text x="24" y="294" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">45-MIN CLASSROOM PACING + CONTINGENCY TIME-CUTTING GUIDE</text>
-
-                        <rect x="24" y="304" width="110" height="32" fill="#FFE500" stroke="#111" stroke-width="2.5" />
-                        <text x="79" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">0–8m HOOK</text>
-
-                        <rect x="134" y="304" width="176" height="32" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="222" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">8–23m ANALOGIES</text>
-
-                        <rect x="310" y="304" width="174" height="32" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="397" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">23–36m KINESTHETIC</text>
-
-                        <rect x="484" y="304" width="124" height="32" fill="#C4B5FD" stroke="#111" stroke-width="2.5" />
-                        <text x="546" y="324" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="700" fill="#111">36–45m Q&amp;A</text>
-                      </svg>
-                    </div>
-
-                    <div class="demo-action-bar">
-                      <div class="demo-action-meta">
-                        <span>COMPLETE LESSON KIT // 4 DOWNLOADABLE PDFS</span>
-                        <span>SLIDES · HANDOUTS · NOTES · BACKUP GUIDE</span>
-                      </div>
-                      <div class="demo-action-buttons">
-                        <a class="btn btn-coral btn-sm" href="./lessons/Atomic-Structure-9-Slide-Lesson-Deck.pdf" download="Atomic-Structure-9-Slide-Lesson-Deck.pdf">↓ 9-SLIDE DECK (PDF)</a>
-                        <a class="btn btn-cyan btn-sm" href="./lessons/Atomic-Structure-Student-Handouts.pdf" download="Atomic-Structure-Student-Handouts.pdf">↓ STUDENT HANDOUTS (PDF)</a>
-                        <a class="btn btn-lime btn-sm" href="./lessons/Atomic-Structure-Presenter-Notes-and-Teacher-Refresher.pdf" download="Atomic-Structure-Presenter-Notes-and-Teacher-Refresher.pdf">↓ PRESENTER NOTES &amp; REFRESHER (PDF)</a>
-                        <a class="btn btn-white btn-sm" href="./lessons/Atomic-Structure-Classroom-Backup-Guide.pdf" download="Atomic-Structure-Classroom-Backup-Guide.pdf">↓ CLASSROOM BACKUP GUIDE (PDF)</a>
-                      </div>
-                      <div class="media-links-divider">
-                        <div class="demo-action-meta">
-                          <span>LINKED SHORT VIDEO CLIPS &amp; INTERACTIVE DEMO</span>
-                          <span>VERIFIED EXTERNAL MEDIA</span>
-                        </div>
-                        <div class="demo-action-buttons">
-                          <a class="media-link-pill" href="https://www.youtube.com/watch?v=pNroKeV2fgk" target="_blank" rel="noopener">CLIP 1: FUSESCHOOL ATOM ↗</a>
-                          <a class="media-link-pill" href="https://www.youtube.com/watch?v=yQP4UJhNn0I" target="_blank" rel="noopener">CLIP 2: TED-ED SCALE ↗</a>
-                          <a class="media-link-pill" href="https://www.youtube.com/watch?v=nPHegSulI_M" target="_blank" rel="noopener">CLIP 3: ACS FIREWORKS ↗</a>
-                          <a class="media-link-pill" href="https://phet.colorado.edu/en/simulations/build-an-atom" target="_blank" rel="noopener">PHET: BUILD AN ATOM ↗</a>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 05: SYSTEMS MODELLING, BIOINFORMATICS & SEED BANK
-               ============================================================ -->
-          <div class="stage-3d entry-stage" data-category="ai teaching">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-violet">
-                <div><span class="entry-id">06</span> SYSTEMS MODELLING, BIOINFORMATICS &amp; SEED BANK PROGRAM</div>
-                <div class="entry-metric-pill">UPLB BS · IRRI BIOINFORMATICS · ECHO ASIA</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Agricultural Systems Modelling, Bioinformatics &amp; Community Seed Banking</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">ACADEMIC &amp; RESEARCH BACKGROUND</div>
-                        <p>BS in Agricultural Systems (UPLB, 2025) with a thesis modelling circular organic agriculture using <strong>Vensim PLE</strong> and <strong>STELLA</strong>, plus a hybrid internship at the <strong>International Rice Research Institute (IRRI)</strong> analyzing genotyping datasets on Linux.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">FIELD WORK (ECHO ASIA)</div>
-                        <p>Attended the <strong>ECHO Asia Community Seed Bank Forum</strong> (Chiang Mai, Oct 2026) on behalf of an NGO, then prepared a bilingual seed bank guide, a local seed-law check, a 12-month seed production calendar, and germination tests across 14 seed lots.</p>
-                      </div>
-
-                      <div class="proof-box">
-                        RELEVANCE: Supports Biology and STEM AI evaluation work while grounding High School Biology, Chemistry, and Environmental Science lessons in real lab and field experience.
-                      </div>
-                    </div>
-
-                    <div class="chip-row">
-                      <span class="chip">Bioinformatics</span>
-                      <span class="chip">Linux / Genotyping</span>
-                      <span class="chip">Vensim PLE</span>
-                      <span class="chip">STELLA Modelling</span>
-                      <span class="chip">GIS</span>
-                      <span class="chip">Seed Bank Strategy</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 06 // CIRCULAR SYSTEMS LOOP &amp; 12-MONTH SEED BANK CYCLE</span>
-                      <span>QUANTITATIVE STEM</span>
-                    </div>
-
-                    <div class="diagram-plane">
-                      <!-- SYSTEMS LOOP + SEED BANK DIAGRAM SVG -->
-                      <svg class="diagram-svg" viewBox="0 0 640 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Systems dynamics circular agriculture feedback loop paired with bioinformatics data analysis stack and 12-month seed bank germination workflow">
-                        <defs>
-                          <marker id="arrow5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
-                          </marker>
-                        </defs>
-
-                        <!-- Left Panel: Vensim / STELLA Circular Loop -->
-                        <rect x="18" y="20" width="320" height="234" fill="#111" />
-                        <rect x="12" y="14" width="320" height="234" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="12" y="14" width="320" height="24" fill="#C4B5FD" stroke="#111" stroke-width="3" />
-                        <text x="22" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">CIRCULAR SYSTEMS LOOP (VENSIM / STELLA)</text>
-
-                        <!-- Loop Nodes -->
-                        <!-- Top Node -->
-                        <rect x="108" y="52" width="128" height="36" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="172" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">OPEN SEED BANK</text>
-
-                        <!-- Right Node -->
-                        <rect x="210" y="120" width="110" height="40" fill="#FFE500" stroke="#111" stroke-width="2.5" />
-                        <text x="265" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">CROP PLOTS</text>
-                        <text x="265" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">pH 4.0–5.5</text>
-
-                        <!-- Bottom Node -->
-                        <rect x="96" y="192" width="152" height="40" fill="#FF7A59" stroke="#111" stroke-width="2.5" />
-                        <text x="172" y="210" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">LIVESTOCK + BSF</text>
-                        <text x="172" y="224" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">KNF / Nutrient Loop</text>
-
-                        <!-- Left Node -->
-                        <rect x="24" y="120" width="110" height="40" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="79" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">DATA MODEL</text>
-                        <text x="79" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">Yield + Germ %</text>
-
-                        <!-- Curved/Orthogonal Feedback Arrows -->
-                        <path d="M 236 70 L 265 70 L 265 114" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow5)" />
-                        <path d="M 265 160 L 265 212 L 254 212" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow5)" />
-                        <path d="M 96 212 L 79 212 L 79 166" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow5)" />
-                        <path d="M 79 120 L 79 70 L 102 70" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#arrow5)" />
-
-                        <!-- Center R+ Reinforcing Badge -->
-                        <circle cx="172" cy="140" r="20" fill="#111" />
-                        <text x="172" y="144" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#FFE500">R+</text>
-
-                        <!-- Right Panel Top: IRRI Bioinformatics -->
-                        <rect x="358" y="20" width="268" height="106" fill="#111" />
-                        <rect x="352" y="14" width="268" height="106" fill="#111111" stroke="#111" stroke-width="3" />
-                        <rect x="352" y="14" width="268" height="24" fill="#7DD3FC" stroke="#111" stroke-width="3" />
-                        <text x="362" y="30" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">IRRI BIOINFORMATICS LAB</text>
-                        <text x="364" y="58" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#A8FF78">$ linux-cli --genotyping</text>
-                        <text x="364" y="77" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">• IRRI-KOICA Certified</text>
-                        <text x="364" y="94" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFFFFF">• Large Genomic Datasets</text>
-                        <text x="364" y="111" font-family="IBM Plex Mono, monospace" font-size="10" fill="#FFE500">• Quantitative QC &amp; QA</text>
-
-                        <!-- Right Panel Bottom: ECHO Asia Seed Bank Deliverables -->
-                        <rect x="358" y="144" width="268" height="110" fill="#111" />
-                        <rect x="352" y="138" width="268" height="110" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <rect x="352" y="138" width="268" height="24" fill="#A8FF78" stroke="#111" stroke-width="3" />
-                        <text x="362" y="154" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">ECHO ASIA SEED PROGRAM</text>
-                        <text x="364" y="180" font-family="Public Sans, sans-serif" font-size="11.5" font-weight="800" fill="#111">Chiang Mai Forum → Local Rollout</text>
-                        <text x="364" y="199" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">✓ Bilingual Strategy Playbook</text>
-                        <text x="364" y="216" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">✓ 14 Germination-Tested Lots</text>
-                        <text x="364" y="233" font-family="IBM Plex Mono, monospace" font-size="10" fill="#111">✓ Seed Law Compliance Check</text>
-
-                        <!-- Bottom Strip: 12-Month Seed Production Calendar -->
-                        <rect x="18" y="278" width="608" height="78" fill="#111" />
-                        <rect x="12" y="272" width="608" height="78" fill="#FFFFFF" stroke="#111" stroke-width="3" />
-                        <text x="24" y="292" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#111">12-MONTH SEED PRODUCTION &amp; GERMINATION CALENDAR</text>
-
-                        <rect x="24" y="302" width="146" height="34" fill="#C4B5FD" stroke="#111" stroke-width="2.5" />
-                        <text x="97" y="317" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">Q1 // GERM TEST</text>
-                        <text x="97" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">14 Lots + Labels</text>
-
-                        <rect x="170" y="302" width="146" height="34" fill="#FFE500" stroke="#111" stroke-width="2.5" />
-                        <text x="243" y="317" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">Q2 // DRY GROW</text>
-                        <text x="243" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">Heat/Salt Isolation</text>
-
-                        <rect x="316" y="302" width="146" height="34" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="389" y="317" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">Q3 // HARVEST</text>
-                        <text x="389" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">Dry, Clean &amp; Log</text>
-
-                        <rect x="462" y="302" width="146" height="34" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="535" y="317" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">Q4 // DISTRIBUTE</text>
-                        <text x="535" y="330" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">ECHO Report + Swap</text>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 07: SEED TO FOREST - HD LOW-POLY 3D SCROLL EXPERIENCE
-               ============================================================ -->
-          <div class="stage-3d entry-stage" id="seed-to-forest" data-category="ai">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-forest">
-                <div><span class="entry-id">07</span> SEED TO FOREST // HD LOW-POLY 3D SCROLL EXPERIENCE</div>
-                <div class="entry-metric-pill">5 STAGES · DRAGGABLE WILDLIFE &amp; VILLAGE · 320 KB GZIPPED</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Scroll-Driven 3D Journey: Underground Seed to Living Forest &amp; Village</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROJECT SUMMARY</div>
-                        <p><strong>Seed to Forest</strong> is a continuous scroll-driven 3D portfolio piece built with <strong>React 18</strong>, <strong>Three.js</strong>, <strong>React Three Fiber</strong>, and <strong>Lenis</strong>. Scrolling moves a dual Catmull-Rom camera spline through five seamless stages: layered soil strata with a glowing cracked seed, roots anchoring downward while a veined seedling breaks into dawn fog, 172 instanced meadow clumps with fluttering butterflies, a lazy-loaded 254-piece HD low-poly forest and 4-cottage village, and a panoramic finale. Every creature — deer, foxes, butterflies, soaring birds, and all 7 animated villagers — can be picked up and dragged by mouse click-and-hold, reacting mid-air before dropping in a burst of dust sprites and continuing on their way.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">MY ROLE &amp; DEVELOPMENT PROCESS</div>
-                        <p>I directed the <strong>concept, HD low-poly visual direction, interactive creature drag physics and dust sprites, procedural wildlife and village storytelling, and performance QA</strong> through an AI-assisted engineering workflow — keeping total JavaScript at <strong>320 KB gzipped</strong> with code-split lazy forest loading (<code>6.1 KB</code>), dirty-checked <code>InstancedMesh</code> growth updates, clamped mobile DPR, tab-hidden pausing, and full <code>prefers-reduced-motion</code> accessibility.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">SKILLS APPLIED</div>
-                        <ul class="skills-compact-list">
-                          <li>Interactive 3D Scroll Storytelling &amp; Visual Direction (HD Low-Poly Diorama)</li>
-                          <li>Procedural GLB Geometry &amp; HD Texture Pipeline Specification</li>
-                          <li>AI-Assisted Development Direction, Live Preview Review &amp; Iterative Polish</li>
-                          <li>WebGL Performance Budgeting, Code Splitting &amp; Accessibility QA</li>
-                          <li>Automated GitHub Actions CI/CD Deployment to GitHub Pages</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="entry-block-label">VERIFIED TECH STACK</div>
-                      <div class="chip-row">
-                        <span class="chip chip-farm">React 18</span>
-                        <span class="chip chip-farm">Three.js</span>
-                        <span class="chip chip-farm">React Three Fiber</span>
-                        <span class="chip chip-farm">Drei</span>
-                        <span class="chip chip-farm">Lenis</span>
-                        <span class="chip chip-farm">Vite 6</span>
-                        <span class="chip chip-farm">Procedural GLB</span>
-                        <span class="chip chip-farm">InstancedMesh</span>
-                        <span class="chip chip-farm">GitHub Pages</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 07 // HD LOW-POLY 3D WORLD: FOREST CANOPY, WILDLIFE &amp; VILLAGE GLADE</span>
-                      <span>LIVE ON GITHUB PAGES</span>
-                    </div>
-
-                    <div class="diagram-plane" style="padding:14px;display:flex;flex-direction:column;gap:12px;">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                        <figure style="margin:0;border:2.5px solid #111;background:#111;overflow:hidden;">
-                          <img src="./photos/seed-to-forest-canopy.jpg" alt="Seed to Forest Stage 5 HD low-poly forest canopy, soaring birds, god rays, and sunlit village clearing" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#A8FF78;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">STAGE 05 // FOREST CANOPY &amp; BIRDS</figcaption>
-                        </figure>
-                        <figure style="margin:0;border:2.5px solid #111;background:#111;overflow:hidden;">
-                          <img src="./photos/seed-to-forest-village.jpg" alt="Close-up of the low-poly forest village glade with 4 cottages, chimney smoke, deer, and 7 animated villagers" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#FFCA26;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">GLADE // 4 COTTAGES, DEER &amp; 7 NPCs</figcaption>
-                        </figure>
-                      </div>
-
-                      <svg class="diagram-svg" viewBox="0 0 640 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seed to Forest five-stage scroll architecture pipeline from single Lenis scroll progress to HD low-poly InstancedMesh flora, draggable wildlife with dust sprites, and lazy-loaded forest village">
-                        <rect x="8" y="8" width="142" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="8" y="8" width="142" height="22" fill="#1C5B35" stroke="#111" stroke-width="2.5" />
-                        <text x="16" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#FFF">01 // SCROLL STORE</text>
-                        <text x="16" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Lenis + Damp (λ=4)</text>
-                        <text x="16" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Catmull-Rom Rig</text>
-                        <text x="16" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 0 React Re-renders</text>
-
-                        <line x1="150" y1="54" x2="174" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="174,54 166,49 166,59" fill="#111" />
-
-                        <rect x="174" y="8" width="146" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="174" y="8" width="146" height="22" fill="#FFCA26" stroke="#111" stroke-width="2.5" />
-                        <text x="182" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">02 // HD GLB FLORA</text>
-                        <text x="182" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 13 Faceted Models</text>
-                        <text x="182" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 426 InstancedMesh</text>
-                        <text x="182" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Vertex Wind Sway</text>
-
-                        <line x1="320" y1="54" x2="344" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="344,54 336,49 336,59" fill="#111" />
-
-                        <rect x="344" y="8" width="142" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="344" y="8" width="142" height="22" fill="#A8FF78" stroke="#111" stroke-width="2.5" />
-                        <text x="352" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">03 // WILDLIFE</text>
-                        <text x="352" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 3 Grazing Deer</text>
-                        <text x="352" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 2 Trotting Foxes</text>
-                        <text x="352" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Birds &amp; Butterflies</text>
-
-                        <line x1="486" y1="54" x2="504" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="504,54 496,49 496,59" fill="#111" />
-
-                        <rect x="504" y="8" width="128" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="504" y="8" width="128" height="22" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="512" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">04 // VILLAGE</text>
-                        <text x="512" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 4 Cottages+Smoke</text>
-                        <text x="512" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Hearth &amp; Market</text>
-                        <text x="512" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• 7 Animated NPCs</text>
-
-                        <rect x="8" y="116" width="624" height="36" fill="#111111" />
-                        <text x="320" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#A8FF78">320 KB GZIPPED JS  |  LAZY 6.1 KB FOREST CHUNK  |  DRAGGABLE CREATURES &amp; DUST SPRITES</text>
-                      </svg>
-                    </div>
-
-                    <div class="demo-action-bar">
-                      <div class="demo-action-meta">
-                        <span>INTERACTIVE 3D PRODUCTION BUILD // SEED TO FOREST HD</span>
-                        <span>GITHUB PAGES LIVE SITE</span>
-                      </div>
-                      <div class="demo-action-buttons">
-                        <a class="btn btn-forest btn-sm" href="https://aadupale-cpu.github.io/seed-to-forest/" target="_blank" rel="noopener">▶ OPEN LIVE 3D SITE ↗</a>
-                        <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/seed-to-forest" target="_blank" rel="noopener">GITHUB REPO ↗</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- ============================================================
-               ENTRY 08: MÈO MÂY CAFÉ - OFFLINE CAT CAFE POS + COMPANION PWA
-               ============================================================ -->
-          <div class="stage-3d entry-stage" id="meo-cafe-pos" data-category="ai">
-            <article class="entry-card scroll-3d-card" data-shadow="10">
-              <div class="entry-topbar bg-violet">
-                <div><span class="entry-id">08</span> MÈO MÂY CAFÉ // OFFLINE CAT CAFE POS + COMPANION PWA</div>
-                <div class="entry-metric-pill">6 PHASES · 32 TESTS · VIETQR + WELFARE GACHA</div>
-              </div>
-
-              <div class="entry-grid">
-                <div class="entry-info">
-                  <div class="entry-info-inner">
-                    <div>
-                      <h3>Client Concept App: PIN Login, Companion Cat Picker &amp; Offline Watercolor POS</h3>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">PROJECT SUMMARY</div>
-                        <p><strong>Mèo Mây Café</strong> is a white-label, offline-first <strong>Cat Cafe POS &amp; Companion PWA</strong> built for a client’s concept café in Vietnam (bilingual <strong>Vietnamese &amp; English</strong>). Visitors can immediately test the <strong>Role-Based PIN Login</strong> (Staff <code>1234</code>, Manager <code>5678</code>, Owner <code>9999</code> with PBKDF2 hashing and a persisted 5-attempt lockout) and the <strong>Select Companion Cat</strong> flow: browse 6 hand-painted watercolor cats with customizable tiers (<em>Kitten</em>, <em>Classic</em>, <em>Star VIP</em>), live <code>On floor / Resting / Off</code> welfare guards that block resting cats from assignment, and a <strong>Mystery Cat Gacha</strong> for undecided guests. It also includes counter sales, modifiers, cash &amp; shift reconciliation, UTF-8 BOM CSV export, <strong>VietQR auto-confirm</strong> (SePay webhook + SSE + demo simulator), timed companion sessions with overtime/swap/treat caps, opt-in loyalty, recipe stock deduction, and an <strong>Owner Analytics Dashboard</strong>.</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">MY ROLE &amp; DEVELOPMENT PROCESS</div>
-                        <p>I audited and upgraded the initial build brief before writing code (fixing sync metadata, offline session pause/swap logging, ingredient margin formulas, and Vietnamese bank memo normalization), then directed a <strong>6-phase full-stack build</strong> with <strong>zero-zoom 360px mobile responsiveness</strong>, client photo/menu/webhook customization tools, <strong>32 passing Vitest unit &amp; webhook integration tests</strong>, and dual deployment (offline-installable GitHub Pages preview plus root <code>/</code> self-hosting).</p>
-                      </div>
-
-                      <div class="entry-block">
-                        <div class="entry-block-label">SKILLS APPLIED</div>
-                        <ul class="skills-compact-list">
-                          <li>Product Architecture Audit, Data Modeling &amp; Phased Delivery (1A–4)</li>
-                          <li>Offline-First PWA Engineering (Dexie IndexedDB, Atomic Sync Outbox, Service Worker)</li>
-                          <li>Vietnam VietQR &amp; Idempotent Bank Webhook Integration (Fastify + SSE + SePay)</li>
-                          <li>Art Direction (Japanese Watercolor Studio System, Custom Illustrations, Zero-Zoom Mobile UX)</li>
-                          <li>Automated QA &amp; CI/CD (32 Vitest Tests, GitHub Actions Pages Deploy)</li>
-                        </ul>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="entry-block-label">VERIFIED TECH STACK</div>
-                      <div class="chip-row">
-                        <span class="chip chip-farm">React 19</span>
-                        <span class="chip chip-farm">TypeScript</span>
-                        <span class="chip chip-farm">Dexie IndexedDB</span>
-                        <span class="chip chip-farm">Fastify 5</span>
-                        <span class="chip chip-farm">Node 24 SQLite</span>
-                        <span class="chip chip-farm">VietQR / SePay</span>
-                        <span class="chip chip-farm">Zod</span>
-                        <span class="chip chip-farm">Vitest (32 Tests)</span>
-                        <span class="chip chip-farm">Offline PWA</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="entry-visual">
-                  <div class="entry-visual-stage">
-                    <div class="visual-caption">
-                      <span>FIG 08 // ROLE-BASED PIN LOGIN &amp; COMPANION CAT SELECTION FLOW</span>
-                      <span>DEMO PINS: 1234 · 5678 · 9999</span>
-                    </div>
-
-                    <div class="diagram-plane" style="padding:14px;display:flex;flex-direction:column;gap:12px;">
-                      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                        <figure style="margin:0;border:2.5px solid #111;background:#FAF7F2;overflow:hidden;">
-                          <img src="./photos/meo-cafe-showcase.jpg" alt="Mèo Mây Café role-based offline PIN login screen showing demo PINs 1234, 5678, and 9999 with watercolor calico mascot" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#A8FF78;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">LOGIN // ROLE-BASED PIN (1234 / 5678 / 9999)</figcaption>
-                        </figure>
-                        <figure style="margin:0;border:2.5px solid #111;background:#FAF7F2;overflow:hidden;">
-                          <img src="./photos/meo-cafe-watercolor.jpg" alt="Select Companion Cat roster showing tiered watercolor cats Mochi, Matcha, Yuzu, resting Boba blocked by welfare guard, Kuro, Banh Mi, and Mystery Cat Gacha" loading="lazy" style="width:100%;height:175px;object-fit:cover;display:block;" />
-                          <figcaption style="padding:6px 8px;background:#111;color:#FFCA26;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;letter-spacing:0.06em;">COMPANION // SELECT CAT, WELFARE GUARD &amp; GACHA</figcaption>
-                        </figure>
-                      </div>
-
-                      <svg class="diagram-svg" viewBox="0 0 640 164" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mèo Mây Café architecture pipeline from offline IndexedDB POS and welfare-safe Cat Gacha to Fastify VietQR webhooks and Owner margin analytics">
-                        <rect x="8" y="8" width="142" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="8" y="8" width="142" height="22" fill="#1C5B35" stroke="#111" stroke-width="2.5" />
-                        <text x="16" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#FFF">01 // OFFLINE POS</text>
-                        <text x="16" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Dexie + Outbox</text>
-                        <text x="16" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• PBKDF2 PIN Lock</text>
-                        <text x="16" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• VI/EN + CSV BOM</text>
-
-                        <line x1="150" y1="54" x2="174" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="174,54 166,49 166,59" fill="#111" />
-
-                        <rect x="174" y="8" width="146" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="174" y="8" width="146" height="22" fill="#C4B5FD" stroke="#111" stroke-width="2.5" />
-                        <text x="182" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">02 // CATS &amp; GACHA</text>
-                        <text x="182" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Floor &amp; Rest Caps</text>
-                        <text x="182" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Welfare-Safe Roll</text>
-                        <text x="182" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Timed Sessions</text>
-
-                        <line x1="320" y1="54" x2="344" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="344,54 336,49 336,59" fill="#111" />
-
-                        <rect x="344" y="8" width="142" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="344" y="8" width="142" height="22" fill="#FFCA26" stroke="#111" stroke-width="2.5" />
-                        <text x="352" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">03 // VIETQR AUTO</text>
-                        <text x="352" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• SePay Webhook</text>
-                        <text x="352" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Live SSE Push</text>
-                        <text x="352" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Guided Setup UI</text>
-
-                        <line x1="486" y1="54" x2="504" y2="54" stroke="#111" stroke-width="2.5" />
-                        <polygon points="504,54 496,49 496,59" fill="#111" />
-
-                        <rect x="504" y="8" width="128" height="92" fill="#FFFBF0" stroke="#111" stroke-width="2.5" />
-                        <rect x="504" y="8" width="128" height="22" fill="#7DD3FC" stroke="#111" stroke-width="2.5" />
-                        <text x="512" y="23" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="700" fill="#111">04 // OWNER KPI</text>
-                        <text x="512" y="46" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Opt-In Loyalty</text>
-                        <text x="512" y="63" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Auto Stock Deduct</text>
-                        <text x="512" y="80" font-family="IBM Plex Mono, monospace" font-size="9" fill="#111">• Margin &amp; Hourly</text>
-
-                        <rect x="8" y="116" width="624" height="36" fill="#111111" />
-                        <text x="320" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="700" fill="#A8FF78">32/32 TESTS PASSING  |  100% OFFLINE PWA + SELF-HOSTABLE  |  CLIENT CONCEPT DEMO</text>
-                      </svg>
-                    </div>
-
-                    <div class="demo-action-bar">
-                      <div class="demo-action-meta">
-                        <span>WHITE-LABEL CLIENT CONCEPT // MÈO MÂY CAFÉ POS</span>
-                        <span>OFFLINE-INSTALLABLE PWA DEMO</span>
-                      </div>
-                      <div class="demo-action-buttons">
-                        <a class="btn btn-forest btn-sm" href="https://aadupale-cpu.github.io/meo-cafe-pos/" target="_blank" rel="noopener">▶ OPEN LIVE PWA DEMO ↗</a>
-                        <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/meo-cafe-pos" target="_blank" rel="noopener">GITHUB REPO ↗</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-
-        </div>
+        <div class="manuals-tabs" id="manuals-tabs" role="tablist" aria-label="Manual categories"></div>
+        <div class="manuals-grid" id="manuals-grid"></div>
       </div>
     </section>
 
-    <!-- FIELD DOCUMENTATION & VOLUNTEERING PHOTO ARCHIVE -->
     <section id="field-gallery">
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">09 // FIELD DOCUMENTATION ARCHIVE</div>
-            <h2>Real Work on the Ground: Bến Tre, Chiang Mai &amp; Philippines</h2>
-            <p class="sec-sub">Actual photographs from my <strong>professional experience in Bến Tre (Vietnam)</strong>, the <strong>ECHO Asia Community Seed Bank Forum in Chiang Mai (Thailand)</strong>, and <strong>university fieldwork &amp; farm immersion at UPLB in Laguna (Philippines)</strong>.</p>
+            <div class="sec-kicker">06 // FIELD DOCUMENTATION ARCHIVE</div>
+            <h2>Bến Tre, Chiang Mai &amp; Philippines</h2>
+            <p class="sec-sub">Real field photographs from Mekong Delta farm operations, ECHO Asia Seed Bank Forum, and UPLB fieldwork.</p>
           </div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-forest" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">OPEN FULL GOOGLE PHOTOS ALBUM (300+ PHOTOS) ↗</a>
-          </div>
+          <a class="btn" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">Full Album (300+ Photos) ↗</a>
         </div>
-
         <div class="photo-grid">
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-lime">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/01-seed-germination-trial.jpg" alt="Seed germination trial pots with lot tracking label Dark Zebra in Bến Tre" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">14-Lot Seed Germination Trials</div>
-              <p>Professional farm management in Bến Tre: hands-on germination testing and lot-coded nursery pots following community seed banking protocols.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/01-seed-germination-trial.jpg" alt="14-lot seed germination trial pots in Bến Tre" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>14-Lot Seed Germination Trials</h3>
+              <p>Bến Tre: lot-coded nursery pots and community seed banking protocols.</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-yellow">CHIANG MAI // SEED BANK FORUM</span>
-              <img src="./photos/02-echo-asia-chiang-mai-greenhouse.jpg" alt="Sunlit greenhouse and raised trial beds at ECHO Asia Small Farm Resource Center in Chiang Mai" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">ECHO Asia Protected Seed Beds</div>
-              <p>Seed Bank Forum in Chiang Mai: protected cultivation and open-pollinated seed production beds at the ECHO Asia Small Farm Resource Center.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/02-echo-asia-chiang-mai-greenhouse.jpg" alt="ECHO Asia greenhouse in Chiang Mai" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>ECHO Asia Protected Seed Beds</h3>
+              <p>Chiang Mai: open-pollinated seed production at ECHO Asia Small Farm Resource Center.</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-cyan">CHIANG MAI // SEED BANK FORUM</span>
-              <img src="./photos/03-echo-asia-drip-beds-zinnias.jpg" alt="Raised beds with drip lines and blooming zinnia pollinator flowers in Chiang Mai" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Pollinator Strips &amp; Drip Irrigation</div>
-              <p>Seed Bank Forum in Chiang Mai: raised permanent beds integrating drip lines and zinnia companion borders during the regional forum in Thailand.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/05-farmbook-bilingual-field-tablet.jpg" alt="Bilingual FarmBook field tablet in Bến Tre" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>Bilingual FarmBook Tablet</h3>
+              <p>Bến Tre: ruggedized field tablet running offline EN/VI shift and task logs.</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-coral">CHIANG MAI // SEED BANK FORUM</span>
-              <img src="./photos/04-echo-asia-ipm-trial-plots.jpg" alt="Mulched raised beds with yellow sticky IPM traps in golden afternoon light" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Mulched Trial Plots &amp; IPM Monitoring</div>
-              <p>Seed Bank Forum in Chiang Mai: straw-mulched beds with yellow sticky traps for pest monitoring and moisture retention under tropical sun.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/07-ben-tre-sow-and-piglets-sunlight.jpg" alt="Deep-bedding piggery in Bến Tre" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>Deep-Bedding Piggery (84 Pigs)</h3>
+              <p>Bến Tre: KNF probiotics, deep-litter bedding, and ADG (kg/day) weight tracking.</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-forest">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/05-farmbook-bilingual-field-tablet.jpg" alt="Rugged orange field tablet running the bilingual Vietnamese/English FarmBook crew shift schedule" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Bilingual FarmBook Tablet Deployment</div>
-              <p>Professional experience in Bến Tre: ruggedized field tablet running the offline EN/VI FarmBook shift and task tracker used daily by local Vietnamese crew.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/08-ben-tre-heirloom-melon-crop.jpg" alt="Heirloom melon crop in Bến Tre" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>445+ Varieties Field Tracking</h3>
+              <p>Bến Tre: fruiting stages across 169 species and 99 beds (10 m rows).</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-yellow">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/06-ben-tre-livestock-goat-portrait.jpg" alt="Portrait of a white livestock goat in sunlit pasture pen in Bến Tre" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Livestock Care &amp; Grazing Systems</div>
-              <p>Professional experience in Bến Tre: daily animal health checks, forage rotation, and herd record-keeping across integrated livestock pens.</p>
+          <figure class="washi-card photo-card">
+            <img src="./photos/12-mokusaku-wood-vinegar-facility.jpg" alt="Mokusaku wood vinegar facility in the Philippines" loading="lazy" />
+            <figcaption class="photo-cap">
+              <h3>Mokusaku Wood Vinegar Facility</h3>
+              <p>Philippines (UPLB): on-farm organic wood vinegar and vermicast nutrient cycling.</p>
             </figcaption>
           </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-lime">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/07-ben-tre-sow-and-piglets-sunlight.jpg" alt="Mother sow and piglets in straw-bedded pen with morning sunlight beams" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Deep-Bedding Piggery &amp; Weigh-In Logs</div>
-              <p>Professional experience in Bến Tre: managing 84 pigs across breeding and grower pens with deep-litter bedding, KNF probiotics, and ADG weight logs.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-cyan">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/08-ben-tre-heirloom-melon-crop.jpg" alt="Close-up of a young heirloom melon growing on the vine in Bến Tre" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">445+ Varieties Field Tracking</div>
-              <p>Professional experience in Bến Tre: documenting fruiting stages and heat tolerance across 169 species and 99 beds for weekly CSA harvest forecasting.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-violet">BẾN TRE // PROFESSIONAL EXPERIENCE</span>
-              <img src="./photos/09-ben-tre-mustard-greens-canopy.jpg" alt="Lush green mustard leaves ready for CSA box harvest in Bến Tre" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Organic Leafy Greens for HCMC CSA</div>
-              <p>Professional experience in Bến Tre: chemical-free mustard greens grown under pH-adjusted soil management and logged via the Zalo-to-Farmbrite pipeline.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-yellow">PH // UNIVERSITY FIELDWORK &amp; IMMERSION</span>
-              <img src="./photos/10-uplb-protected-cultivation-house.jpg" alt="Rows of cabbages and potted brassicas inside a shaded net house in the Philippines" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Protected Net-House Crop Trials</div>
-              <p>University fieldwork and immersion (UPLB, Philippines): comparative container and mulched-bed brassica cultivation inside protected net houses.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-coral">PH // UNIVERSITY FIELDWORK &amp; IMMERSION</span>
-              <img src="./photos/11-uplb-bamboo-shed-labeled-plots.jpg" alt="Farmer watering mulched beds labeled PLOT 3 and PLOT 4 under a bamboo greenhouse structure" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Farm Immersion &amp; Plot Standardization</div>
-              <p>University fieldwork and immersion (Philippines): structured plot signage (Plot 3, Plot 4) and bamboo shelter irrigation with local organic partner farms.</p>
-            </figcaption>
-          </figure>
-
-          <figure class="photo-card">
-            <div class="photo-frame">
-              <span class="photo-badge bg-lime">PH // UNIVERSITY FIELDWORK &amp; IMMERSION</span>
-              <img src="./photos/12-mokusaku-wood-vinegar-facility.jpg" alt="Mokusaku wood vinegar distillation facility and organic lettuce beds in the Philippines" loading="lazy" />
-            </div>
-            <figcaption class="photo-caption">
-              <div class="photo-title">Mokusaku (Wood Vinegar) Facility</div>
-              <p>University fieldwork and immersion (Philippines): on-farm production of organic wood vinegar and vermicast inputs for circular nutrient cycling.</p>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="album-banner">
-          <div>
-            <div class="cv-strip-label">FULL PHOTO ARCHIVE // BẾN TRE (PRO EXPERIENCE) · CHIANG MAI (SEED BANK FORUM) · PH (UNI FIELDWORK &amp; IMMERSION)</div>
-            <div class="cv-strip-sub">Browse all 300+ unedited photos covering professional farm operations in Bến Tre, the ECHO Asia Seed Bank Forum in Chiang Mai, and university fieldwork/immersion in the Philippines.</div>
-          </div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-black" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">VIEW FULL PHOTO ALBUM (GOOGLE PHOTOS) ↗</a>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- CREDENTIALS & LEADERSHIP -->
     <section id="credentials">
       <div class="wrap">
         <div class="sec-header">
           <div>
-            <div class="sec-kicker">10 // VERIFIED BACKGROUND</div>
-            <h2>Experience, Education &amp; Certifications</h2>
+            <div class="sec-kicker">07 // VERIFIED BACKGROUND</div>
+            <h2>Experience, Education &amp; CVs</h2>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="./cv/Alpha-Joseph-Dupale-AI-Automation-CV.pdf" target="_blank" rel="noopener">AI &amp; Automation CV (PDF) ↗</a>
+            <a class="btn" href="./cv/Alpha-Joseph-Dupale-Teaching-CV.pdf" target="_blank" rel="noopener">Teaching &amp; STEM CV (PDF) ↗</a>
           </div>
         </div>
-
         <div class="cred-grid">
-          <div class="stage-3d">
-            <div class="cred-panel scroll-3d-card" data-shadow="7" data-side="left">
-              <div class="cred-head bg-yellow">EXPERIENCE &amp; LEADERSHIP</div>
-              <div class="cred-list">
-                <div class="cred-item">
-                  <div class="cred-title">Farm Manager (Operations &amp; Systems)</div>
-                  <div class="cred-meta">NGO · Ben Tre · May 2026 – Nov 2026</div>
-                  <div class="cred-desc">Managed daily field operations, Farmbrite records, Zalo/Zapier/AI CSA workflows, offline bilingual dashboards, farmer training, and ECHO Asia seed bank planning.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">Student Assistant (Part-Time, 5 Years)</div>
-                  <div class="cred-meta">UPLB Dept. of Military Science &amp; Tactics · 2020 – 2025</div>
-                  <div class="cred-desc">Handled office administration, document control, enrolment support, and department coordination across five academic years.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">Intern: Bioinformatics &amp; Cooperative Systems</div>
-                  <div class="cred-meta">IRRI &amp; Laguna Prime Cooperative (LPMPC) · Jul – Aug 2024</div>
-                  <div class="cred-desc">Analyzed genotyping datasets on Linux at IRRI and completed a service-system efficiency case study for LPMPC.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">Cadet Officer: Battalion &amp; Company Commander</div>
-                  <div class="cred-meta">UPLB ROTC · Mar 2019 – Jun 2022</div>
-                  <div class="cred-desc">Coordinated group training exercises, logistics, planning, and compliance across leadership roles.</div>
-                </div>
-              </div>
+          <div class="washi-card cred-panel">
+            <h3>Experience &amp; Leadership</h3>
+            <div class="cred-item">
+              <div class="cred-title">Farm Manager (Operations &amp; Systems)</div>
+              <div class="cred-meta">NGO · Bến Tre · May 2026 – Nov 2026</div>
+              <div class="cred-desc">Daily field ops, Farmbrite records, Zalo/Zapier/AI CSA workflows, offline EN/VI dashboards, and ECHO Asia seed bank planning.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">Intern: Bioinformatics &amp; Cooperative Systems</div>
+              <div class="cred-meta">IRRI &amp; LPMPC · Jul – Aug 2024</div>
+              <div class="cred-desc">Analyzed genotyping datasets on Linux at IRRI and completed a service-system efficiency study for LPMPC.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">Student Assistant &amp; ROTC Battalion Commander</div>
+              <div class="cred-meta">UPLB · 2019 – 2025</div>
+              <div class="cred-desc">5 years department administration and logistics coordination.</div>
             </div>
           </div>
-
-          <div class="stage-3d">
-            <div class="cred-panel scroll-3d-card" data-shadow="7" data-side="right">
-              <div class="cred-head bg-lime">EDUCATION &amp; CERTIFICATIONS</div>
-              <div class="cred-list">
-                <div class="cred-item">
-                  <div class="cred-title">Bachelor of Science in Agricultural Systems</div>
-                  <div class="cred-meta">University of the Philippines Los Baños (UPLB) · 2018 – 2025</div>
-                  <div class="cred-desc">Thesis on circular organic agriculture models. Coursework in Vensim PLE, STELLA, GIS, Good Agricultural Practices, and data analysis.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">120-Hour TESOL Certificate</div>
-                  <div class="cred-meta">LAMP Learning Institute for Asia · 2025</div>
-                  <div class="cred-desc">Training in ESL/EFL teaching, learner-centered lesson planning, classroom activities, and bilingual instructional materials.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">IRRI-KOICA Basic Bioinformatics Course</div>
-                  <div class="cred-meta">International Rice Research Institute · 2024</div>
-                  <div class="cred-desc">Hands-on Linux computing and genotyping data analysis training.</div>
-                </div>
-                <div class="cred-item">
-                  <div class="cred-title">ECHO Asia Community Seed Bank Forum</div>
-                  <div class="cred-meta">Chiang Mai, Thailand · 5–9 Oct 2026</div>
-                  <div class="cred-desc">Regional training in open-pollinated seed banking, germination testing, and community seed management.</div>
-                </div>
-              </div>
+          <div class="washi-card cred-panel">
+            <h3>Education &amp; Certifications</h3>
+            <div class="cred-item">
+              <div class="cred-title">BS in Agricultural Systems</div>
+              <div class="cred-meta">University of the Philippines Los Baños (UPLB) · 2018 – 2025</div>
+              <div class="cred-desc">Thesis on circular organic agriculture models (Vensim PLE, STELLA, GIS, GAP).</div>
             </div>
-          </div>
-        </div>
-
-        <div class="cv-strip">
-          <div>
-            <div class="cv-strip-label">DOWNLOADABLE CVS // PDF DOCUMENTS</div>
-            <div class="cv-strip-sub">Track-specific resumes hosted directly in this repository.</div>
-          </div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-cyan btn-sm" href="./cv/Alpha-Joseph-Dupale-AI-Automation-CV.pdf" target="_blank" rel="noopener">AI &amp; AUTOMATION CV (PDF) ↗</a>
-            <a class="btn btn-coral btn-sm" href="./cv/Alpha-Joseph-Dupale-Teaching-CV.pdf" target="_blank" rel="noopener">TEACHING &amp; STEM CV (PDF) ↗</a>
+            <div class="cred-item">
+              <div class="cred-title">120-Hour TESOL Certificate</div>
+              <div class="cred-meta">LAMP Learning Institute for Asia · 2025</div>
+              <div class="cred-desc">ESL/EFL teaching, learner-centered STEM lesson design, and bilingual materials.</div>
+            </div>
+            <div class="cred-item">
+              <div class="cred-title">IRRI-KOICA Bioinformatics &amp; ECHO Asia Seed Forum</div>
+              <div class="cred-meta">IRRI (2024) · Chiang Mai (Oct 2026)</div>
+              <div class="cred-desc">Linux genotyping analysis and regional open-pollinated seed banking.</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact">
-      <div class="wrap stage-3d">
-        <div class="contact-banner scroll-3d-card" data-shadow="10">
+      <div class="wrap">
+        <div class="washi-card contact-banner">
           <div>
-            <div class="sec-kicker">11 // LET'S WORK TOGETHER</div>
-            <h2>Available for Saigon Teaching or Remote AI Work.</h2>
-            <p>Based in District 2, Ho Chi Minh City (Saigon). Available for in-person STEM and English demo lessons in HCMC or remote AI evaluation, data cleaning, and workflow automation work.</p>
+            <div class="sec-kicker">08 // COLLABORATE</div>
+            <h2>Available for HCMC STEM Teaching or Remote AI Evaluation.</h2>
+            <p class="sec-sub">Based in District 2, Ho Chi Minh City. Fluent in English and Filipino, experienced with Vietnamese field teams.</p>
           </div>
-          <div class="btn-row" style="margin-bottom:0;">
-            <a class="btn btn-black" href="mailto:aclizt09@gmail.com?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale">EMAIL ME →</a>
-            <a class="btn btn-forest" href="https://photos.app.goo.gl/HvdyUwMDxRritgd2A" target="_blank" rel="noopener">WORK PHOTOS ALBUM ↗</a>
-            <a class="btn btn-white" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GITHUB ↗</a>
-            <a class="btn btn-white" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LINKEDIN ↗</a>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="mailto:aclizt09@gmail.com?subject=Opportunity%20for%20Alpha%20Joseph%20Dupale">Email Me →</a>
+            <a class="btn" href="https://linkedin.com/in/ajd000" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" href="https://github.com/aadupale-cpu" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -1648,34 +214,36 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <span>© 2026 ALPHA JOSEPH DUPALE // SAIGON, VIETNAM</span>
-      <span>EN · FIL // VITE STATIC BUILD · GITHUB PAGES</span>
+      <span>© 2026 ALPHA JOSEPH DUPALE // &lt;m4n&gt; SUMI-E &amp; KINTSUGI CAPSTONE</span>
+      <span>SI / METRIC UNITS · VITE STATIC BUILD · GITHUB PAGES</span>
     </div>
   </footer>
+
+  <!-- NOTEBOOKS, ORACLES & FIELD MANUALS DRAWER -->
+  <div id="manuals-drawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 id="drawer-title">Notebooks, Oracles &amp; Field Manuals</h2>
+        <button type="button" id="manuals-drawer-close" class="btn">Close [ESC]</button>
+      </div>
+      <div class="manuals-tabs" id="drawer-tabs"></div>
+      <div id="drawer-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+    </div>
+  </div>
 
   <!-- FARMBOOK INTERACTIVE LIVE DEMO MODAL -->
   <div id="farmbook-demo-modal" class="demo-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="farmbook-demo-title" hidden>
     <div class="demo-modal">
       <div class="demo-modal-header">
-        <div class="demo-modal-title" id="farmbook-demo-title">
-          <span>FARMBOOK // LIVE INTERACTIVE APP</span>
-          <span class="demo-status-badge">GITHUB PAGES</span>
-        </div>
-        <div class="demo-modal-controls">
-          <a class="btn btn-lime btn-sm" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">OPEN FULLSCREEN ↗</a>
-          <a class="btn btn-white btn-sm" href="https://github.com/aadupale-cpu/farmbook" target="_blank" rel="noopener">SOURCE ↗</a>
-          <button type="button" id="farmbook-demo-close" class="btn btn-black btn-sm" aria-label="Close FarmBook live demo">CLOSE [ESC]</button>
+        <div id="farmbook-demo-title">FARMBOOK // LIVE INTERACTIVE APP</div>
+        <div class="btn-row">
+          <a class="btn" href="https://aadupale-cpu.github.io/farmbook/" target="_blank" rel="noopener">Open Fullscreen ↗</a>
+          <button type="button" id="farmbook-demo-close" class="btn">Close [ESC]</button>
         </div>
       </div>
       <div class="demo-modal-body">
-        <div id="farmbook-demo-loader" class="demo-iframe-loader">LOADING FARMBOOK PRODUCTION BUILD…</div>
-        <iframe
-          id="farmbook-demo-iframe"
-          class="demo-iframe"
-          title="FarmBook Live Interactive Application"
-          src="about:blank"
-          loading="lazy"
-        ></iframe>
+        <div id="farmbook-demo-loader" class="demo-iframe-loader">Loading FarmBook production build…</div>
+        <iframe id="farmbook-demo-iframe" class="demo-iframe" title="FarmBook Live Interactive Application" src="about:blank" loading="lazy"></iframe>
       </div>
     </div>
   </div>

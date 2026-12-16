@@ -16,5 +16,8 @@
   "overrides": {
     "esbuild": "$esbuild",
     "rollup": "$rollup"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
   }
 }
