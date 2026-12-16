@@ -13,6 +13,8 @@ import {
 export function createCosmosController({ PROJECTS, openProjectModal, openInfoModal }) {
   const t = (key) => formatText(UI_COPY[key]?.en || key, UI_COPY[key]?.fil || key, getLang());
   const getProjTitle = (p) => formatText(p.title, p.fil?.title || p.title, getLang());
+      let is2DMode = false;
+      let on2DModeChange = null;
       function set2DMode(enable) {
         is2DMode = enable;
         document.body.classList.toggle('mode-2d', enable);
@@ -3141,8 +3143,9 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
             const lbl = pill.querySelector("span:last-child");
             if (lbl) lbl.textContent = getProjTitle(proj);
           });
-          if (autoLabel) autoLabel.textContent = autoTour ? t("pause") : t("play");
-          if (sumieLabel) sumieLabel.textContent = t("sumie");
+          if (autoplayLabel) autoplayLabel.textContent = autoTourActive ? t("pause") : t("play");
+          const sumieLbl = document.getElementById('sumie-btn-label');
+          if (sumieLbl) sumieLbl.textContent = t("sumie");
         });
 
         function setAutoTour(active) {
@@ -3167,7 +3170,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
           }
           if (autoplayBtn && autoplayLabel) {
             autoplayBtn.setAttribute('aria-pressed', String(active));
-            autoplayLabel.textContent = active ? 'Pause' : 'Play';
+            autoplayLabel.textContent = active ? t('pause') : t('play');
             autoplayBtn.className = active
               ? 'inline-flex items-center gap-1 rounded-full bg-leaf px-2.5 py-1 font-semibold text-ink transition hover:bg-leafhi'
               : 'inline-flex items-center gap-1 rounded-full bg-iris px-2.5 py-1 font-semibold text-ink transition hover:bg-irishi';
@@ -3775,7 +3778,7 @@ export function createCosmosController({ PROJECTS, openProjectModal, openInfoMod
         function updateEnvironmentFromScroll(ratio) {
           worldGroup.position.y = ratio * WORLD_DEPTH;
           const km = Math.round(ratio * 384400);
-          depthBadge.textContent = `${km.toLocaleString()} km`;
+          depthBadge.textContent = `${km.toLocaleString()} km`; { const dm = document.getElementById('depth-badge-mobile'); if (dm) dm.textContent = depthBadge.textContent; }
           SoundEngine.updateDepth(ratio, false);
 
           if (ratio < 0.12) {
